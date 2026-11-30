@@ -12,7 +12,7 @@ from .streaming import NLPProviderStreamEvent
 
 
 @runtime_checkable
-class NLPProviderStreaming(Protocol):
+class NLPProviderStreaming(Protocol):  # pylint: disable=too-few-public-methods
     """Optional interface for providers supporting streaming analysis."""
 
     def analyze_stream(
@@ -22,10 +22,8 @@ class NLPProviderStreaming(Protocol):
         stream_id: str,
     ) -> AsyncIterator[NLPProviderStreamEvent]:
         """Return an asynchronous stream of ordered analysis events."""
-        ...
 
 
 __all__ = [
     "NLPProviderStreaming",
 ]
-

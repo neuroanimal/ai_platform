@@ -619,6 +619,48 @@ class TestNLPProviderBatchStreaming(unittest.TestCase):
         self.assertTrue(any(issue.code.startswith("result_") for issue in bad.issues))
         print("STREAM RESULT CONFORMANCE: OK")
 
+    def test_26_fail_fast_returns_not_executed_items(self) -> None:
+        from ai_platform.common.nlp.provider import (  # pylint: disable=import-outside-toplevel
+            NOT_EXECUTED_CODE,
+            not_executed_result,
+        )
+        request = NLPProviderBatchRequest(
+            batch_id="batch-001", fail_fast=True,
+            requests=[build_request(f"request-00{n}") for n in (1, 2, 3)],
+        )
+        response = NLPProviderBatchResponse(
+            batch_id="batch-001",
+            provider_id=PROVIDER_ID,
+            results=[
+                NLPProviderBatchItemResult(
+                    request_id="request-001",
+                    error=NLPProviderBatchItemError(code="provider_execution_error",
+                                                    message="failed")),
+                not_executed_result("request-002"),
+                not_executed_result("request-003"),
+            ],
+        )
+        report = validate_provider_batch_response(request, build_capabilities(), response)
+        self.assertTrue(report.is_valid, [issue.code for issue in report.issues])
+        self.assertEqual(response.results[1].error.code, NOT_EXECUTED_CODE)
+        self.assertEqual(response.failed_count, 3)
+        print("FAIL-FAST ITEMS RETURNED AS NOT_EXECUTED: OK")
+
+    def test_27_item_issue_codes_are_stable(self) -> None:
+        request = NLPProviderBatchRequest(batch_id="batch-001",
+                                          requests=[build_request("request-001")])
+        wrong = build_response(build_request("request-001")).model_copy(
+            update={"provider_id": "someone-else"})
+        response = NLPProviderBatchResponse(
+            batch_id="batch-001", provider_id="someone-else",
+            results=[NLPProviderBatchItemResult(request_id="request-001", response=wrong)])
+        item_issues = [issue for issue in validate_provider_batch_response(
+            request, build_capabilities(), response).issues if issue.request_id]
+        self.assertTrue(item_issues)
+        self.assertTrue(all(issue.request_id == "request-001" and "request-001" not in issue.code
+                            for issue in item_issues))
+        print("STABLE ITEM ISSUE CODES WITH request_id: OK")
+
     def test_22_public_exports(self) -> None:
         from ai_platform.common.nlp.provider import __all__
 

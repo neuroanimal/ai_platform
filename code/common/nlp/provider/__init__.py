@@ -87,6 +87,8 @@ from .batch import (
     NLPProviderBatchResponse,
     NLPProviderBatchConformanceIssue,
     NLPProviderBatchConformanceReport,
+    NOT_EXECUTED_CODE,
+    not_executed_result,
     validate_provider_batch_response,
 )
 from .batch_protocol import NLPProviderBatch
@@ -159,6 +161,8 @@ __all__ = [
     "NLPProviderBatchConformanceIssue",
     "NLPProviderBatchConformanceReport",
     "validate_provider_batch_response",
+    "NOT_EXECUTED_CODE",
+    "not_executed_result",
     "NLPProviderBatch",
     "NLPProviderStreamEventType",
     "NLPProviderStreamError",

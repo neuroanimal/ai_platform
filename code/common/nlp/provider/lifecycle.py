@@ -174,7 +174,6 @@ class NLPProviderLifecycle:
             provider=provider,
             state=NLPProviderLifecycleState.REGISTERED,
             lock=asyncio.Lock(),
-            # policy=policy or RuntimePolicy(),
             provider_policy=(
                 policy if policy is not None else RuntimePolicy()
             ),
@@ -372,14 +371,9 @@ class NLPProviderLifecycle:
             )
 
         # Stage 8C: the configuration's runtime section becomes the policy.
-        ### record.policy = record.policy.narrow(
-        ###     runtime_policy_from_nlp_config(
-        ###         resolution.configuration.runtime
-        ###     )
-        ### )
-        ### record.configuration_fingerprint = (
-        ###     resolution.configuration_fingerprint
-        ### )
+        # It is stored below as configuration_policy and REPLACES the previous
+        # configuration's policy (6540797) - narrowing the stored policy again
+        # on every reconfiguration could never loosen a limit.
 
         registered_provider = self._registry.get(expected_key)
 
@@ -504,7 +498,7 @@ class NLPProviderLifecycle:
         result = await self.analyze_with_context(provider_id, request)
         return result.response
 
-    async def analyze_with_context(  # pylint: disable=too-many-arguments,too-many-locals
+    async def analyze_with_context(  # pylint: disable=too-many-arguments
         self,
         provider_id: str,
         request: NLPProviderRequest,
@@ -522,6 +516,151 @@ class NLPProviderLifecycle:
         policy's timeout), and ``cancellation`` if given. With ``context``
         its policy is narrowed by the provider's (a caller cannot loosen it).
         """
+        record, context, fingerprint = await self._prepare_execution(
+            provider_id,
+            operation=ANALYZE_OPERATION,
+            request_id=request.request_id,
+            context=context,
+            timeout_seconds=timeout_seconds,
+            policy=policy,
+            cancellation=cancellation,
+        )
+        provider = self._registry.get(
+            f"{NLPProviderPlugin.KEY_PREFIX}{provider_id}"
+        )
+
+        def in_context(ctx, recorder):
+            return provider.analyze_in_context(request, ctx, recorder)
+
+        aware_call = in_context if isinstance(provider, ContextAwareNLPProvider) else None
+
+        result = await self._run_under_contract(
+            provider_id,
+            record,
+            context,
+            fingerprint,
+            plain_call=lambda: provider.analyze(request),
+            aware_call=aware_call,
+        )
+        return NLPExecutionResult(result.value, result.metadata)
+
+    async def analyze_batch_with_context(  # pylint: disable=too-many-arguments
+        self,
+        provider_id: str,
+        batch: Any,
+        *,
+        context: ExecutionContext | None = None,
+        timeout_seconds: float | None = None,
+        policy: RuntimePolicy | None = None,
+        cancellation: CancellationToken | None = None,
+    ) -> Any:
+        """
+        Analyze an NLPProviderBatchRequest under the execution contract.
+
+        Native batch when the provider implements it; otherwise the items
+        run one by one (or ``batch.max_concurrency`` at once) through
+        ``analyze_with_context`` inside the batch's context - see
+        batch_streaming_execution. Returns NLPBatchExecutionResult.
+        """
+        from .batch_streaming_execution import (  # pylint: disable=import-outside-toplevel
+            BATCH_OPERATION,
+            run_batch,
+        )
+        record, context, fingerprint = await self._prepare_execution(
+            provider_id,
+            operation=BATCH_OPERATION,
+            request_id=batch.batch_id,
+            context=context,
+            timeout_seconds=timeout_seconds,
+            policy=policy,
+            cancellation=cancellation,
+        )
+        return await run_batch(self, provider_id, batch, context, record, fingerprint)
+
+    async def analyze_stream_with_context(  # pylint: disable=too-many-arguments
+        self,
+        provider_id: str,
+        request: NLPProviderRequest,
+        *,
+        stream_id: str,
+        context: ExecutionContext | None = None,
+        timeout_seconds: float | None = None,
+        policy: RuntimePolicy | None = None,
+        cancellation: CancellationToken | None = None,
+    ):
+        """
+        Stream the analysis of one request under the execution contract.
+
+        An async generator of NLPProviderStreamEvent that always ends with
+        exactly one terminal event (COMPLETED, FAILED or CANCELLED), also on
+        a deadline or a cancellation - see batch_streaming_execution.
+        """
+        from .batch_streaming_execution import (  # pylint: disable=import-outside-toplevel
+            STREAM_OPERATION,
+            run_stream,
+        )
+        record, context, _ = await self._prepare_execution(
+            provider_id,
+            operation=STREAM_OPERATION,
+            request_id=request.request_id,
+            context=context,
+            timeout_seconds=timeout_seconds,
+            policy=policy,
+            cancellation=cancellation,
+        )
+        async for event in run_stream(self, provider_id, request, stream_id, context, record):
+            yield event
+
+    def provider_for(self, provider_id: str) -> NLPProvider:
+        """The registered provider object (used by batch/stream execution)."""
+        return self._registry.get(
+            f"{NLPProviderPlugin.KEY_PREFIX}{provider_id}"
+        )
+
+    async def run_under_contract(  # pylint: disable=too-many-arguments
+        self,
+        provider_id: str,
+        record: _ProviderRecord,
+        context: ExecutionContext,
+        fingerprint: str | None,
+        *,
+        plain_call: Callable[[], Any],
+        aware_call: Callable[[ExecutionContext, ExecutionRecorder], Any] | None = None,
+    ):
+        """Public entry of ``_run_under_contract`` for batch/stream execution."""
+        return await self._run_under_contract(
+            provider_id, record, context, fingerprint,
+            plain_call=plain_call, aware_call=aware_call,
+        )
+
+    async def begin_activity(self, record: _ProviderRecord) -> None:
+        """Count an activity (a stream) as active: close() waits for it."""
+        async with record.lock:
+            if record.state != NLPProviderLifecycleState.READY:
+                raise NLPProviderUnavailableError(
+                    f"Provider '{record.provider_id}' is not ready.",
+                    provider_id=record.provider_id,
+                    details={"state": record.state.value},
+                )
+            record.active_analyses += 1
+            record.drained.clear()
+
+    async def end_activity(self, record: _ProviderRecord) -> None:
+        """End an activity started with begin_activity."""
+        await self._finish_analysis(record)
+
+    async def _prepare_execution(  # pylint: disable=too-many-arguments
+        self,
+        provider_id: str,
+        *,
+        operation: str,
+        request_id: str | None,
+        context: ExecutionContext | None,
+        timeout_seconds: float | None,
+        policy: RuntimePolicy | None,
+        cancellation: CancellationToken | None,
+    ) -> tuple[_ProviderRecord, ExecutionContext, str | None]:
+        """READY check, effective policy and the execution context of one call."""
         await self.initialize(provider_id)
         record = self._get_record(provider_id)
 
@@ -559,16 +698,16 @@ class NLPProviderLifecycle:
 
         if context is None:
             context = ExecutionContext.create(
-                ANALYZE_OPERATION,
+                operation,
                 timeout_seconds=effective_timeout,
                 policy=effective_policy,
                 cancellation=cancellation,
                 provider_id=provider_id,
-                request_id=request.request_id,
+                request_id=request_id,
             )
         else:
             context = context.child(
-                ANALYZE_OPERATION,
+                operation,
                 timeout_seconds=effective_timeout,
                 policy=effective_policy,
             )
@@ -578,10 +717,24 @@ class NLPProviderLifecycle:
                 child_token = context.cancellation
                 cancellation.add_callback(child_token.cancel)
 
-        provider = self._registry.get(
-            f"{NLPProviderPlugin.KEY_PREFIX}{provider_id}"
-        )
+        return record, context, configuration_fingerprint
 
+    async def _run_under_contract(  # pylint: disable=too-many-arguments
+        self,
+        provider_id: str,
+        record: _ProviderRecord,
+        context: ExecutionContext,
+        fingerprint: str | None,
+        *,
+        plain_call: Callable[[], Any],
+        aware_call: Callable[[ExecutionContext, ExecutionRecorder], Any] | None = None,
+    ):
+        """Run one provider call through execute(): slot, deadline, metadata, errors.
+
+        ``aware_call(ctx, recorder)`` is used when given (context-aware
+        provider); otherwise ``plain_call()`` is awaited shielded, so on a
+        timeout it keeps running and is counted as active until it ends.
+        """
         async with record.lock:
             if record.state != NLPProviderLifecycleState.READY:
                 raise NLPProviderUnavailableError(
@@ -598,12 +751,12 @@ class NLPProviderLifecycle:
         inner: list[asyncio.Future] = []
 
         async def work(ctx: ExecutionContext, recorder: ExecutionRecorder):
-            if isinstance(provider, ContextAwareNLPProvider):
-                return await provider.analyze_in_context(request, ctx, recorder)
+            if aware_call is not None:
+                return await aware_call(ctx, recorder)
             recorder.note("context_aware", False)
             # Shielded: on a timeout the provider's call keeps running and
             # is still counted as active until it really ends.
-            call = asyncio.ensure_future(provider.analyze(request))
+            call = asyncio.ensure_future(plain_call())
             inner.append(call)
             return await asyncio.shield(call)
 
@@ -613,7 +766,7 @@ class NLPProviderLifecycle:
                 work,
                 resources=self.resources,
                 slot_key=f"nlp:{provider_id}",
-                configuration_fingerprint=configuration_fingerprint,
+                configuration_fingerprint=fingerprint,
             )
         except BaseException as exc:
             real_work = getattr(exc, "execution_work", None)
@@ -644,7 +797,7 @@ class NLPProviderLifecycle:
                 raise
             raise translated from exc
         await self._finish_analysis(record)
-        return NLPExecutionResult(result.value, result.metadata)
+        return result
 
     async def _finish_analysis(self, record: _ProviderRecord) -> None:
         """One analysis fewer; the last one lets close() continue."""

@@ -13,7 +13,7 @@ from .batch import (
 
 
 @runtime_checkable
-class NLPProviderBatch(Protocol):
+class NLPProviderBatch(Protocol):  # pylint: disable=too-few-public-methods
     """Optional interface for providers supporting batch processing."""
 
     async def analyze_batch(
@@ -21,10 +21,8 @@ class NLPProviderBatch(Protocol):
         request: NLPProviderBatchRequest,
     ) -> NLPProviderBatchResponse:
         """Analyze a batch and return one outcome per processed request."""
-        ...
 
 
 __all__ = [
     "NLPProviderBatch",
 ]
-

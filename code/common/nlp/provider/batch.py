@@ -1,6 +1,7 @@
 
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# pylint: disable=no-member  # pydantic fields are str at run time; pylint sees FieldInfo
 
 """Canonical batch request and response models for NLP providers."""
 
@@ -24,7 +25,10 @@ class NLPProviderBatchRequest(NLPModel):
     requests: list[NLPProviderRequest] = Field(min_length=1)
 
     # Stop scheduling new items after the first failure.
-    # Already running items may still finish.
+    # Already running items may still finish. Items that were never started
+    # are still returned, as errors with code NOT_EXECUTED_CODE (see
+    # not_executed_result), so every requested item has exactly one outcome
+    # and validate_provider_batch_response stays strict about coverage.
     fail_fast: bool = False
 
     # Optional upper bound requested by the caller.
@@ -33,6 +37,7 @@ class NLPProviderBatchRequest(NLPModel):
 
     @model_validator(mode="after")
     def validate_batch(self) -> "NLPProviderBatchRequest":
+        """Batch identity: non-blank id, unique request ids."""
         if not self.batch_id.strip():
             raise ValueError("batch_id must not be blank.")
 
@@ -56,6 +61,11 @@ class NLPProviderBatchItemError(NLPModel):
     details: dict[str, Any] = Field(default_factory=dict)
 
 
+#: Error code of a batch item that was not started (fail_fast after a failure,
+#: or the batch was cancelled before reaching it).
+NOT_EXECUTED_CODE = "not_executed"
+
+
 class NLPProviderBatchItemResult(NLPModel):
     """Outcome of processing one request in a batch."""
 
@@ -66,6 +76,7 @@ class NLPProviderBatchItemResult(NLPModel):
 
     @model_validator(mode="after")
     def validate_outcome(self) -> "NLPProviderBatchItemResult":
+        """Exactly one of response and error, matching request_id."""
         if not self.request_id.strip():
             raise ValueError("request_id must not be blank.")
 
@@ -98,6 +109,7 @@ class NLPProviderBatchResponse(NLPModel):
 
     @model_validator(mode="after")
     def validate_results(self) -> "NLPProviderBatchResponse":
+        """Batch identity, unique items, one provider for all responses."""
         if not self.batch_id.strip():
             raise ValueError("batch_id must not be blank.")
 
@@ -144,10 +156,31 @@ class NLPProviderBatchResponse(NLPModel):
 
 
 class NLPProviderBatchConformanceIssue(NLPModel):
-    """One batch request/response conformance problem."""
+    """One batch request/response conformance problem.
+
+    ``code`` is a fixed identifier (the provider conformance code for item
+    issues), so issues can be counted and filtered; the item it concerns is
+    in ``request_id``.
+    """
 
     code: str
     message: str
+    request_id: str | None = None
+
+
+def not_executed_result(
+    request_id: str,
+    reason: str = "not started: the batch stopped after a failure (fail_fast)",
+) -> NLPProviderBatchItemResult:
+    """Outcome for an item the provider never started."""
+    return NLPProviderBatchItemResult(
+        request_id=request_id,
+        error=NLPProviderBatchItemError(
+            code=NOT_EXECUTED_CODE,
+            message=reason,
+            retryable=True,
+        ),
+    )
 
 
 class NLPProviderBatchConformanceReport(NLPModel):
@@ -168,11 +201,16 @@ def validate_provider_batch_response(
 
     issues: list[NLPProviderBatchConformanceIssue] = []
 
-    def add_issue(code: str, message: str) -> None:
+    def add_issue(
+        code: str,
+        message: str,
+        request_id: str | None = None,
+    ) -> None:
         issues.append(
             NLPProviderBatchConformanceIssue(
                 code=code,
                 message=message,
+                request_id=request_id,
             )
         )
 
@@ -235,8 +273,9 @@ def validate_provider_batch_response(
 
         for provider_issue in report.issues:
             add_issue(
-                f"item_{item.request_id}_{provider_issue.code}",
+                provider_issue.code,
                 provider_issue.message,
+                request_id=item.request_id,
             )
 
     return NLPProviderBatchConformanceReport(
@@ -252,6 +291,7 @@ __all__ = [
     "NLPProviderBatchResponse",
     "NLPProviderBatchConformanceIssue",
     "NLPProviderBatchConformanceReport",
+    "NOT_EXECUTED_CODE",
+    "not_executed_result",
     "validate_provider_batch_response",
 ]
-

@@ -70,12 +70,14 @@ class NLPProviderStreamEvent(NLPModel):
     @field_validator("stream_id", "request_id")
     @classmethod
     def validate_nonblank_identifiers(cls, value: str) -> str:
+        """Identifiers must not be blank."""
         if not value.strip():
             raise ValueError("Identifier must not be blank.")
         return value
 
     @model_validator(mode="after")
-    def validate_event_payload(self) -> "NLPProviderStreamEvent":
+    def validate_event_payload(self) -> "NLPProviderStreamEvent":  # pylint: disable=too-many-branches
+        """Each event type carries exactly its own payload."""
         event_type = self.event_type
 
         if (
@@ -162,7 +164,7 @@ class NLPProviderStreamConformanceReport(NLPModel):
     )
 
 
-def validate_provider_stream_events(
+def validate_provider_stream_events(  # pylint: disable=too-many-branches
     events: list[NLPProviderStreamEvent],
     *,
     stream_id: str,
@@ -292,4 +294,3 @@ __all__ = [
     "NLPProviderStreamConformanceReport",
     "validate_provider_stream_events",
 ]
-
