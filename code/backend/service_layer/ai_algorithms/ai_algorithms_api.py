@@ -10,6 +10,7 @@ from .supervised import SupervisedLearning
 from .supervised import model_selection
 from .time_series import TimeSeriesForecasting
 from .anomaly_detection import AnomalyDetection
+from .anomaly_detection.anomaly_detection import PYOD_MODELS
 from .explainable_ai import ExplainableAI
 from .computer_vision import ComputerVision
 
@@ -50,6 +51,10 @@ class AIAlgorithmsAPI:
             return self.unsupervised.dictionary_learning(data, **kwargs)
         elif method == 'lle':
             return self.unsupervised.lle(data, **kwargs)
+        elif method == 'tsne':
+            return self.unsupervised.tsne(data, **kwargs)
+        elif method == 'umap':
+            return self.unsupervised.umap(data, **kwargs)
         else:
             raise ValueError(f"Unknown reduction method: {method}")
 
@@ -115,6 +120,8 @@ class AIAlgorithmsAPI:
             return self.anomaly.statistical_anomaly(data, **kwargs)
         elif method == 'ensemble':
             return self.anomaly.ensemble_anomaly(data, **kwargs)
+        elif method.startswith('pyod_'):
+            return self.anomaly.pyod_detector(data, method=method[len('pyod_'):], **kwargs)
         else:
             raise ValueError(f"Unknown anomaly detection method: {method}")
 
@@ -198,12 +205,14 @@ class AIAlgorithmsAPI:
         return {
             'clustering': ['kmeans', 'dbscan', 'hierarchical'],
             'dimensionality_reduction': ['pca', 'ica', 'autoencoder',
-                                         'svd', 'dictionary_learning', 'lle'],
+                                         'svd', 'dictionary_learning', 'lle', 'tsne', 'umap'],
             'supervised': ['svm', 'knn', 'naive_bayes', 'sgd', 'rvm'],
             'cross_validation': list(model_selection.CV_METHODS),
             'hyperparameter_search': ['grid', 'randomized'],
             'forecasting': ['prophet', 'arima', 'sarima', 'lstm', 'transformer'],
-            'anomaly_detection': ['isolation_forest', 'one_class_svm', 'spc', 'statistical', 'ensemble'],
+            'anomaly_detection': ['isolation_forest', 'one_class_svm', 'spc', 'statistical', 'ensemble']
+                                 + [f'pyod_{name}' for name in PYOD_MODELS],
+            'hyperparameter_search_bayesian': ['optuna'],
             'explanation': ['shap', 'lime', 'attribution'],
             'rule_extraction': ['tree', 'forest'],
             'causal_discovery': ['pc', 'scm', 'dag'],

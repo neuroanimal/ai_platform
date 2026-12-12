@@ -5,6 +5,8 @@ import numpy as np
 from typing import Dict, Any, Optional, Tuple
 from dataclasses import dataclass
 
+from .._optional import installed, require
+
 try:
     from sklearn.cluster import KMeans, DBSCAN, AgglomerativeClustering
     from sklearn.decomposition import PCA, FastICA, TruncatedSVD
@@ -17,12 +19,10 @@ except ImportError:
 
 # Separate from scikit-learn: only autoencoder() needs TensorFlow, so a missing
 # TensorFlow must not disable the scikit-learn methods (it used to, when both
-# were imported in one try block).
-try:
-    import tensorflow as tf
-    TF_AVAILABLE = True
-except ImportError:
-    TF_AVAILABLE = False
+# were imported in one try block). TensorFlow is imported only when
+# autoencoder() runs: a module-level import made every import of ai_algorithms
+# slow and made a later ``import paddle`` (PaddleOCR) segfault.
+TF_AVAILABLE = installed("tensorflow")
 
 @dataclass
 class ClusterResult:
@@ -184,10 +184,52 @@ class UnsupervisedLearning:
             reconstruction_error=float(model.reconstruction_error_)
         )
 
+    def tsne(self, data: np.ndarray, n_components: int = 2, perplexity: float = 30.0,
+             random_state: Optional[int] = 0, **kwargs) -> DimensionReductionResult:
+        """t-SNE (scikit-learn): non-linear embedding for visualisation.
+
+        Preserves local neighbourhoods, not global distances; there is no
+        ``transform`` for new points. ``perplexity`` must be below ``n_samples``.
+        """
+        if not SKLEARN_AVAILABLE:
+            raise ImportError("scikit-learn required")
+        from sklearn.manifold import TSNE  # pylint: disable=import-outside-toplevel
+
+        model = TSNE(n_components=n_components, perplexity=min(perplexity, len(data) - 1),
+                     random_state=random_state, **kwargs)
+        transformed = model.fit_transform(data)
+
+        return DimensionReductionResult(
+            transformed_data=transformed,
+            reconstruction_error=float(model.kl_divergence_)
+        )
+
+    def umap(self, data: np.ndarray, n_components: int = 2, n_neighbors: int = 15,
+             min_dist: float = 0.1, random_state: Optional[int] = 0,
+             **kwargs) -> DimensionReductionResult:
+        """UMAP (umap-learn): non-linear manifold embedding, faster than t-SNE.
+
+        Keeps more of the global structure than t-SNE and, unlike it, can embed
+        new points: use the reducer from ``umap_reducer`` and its ``transform``.
+        """
+        reducer = self.umap_reducer(n_components, n_neighbors, min_dist, random_state, **kwargs)
+        transformed = reducer.fit_transform(data)
+
+        return DimensionReductionResult(transformed_data=transformed)
+
+    @staticmethod
+    def umap_reducer(n_components: int = 2, n_neighbors: int = 15, min_dist: float = 0.1,
+                     random_state: Optional[int] = 0, **kwargs):
+        """An unfitted ``umap.UMAP`` reducer (use its fit / transform for new data)."""
+        umap = require("umap", "umap-learn")
+        return umap.UMAP(n_components=n_components, n_neighbors=n_neighbors,
+                         min_dist=min_dist, random_state=random_state, **kwargs)
+
     def autoencoder(self, data: np.ndarray, encoding_dim: int = 32, epochs: int = 50) -> DimensionReductionResult:
         """Simple autoencoder for dimensionality reduction"""
         if not TF_AVAILABLE:
             raise ImportError("tensorflow required")
+        tf = require("tensorflow")
 
         input_dim = data.shape[1]
 

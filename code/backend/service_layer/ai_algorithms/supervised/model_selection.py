@@ -7,7 +7,8 @@ Dataset splitting, cross-validation and hyper-parameter search - thin wrappers o
   (k-fold, stratified, group, time series, shuffle, leave-one-out).
 - ``cross_validate_model``: scores of an estimator over a CV scheme.
 - ``grid_search``: exhaustive (``GridSearchCV``) or randomised
-  (``RandomizedSearchCV``) hyper-parameter search.
+  (``RandomizedSearchCV``) hyper-parameter search;
+- ``optuna_search``: Bayesian hyper-parameter search (Optuna, TPE sampler).
 """
 # pylint: disable=invalid-name,too-many-positional-arguments,too-many-instance-attributes
 # X / y follow the scikit-learn naming conventions.
@@ -27,6 +28,8 @@ from sklearn.model_selection import (
     cross_validate,
     train_test_split,
 )
+
+from .._optional import require
 
 CV_METHODS = ("kfold", "stratified", "group", "timeseries", "shuffle", "loo")
 
@@ -175,3 +178,43 @@ def grid_search(estimator, param_grid: Dict[str, Any], X, y, method: str = "kfol
     search.fit(X, y)
     return GridSearchResult(best_params=search.best_params_, best_score=float(search.best_score_),
                             best_estimator=search.best_estimator_, cv_results=search.cv_results_)
+
+
+def optuna_search(estimator, param_space: Dict[str, Any], X, y, n_trials: int = 30,
+                  method: str = "kfold", n_splits: int = 5, scoring: Optional[str] = None,
+                  shuffle: bool = True, random_state: Optional[int] = None,
+                  timeout: Optional[float] = None) -> GridSearchResult:
+    """Bayesian hyper-parameter search with Optuna (TPE sampler), scored by cross-validation.
+
+    ``param_space`` maps a parameter name to a spec:
+    ``("int", low, high)``, ``("float", low, high)``, ``("log", low, high)`` (float on a
+    log scale) or a list of choices. The best estimator is refitted on all data.
+    ``cv_results`` holds the trials (``params`` and ``scores``).
+    """
+    optuna = require("optuna")
+    base = require("sklearn.base", "scikit-learn")
+    cv = make_cv(method, n_splits, shuffle, random_state)
+
+    def suggest(trial, name, spec):
+        if isinstance(spec, (list, tuple)) and spec and spec[0] in ("int", "float", "log"):
+            kind, low, high = spec
+            if kind == "int":
+                return trial.suggest_int(name, int(low), int(high))
+            return trial.suggest_float(name, float(low), float(high), log=kind == "log")
+        return trial.suggest_categorical(name, list(spec))
+
+    def objective(trial):
+        params = {name: suggest(trial, name, spec) for name, spec in param_space.items()}
+        model = base.clone(estimator).set_params(**params)
+        return float(np.mean(cross_validate(model, X, y, cv=cv, scoring=scoring)["test_score"]))
+
+    optuna.logging.set_verbosity(optuna.logging.WARNING)
+    study = optuna.create_study(direction="maximize",
+                                sampler=optuna.samplers.TPESampler(seed=random_state))
+    study.optimize(objective, n_trials=n_trials, timeout=timeout)
+    best = base.clone(estimator).set_params(**study.best_params).fit(X, y)
+    trials = [t for t in study.trials if t.value is not None]
+    return GridSearchResult(best_params=dict(study.best_params), best_score=float(study.best_value),
+                            best_estimator=best,
+                            cv_results={"params": [t.params for t in trials],
+                                        "scores": [t.value for t in trials]})

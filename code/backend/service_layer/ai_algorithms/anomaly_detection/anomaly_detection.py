@@ -22,6 +22,23 @@ try:
 except ImportError:
     RUPTURES_AVAILABLE = False
 
+from .._optional import require
+
+#: PyOD detectors: method -> (module under pyod.models, class); imported on use.
+PYOD_MODELS = {
+    "ecod": ("ecod", "ECOD"),
+    "copod": ("copod", "COPOD"),
+    "knn": ("knn", "KNN"),
+    "lof": ("lof", "LOF"),
+    "hbos": ("hbos", "HBOS"),
+    "iforest": ("iforest", "IForest"),
+    "ocsvm": ("ocsvm", "OCSVM"),
+    "pca": ("pca", "PCA"),
+    "mcd": ("mcd", "MCD"),
+    "loda": ("loda", "LODA"),
+    "autoencoder": ("auto_encoder", "AutoEncoder"),
+}
+
 
 @dataclass
 class AnomalyResult:
@@ -222,4 +239,27 @@ class AnomalyDetection:
             anomaly_scores=ensemble_scores,
             anomalies=ensemble_anomalies,
             threshold=np.percentile(ensemble_scores, 90),
+        )
+
+    def pyod_detector(
+        self, data: np.ndarray, method: str = "ecod", contamination: float = 0.1, **kwargs
+    ) -> AnomalyResult:
+        """Anomaly detection with a PyOD model.
+
+        ``method`` is one of ``PYOD_MODELS`` (e.g. ``ecod``, ``copod``, ``knn``,
+        ``lof``, ``hbos``, ``iforest``, ``ocsvm``, ``pca``, ``mcd``, ``loda``,
+        ``autoencoder``). Unlike the scikit-learn wrappers above, PyOD scores are
+        "higher = more anomalous"; ``threshold`` is the model's own cut-off.
+        """
+        if method not in PYOD_MODELS:
+            raise ValueError(f"Unknown PyOD method: {method}; known: {', '.join(PYOD_MODELS)}")
+        module_name, class_name = PYOD_MODELS[method]
+        module = require(f"pyod.models.{module_name}", "pyod")
+        model = getattr(module, class_name)(contamination=contamination, **kwargs)
+        model.fit(data)
+
+        return AnomalyResult(
+            anomaly_scores=np.asarray(model.decision_scores_),
+            anomalies=np.nonzero(np.asarray(model.labels_) == 1)[0],
+            threshold=float(model.threshold_),
         )

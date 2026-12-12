@@ -6,6 +6,8 @@ import pandas as pd
 from typing import Dict, Any, Optional, Tuple
 from dataclasses import dataclass
 
+from .._optional import installed, require
+
 try:
     from prophet import Prophet
     PROPHET_AVAILABLE = True
@@ -19,11 +21,10 @@ try:
 except ImportError:
     STATSMODELS_AVAILABLE = False
 
-try:
-    import tensorflow as tf
-    TF_AVAILABLE = True
-except ImportError:
-    TF_AVAILABLE = False
+# TensorFlow is imported only when lstm() / temporal_transformer() run: a
+# module-level import made every import of ai_algorithms slow and made a later
+# ``import paddle`` (PaddleOCR) segfault.
+TF_AVAILABLE = installed("tensorflow")
 
 @dataclass
 class ForecastResult:
@@ -94,6 +95,7 @@ class TimeSeriesForecasting:
         """LSTM forecasting"""
         if not TF_AVAILABLE:
             raise ImportError("tensorflow required")
+        tf = require("tensorflow")
 
         # Prepare data
         X, y = self._prepare_lstm_data(data, lookback)
@@ -127,6 +129,7 @@ class TimeSeriesForecasting:
         """Temporal Transformer forecasting"""
         if not TF_AVAILABLE:
             raise ImportError("tensorflow required")
+        tf = require("tensorflow")
 
         # Prepare data
         X, y = self._prepare_lstm_data(data, seq_len)

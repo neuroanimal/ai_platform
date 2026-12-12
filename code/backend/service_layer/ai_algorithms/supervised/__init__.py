@@ -12,6 +12,7 @@ from .model_selection import (
     cross_validation_splits,
     grid_search,
     make_cv,
+    optuna_search,
     train_validation_test_split,
 )
 
@@ -28,5 +29,6 @@ __all__ = [
     'cross_validation_splits',
     'grid_search',
     'make_cv',
+    'optuna_search',
     'train_validation_test_split',
 ]
