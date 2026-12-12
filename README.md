@@ -361,6 +361,35 @@ pytest --import-mode=importlib -q test/basic-structural/static/basic_unit_test/b
 pytest --import-mode=importlib -q test/functional/integration_test/test_ai_algorithms_models.py
 ```
 
+## MCP server (ai_algorithms)
+
+`ai_algorithms_mcp_server` exposes `ocr`, `translate`, `zero_shot`, `keywords`,
+`analyze`, `kg_query` and `available_methods` as MCP tools over stdio (FastMCP,
+`pip install fastmcp`). It uses the same functions as the CLI. A missing model
+or library comes back as a tool error, not a crash.
+
+```bash
+python -m ai_platform.backend.ui_layer.mcp.ai_algorithms_mcp_server
+```
+
+Register it in kiro-cli (`~/.kiro/settings/mcp.json`) or Claude Desktop
+(`claude_desktop_config.json`), with the venv's Python:
+
+```json
+{
+  "mcpServers": {
+    "ai-algorithms": {
+      "command": "/home/estagrz/repo/.venv.ai313/bin/python",
+      "args": ["-m", "ai_platform.backend.ui_layer.mcp.ai_algorithms_mcp_server"],
+      "env": {"OMP_NUM_THREADS": "2", "TF_CPP_MIN_LOG_LEVEL": "3"}
+    }
+  }
+}
+```
+
+Test (in-memory client, no network):
+`pytest --import-mode=importlib test/basic-structural/static/basic_unit_test/backend/test_ai_algorithms_mcp_server.py`
+
 ## Browser chat
 
 Local chat with streaming, documents (RAG) and tools:
