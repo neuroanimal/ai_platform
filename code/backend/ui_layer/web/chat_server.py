@@ -227,6 +227,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--allow-python", action="store_true",
                         help="let the agent run Python in a bubblewrap sandbox (no network, "
                              "no access to your files)")
+    parser.add_argument("--allow-algorithms", action="store_true",
+                        help="give the agent translate, classify, keywords and analysis tools "
+                             "(OCR and SPARQL on files of --workspace)")
     parser.add_argument("--no-auto-model", action="store_true",
                         help="do not offer the automatic model choice")
     parser.add_argument("--max-seconds", type=float, default=300.0,
@@ -256,7 +259,7 @@ def main(argv: Optional[list] = None) -> int:
         MemoryStore(args.memory, embedder=create_embedder(args.embedder))
     skills = Skills(memory=memory, workspace=args.workspace,
                     workspace_writable=args.workspace_writable, sqlite=args.sqlite,
-                    python=args.allow_python)
+                    python=args.allow_python, algorithms=args.allow_algorithms)
     router = None
     if not args.no_auto_model:
         ollama = OllamaAdapter()

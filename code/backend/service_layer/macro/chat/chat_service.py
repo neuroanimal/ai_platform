@@ -52,6 +52,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, Iterator, List, Optional, Sequence
 
 from ai_platform.backend.domain_layer.business_logic.rag_benchmark.qa_sets import get_qa_set
+from ai_platform.backend.service_layer.macro.chat.algorithm_tools import algorithm_tools
 from ai_platform.common.agent.agent_loop import ToolAgent
 from ai_platform.common.agent.builtin_tools import default_tools, rag_search_tool
 from ai_platform.common.agent.memory import MemoryStore, MemoryStoreError, memory_tools
@@ -264,7 +265,8 @@ class Skills:
     ``workspace``: a directory the agent may read (``workspace_writable`` lets it
     write there too - a side effect, so the agent is allowed side effects only
     then); ``sqlite``: a database it may query read-only; ``python``: run code
-    in the bubblewrap sandbox.
+    in the bubblewrap sandbox; ``algorithms``: translate, zero-shot, keywords, analysis
+    tools (OCR and SPARQL too when a ``workspace`` is set, limited to it).
     """
 
     memory: Optional[MemoryStore] = None
@@ -272,6 +274,7 @@ class Skills:
     workspace_writable: bool = False
     sqlite: Optional[str] = None
     python: bool = False
+    algorithms: bool = False
 
     @property
     def allow_side_effects(self) -> bool:
@@ -289,13 +292,16 @@ class Skills:
             tools += sqlite_tools(self.sqlite)
         if self.python:
             tools += python_tools()
+        if self.algorithms:
+            tools += algorithm_tools(self.workspace)
         return tools
 
     def describe(self) -> Dict[str, Any]:
         """Enabled skills, for the status endpoint."""
         return {"memory": str(self.memory.path) if self.memory else None,
                 "workspace": self.workspace, "workspace_writable": self.workspace_writable,
-                "sqlite": self.sqlite, "python_sandbox": self.python}
+                "sqlite": self.sqlite, "python_sandbox": self.python,
+                "algorithms": self.algorithms}
 
 
 class ChatService:  # pylint: disable=too-many-instance-attributes

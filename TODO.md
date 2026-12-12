@@ -2,6 +2,8 @@
 
 ## Next, in this order (agreed 2026-12-12)
 
+0a. From 02_cli_and_chat_tools: add `--engine`/`--model` options for zero-shot and translate model paths; a chat-tool GUI test with a real model-driven agent run was not done.
+
 0. Found in 01_cleanup (explainable_ai, not fixed, not in scope):
    - `lime_explanation` crashes: LIME's `as_list()` returns strings like "-0.55 < a <= 0.33", not names or indices; use `as_map()`;
    - `build_scm` fails with pgmpy: `BayesianNetwork` is deprecated, use `DiscreteBayesianNetwork`;
