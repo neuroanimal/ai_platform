@@ -24,6 +24,7 @@ lacks a key, raises an `LLMError` subclass (`llm_exception.py`).
 | `AnthropicAdapter` | Messages API | `https://api.anthropic.com` | `ANTHROPIC_API_KEY` |
 | `CohereAdapter` | Chat v2 | `https://api.cohere.com` | `CO_API_KEY` |
 | `ReplicateAdapter` | Predictions | `https://api.replicate.com` | `REPLICATE_API_TOKEN` |
+| `LiteLLMAdapter` | LiteLLM gateway (`ollama/qwen2.5:0.5b`, `openai/...`; needs `litellm`) | set `api_base` | per provider, `api_key_env` |
 | `BedrockAdapter` | Converse (boto3) | AWS region | AWS credential chain |
 
 Hosted adapters have no default `model`: provider model names change faster
@@ -50,3 +51,11 @@ result = llm.chat_completion([{"role": "user", "content": "..."}])
 print(result.text, result.finish_reason, result.truncated, result.usage)
 llm.shutdown()
 ```
+
+## Typed answers
+
+`structured_output(llm_or_base_url, model, PydanticModel, prompt)` in
+`structured_output.py` returns a validated pydantic object (Instructor, JSON
+mode, re-asks with the validation error up to `max_retries`). Verified live on
+Ollama with `qwen2.5:3b`. The PydanticAI counterpart is
+`common/framework/pydantic_ai_adapter.py`.
