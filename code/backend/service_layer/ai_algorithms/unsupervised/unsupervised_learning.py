@@ -11,11 +11,17 @@ try:
     from sklearn.decomposition import DictionaryLearning, MiniBatchDictionaryLearning
     from sklearn.manifold import LocallyLinearEmbedding
     from sklearn.preprocessing import StandardScaler
-    import tensorflow as tf
     SKLEARN_AVAILABLE = True
-    TF_AVAILABLE = True
 except ImportError:
     SKLEARN_AVAILABLE = False
+
+# Separate from scikit-learn: only autoencoder() needs TensorFlow, so a missing
+# TensorFlow must not disable the scikit-learn methods (it used to, when both
+# were imported in one try block).
+try:
+    import tensorflow as tf
+    TF_AVAILABLE = True
+except ImportError:
     TF_AVAILABLE = False
 
 @dataclass

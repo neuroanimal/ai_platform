@@ -27,12 +27,22 @@ except ImportError:
 
 try:
     import networkx as nx
+    NETWORKX_AVAILABLE = True
+except ImportError:
+    NETWORKX_AVAILABLE = False
+
+# Separate from networkx: build_dag() needs only networkx, so a missing pgmpy
+# must not disable it (it used to, when both were imported in one try block).
+try:
     import pgmpy
     from pgmpy.models import BayesianNetwork
     from pgmpy.estimators import PC
-    CAUSAL_AVAILABLE = True
+    PGMPY_AVAILABLE = True
 except ImportError:
-    CAUSAL_AVAILABLE = False
+    PGMPY_AVAILABLE = False
+
+# Kept for backward compatibility: True when everything causal is available.
+CAUSAL_AVAILABLE = NETWORKX_AVAILABLE and PGMPY_AVAILABLE
 
 @dataclass
 class ExplanationResult:
@@ -194,7 +204,7 @@ class ExplainableAI:
     def build_scm(self, data: np.ndarray, feature_names: List[str],
                   causal_structure: List[Tuple[str, str]]) -> CausalResult:
         """Build Structural Causal Model (SCM)"""
-        if not CAUSAL_AVAILABLE:
+        if not PGMPY_AVAILABLE:
             raise ImportError("pgmpy required")
 
         # Create Bayesian Network with given structure
@@ -219,7 +229,7 @@ class ExplainableAI:
 
     def build_dag(self, adjacency_matrix: np.ndarray, feature_names: List[str]) -> CausalResult:
         """Build Directed Acyclic Graph (DAG)"""
-        if not CAUSAL_AVAILABLE:
+        if not NETWORKX_AVAILABLE:
             raise ImportError("networkx required")
 
         # Create directed graph
