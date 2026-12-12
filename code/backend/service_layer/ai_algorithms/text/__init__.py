@@ -7,6 +7,8 @@ from .few_shot import FewShotClassifier
 from .translation import Translator
 from .text_mining import TextMining, TopicModelResult, tokenize
 from .linguistic import LinguisticAnalyzer, LinguisticAnalysis
+from .documents import to_markdown
+from .pii import PIIDetector, PIIFinding
 
 __all__ = [
     'ZeroShotClassifier',
@@ -18,4 +20,7 @@ __all__ = [
     'tokenize',
     'LinguisticAnalyzer',
     'LinguisticAnalysis',
+    'to_markdown',
+    'PIIDetector',
+    'PIIFinding',
 ]
