@@ -2,6 +2,10 @@
 
 ## Next, in this order (agreed 2026-12-12)
 
+0. Found in 01_cleanup (explainable_ai, not fixed, not in scope):
+   - `lime_explanation` crashes: LIME's `as_list()` returns strings like "-0.55 < a <= 0.33", not names or indices; use `as_map()`;
+   - `build_scm` fails with pgmpy: `BayesianNetwork` is deprecated, use `DiscreteBayesianNetwork`;
+   - `causal_discovery_pc` still emits a pgmpy FutureWarning (`pearsonr`) at run time.
 1. Missing concepts from the 2026-12-12 list, each 1-3 h:
    - (z7) perceptron: Rosenblatt perceptron, own implementation and scikit-learn's;
    - (z4) RNN: a simple RNN/GRU sequence classifier, like `CNNClassifier`;
