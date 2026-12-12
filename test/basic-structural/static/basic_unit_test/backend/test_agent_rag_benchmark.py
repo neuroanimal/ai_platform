@@ -108,3 +108,54 @@ def test_rescreen_uses_current_task_definitions(tmp_path):
     new = json.loads((tmp_path / "new.json").read_text(encoding="utf-8"))
     row = next(r for r in new["results"] if r["task_id"] == "lookup_founder_en")
     assert row["screening"].startswith("candidate_correct") and "rescreened_at_utc" in new
+
+
+class PlanningLLM(ScriptedAgentLLM):
+    """Orchestrator: plans a search of the question, then answers it."""
+
+    opened = []
+
+    def __init__(self, model):
+        super().__init__(model)
+        PlanningLLM.opened.append(model)
+
+    def stream_chat(self, messages, **_):
+        """Planner prompt -> a search plan; otherwise the expected answer."""
+        from ai_platform.common.llm.chat_result import StreamChunk  # pylint: disable=import-outside-toplevel
+        question = next(m["content"] for m in messages if m["role"] == "user")
+        if "You plan how to answer" in messages[0]["content"]:
+            text = json.dumps({"steps": [{"kind": "search", "input": question},
+                                         {"kind": "answer"}]})
+        else:
+            text = f"Odpowiedź: {ANSWERS[question]}"
+        yield StreamChunk(text, "stop")
+
+
+def test_orchestrator_variant_and_auto_routing():
+    from ai_platform.backend.service_layer.macro.agent_benchmark.agent_rag_evaluator import (  # pylint: disable=import-outside-toplevel
+        ALL_VARIANTS,
+    )
+    assert ALL_VARIANTS[-1] == "orchestrator" and "orchestrator" not in VARIANTS
+    PlanningLLM.opened = []
+    with pytest.raises(ValueError):
+        evaluate_agent_rag(["auto"], PlanningLLM, HashingEmbedder(), variants=["orchestrator"])
+    routes = []
+
+    def router(kind, question):
+        routes.append(kind)
+        return {"tools": "planner", "documents": "reader"}.get(kind, "planner")
+
+    report = evaluate_agent_rag(["m", "auto"], PlanningLLM, HashingEmbedder(),
+                                variants=["rag", "orchestrator"], router=router)
+    summary = {(s["model"], s["variant"]): s for s in report["summary"]}
+    assert set(summary) == {("m", "rag"), ("m", "orchestrator"), ("auto", "orchestrator")}
+    assert summary[("m", "orchestrator")]["correct"] == 11
+    assert summary[("m", "orchestrator")]["mean_model_calls"] == 2  # plan + answer
+    assert summary[("auto", "orchestrator")]["correct"] == 11
+    auto_rows = [r for r in report["results"] if r["model"] == "auto"]
+    assert all(r["plan"]["source"] == "planner" and r["tools_used"] == ["search_documents"]
+               for r in auto_rows)
+    assert {tuple(r["models_used"]) for r in auto_rows} <= {("planner", "reader"),
+                                                           ("planner",)}
+    assert set(routes) <= {"tools", "documents"}
+    assert sorted(PlanningLLM.opened) == ["m", "planner", "reader"]  # one adapter per name

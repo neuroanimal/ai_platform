@@ -12,6 +12,13 @@ current task definitions, without calling a model.
 Provider is Ollama by default (``--provider localai`` for LocalAI); the
 corpus is indexed with ``--embedder``. ``--variants`` picks a subset of
 rag, agent_search, agent_search_calc.
+
+Orchestrator v0 (2026-11-30) is the opt-in variant ``orchestrator``; the
+model name ``auto`` routes each of its steps through the model catalog
+(the benchmark reports on disk and the models installed in Ollama)::
+
+    python -m ai_platform.backend.ui_layer.cli.agent_rag_benchmark_cli \\
+        --models auto gemma3:4b --variants orchestrator --output results/orch.json
 """
 
 import argparse
@@ -22,9 +29,14 @@ from pathlib import Path
 from typing import List, Optional
 
 from ai_platform.backend.service_layer.macro.agent_benchmark.agent_rag_evaluator import (
+    ALL_VARIANTS,
+    AUTO_MODEL,
     VARIANTS,
     evaluate_agent_rag,
     rescreen,
+)
+from ai_platform.backend.service_layer.macro.model_routing.model_catalog_service import (
+    ModelCatalogService,
 )
 from ai_platform.backend.service_layer.macro.chat.chat_service import DEFAULT_MIN_SCORE
 from ai_platform.backend.ui_layer.cli.benchmark_report_rendering import html_table, md_table
@@ -72,6 +84,22 @@ def write_reports(report, output: Path, title: str) -> List[Path]:
     return [output, output.with_suffix(".html"), output.with_suffix(".md")]
 
 
+def _catalog_router(parser, args, default_url):
+    """``router(kind, question)`` -> model name, from the model catalog (Ollama only)."""
+    if args.provider != "ollama":
+        parser.error(f"model {AUTO_MODEL!r} needs --provider ollama (the model catalog)")
+    facts = OllamaAdapter()
+    facts.initialize({"model": "-", "base_url": args.base_url or default_url, "timeout": 10})
+    catalog = ModelCatalogService(facts.model_facts)
+
+    def router(kind, question):
+        decision = catalog.decide(kind, question)
+        print(f"    route {kind} -> {decision.model}", file=sys.stderr)
+        return decision.model
+
+    return router
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     """CLI entry point."""
     parser = argparse.ArgumentParser(prog="agent_rag_benchmark",
@@ -82,7 +110,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--rescreen", metavar="REPORT",
                         help="screen an existing report again with the current task "
                              "definitions (no model calls); writes to --output")
-    parser.add_argument("--variants", nargs="+", choices=VARIANTS, default=list(VARIANTS))
+    parser.add_argument("--variants", nargs="+", choices=ALL_VARIANTS, default=list(VARIANTS),
+                        help="default: all but the opt-in orchestrator")
     parser.add_argument("--agent-mode", choices=["auto", "native", "json"], default="auto")
     parser.add_argument("--embedder", default="ollama:bge-m3")
     parser.add_argument("--top-k", type=int, default=3)
@@ -114,11 +143,12 @@ def main(argv: Optional[List[str]] = None) -> int:
                         "timeout": args.timeout})
         return llm
 
+    router = _catalog_router(parser, args, default_url) if AUTO_MODEL in args.models else None
     report = evaluate_agent_rag(args.models, factory, create_embedder(args.embedder),
                                 variants=args.variants, top_k=args.top_k,
                                 agent_mode=args.agent_mode, max_steps=args.max_steps,
                                 min_score=args.min_score if args.min_score >= 0 else None,
-                                prompt=args.prompt,
+                                prompt=args.prompt, router=router,
                                 progress=lambda m: print(m, file=sys.stderr))
     for path in write_reports(report, Path(args.output), args.title):
         print(path.resolve())
