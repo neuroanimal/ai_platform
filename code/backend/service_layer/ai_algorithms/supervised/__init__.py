@@ -1,0 +1,32 @@
+"""
+Supervised Learning Algorithms and model selection
+"""
+from .supervised_learning import SupervisedLearning, SupervisedResult
+from .rvm import RelevanceVectorClassifier, RelevanceVectorRegressor
+from .model_selection import (
+    CV_METHODS,
+    CrossValidationResult,
+    DataSplit,
+    GridSearchResult,
+    cross_validate_model,
+    cross_validation_splits,
+    grid_search,
+    make_cv,
+    train_validation_test_split,
+)
+
+__all__ = [
+    'SupervisedLearning',
+    'SupervisedResult',
+    'RelevanceVectorClassifier',
+    'RelevanceVectorRegressor',
+    'CV_METHODS',
+    'CrossValidationResult',
+    'DataSplit',
+    'GridSearchResult',
+    'cross_validate_model',
+    'cross_validation_splits',
+    'grid_search',
+    'make_cv',
+    'train_validation_test_split',
+]

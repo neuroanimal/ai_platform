@@ -6,6 +6,8 @@ import numpy as np
 import pandas as pd
 
 from .unsupervised import UnsupervisedLearning
+from .supervised import SupervisedLearning
+from .supervised import model_selection
 from .time_series import TimeSeriesForecasting
 from .anomaly_detection import AnomalyDetection
 from .explainable_ai import ExplainableAI
@@ -16,6 +18,7 @@ class AIAlgorithmsAPI:
 
     def __init__(self):
         self.unsupervised = UnsupervisedLearning()
+        self.supervised = SupervisedLearning()
         self.time_series = TimeSeriesForecasting()
         self.anomaly = AnomalyDetection()
         self.explainable = ExplainableAI()
@@ -41,8 +44,47 @@ class AIAlgorithmsAPI:
             return self.unsupervised.ica(data, **kwargs)
         elif method == 'autoencoder':
             return self.unsupervised.autoencoder(data, **kwargs)
+        elif method == 'svd':
+            return self.unsupervised.svd(data, **kwargs)
+        elif method == 'dictionary_learning':
+            return self.unsupervised.dictionary_learning(data, **kwargs)
+        elif method == 'lle':
+            return self.unsupervised.lle(data, **kwargs)
         else:
             raise ValueError(f"Unknown reduction method: {method}")
+
+    # Supervised Learning shortcuts
+    def fit_supervised(self, X: np.ndarray, y: np.ndarray, method: str = 'svm', **kwargs):
+        """Unified supervised fitting interface (pass task='regression' where supported)"""
+        if method == 'svm':
+            return self.supervised.svm(X, y, **kwargs)
+        elif method == 'knn':
+            return self.supervised.knn(X, y, **kwargs)
+        elif method == 'naive_bayes':
+            return self.supervised.naive_bayes(X, y, **kwargs)
+        elif method == 'sgd':
+            return self.supervised.sgd(X, y, **kwargs)
+        elif method == 'rvm':
+            return self.supervised.rvm(X, y, **kwargs)
+        else:
+            raise ValueError(f"Unknown supervised method: {method}")
+
+    # Model selection shortcuts
+    def split_dataset(self, X, y=None, **kwargs):
+        """Train / validation / test split"""
+        return model_selection.train_validation_test_split(X, y, **kwargs)
+
+    def cross_validation_splits(self, X, y=None, method: str = 'kfold', **kwargs):
+        """Index pairs of a cross-validation scheme"""
+        return model_selection.cross_validation_splits(X, y, method=method, **kwargs)
+
+    def cross_validate(self, estimator, X, y, method: str = 'kfold', **kwargs):
+        """Cross-validated scores of an estimator"""
+        return model_selection.cross_validate_model(estimator, X, y, method=method, **kwargs)
+
+    def grid_search(self, estimator, param_grid: Dict[str, Any], X, y, **kwargs):
+        """Hyper-parameter search (grid or randomised)"""
+        return model_selection.grid_search(estimator, param_grid, X, y, **kwargs)
 
     # Time Series shortcuts
     def forecast(self, data: Union[np.ndarray, pd.DataFrame], method: str = 'prophet', **kwargs):
@@ -155,7 +197,11 @@ class AIAlgorithmsAPI:
         """Get all available methods for each category"""
         return {
             'clustering': ['kmeans', 'dbscan', 'hierarchical'],
-            'dimensionality_reduction': ['pca', 'ica', 'autoencoder'],
+            'dimensionality_reduction': ['pca', 'ica', 'autoencoder',
+                                         'svd', 'dictionary_learning', 'lle'],
+            'supervised': ['svm', 'knn', 'naive_bayes', 'sgd', 'rvm'],
+            'cross_validation': list(model_selection.CV_METHODS),
+            'hyperparameter_search': ['grid', 'randomized'],
             'forecasting': ['prophet', 'arima', 'sarima', 'lstm', 'transformer'],
             'anomaly_detection': ['isolation_forest', 'one_class_svm', 'spc', 'statistical', 'ensemble'],
             'explanation': ['shap', 'lime', 'attribution'],

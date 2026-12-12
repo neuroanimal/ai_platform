@@ -7,7 +7,9 @@ from dataclasses import dataclass
 
 try:
     from sklearn.cluster import KMeans, DBSCAN, AgglomerativeClustering
-    from sklearn.decomposition import PCA, FastICA
+    from sklearn.decomposition import PCA, FastICA, TruncatedSVD
+    from sklearn.decomposition import DictionaryLearning, MiniBatchDictionaryLearning
+    from sklearn.manifold import LocallyLinearEmbedding
     from sklearn.preprocessing import StandardScaler
     import tensorflow as tf
     SKLEARN_AVAILABLE = True
@@ -27,6 +29,8 @@ class DimensionReductionResult:
     transformed_data: np.ndarray
     components: Optional[np.ndarray] = None
     explained_variance: Optional[np.ndarray] = None
+    singular_values: Optional[np.ndarray] = None
+    reconstruction_error: Optional[float] = None
 
 class UnsupervisedLearning:
     """Minimal wrappers for unsupervised learning algorithms"""
@@ -99,6 +103,79 @@ class UnsupervisedLearning:
         return DimensionReductionResult(
             transformed_data=transformed,
             components=model.components_
+        )
+
+    def svd(self, data: np.ndarray, n_components: Optional[int] = None, truncated: bool = True,
+            **kwargs) -> DimensionReductionResult:
+        """Singular Value Decomposition X = U S V^T.
+
+        ``truncated=True`` uses scikit-learn's TruncatedSVD (no centring, works on
+        sparse matrices, e.g. TF-IDF - this is LSA); ``n_components`` defaults to
+        ``min(n_samples, n_features) - 1``. ``truncated=False`` is the exact
+        ``numpy.linalg.svd``; the projection U*S is cut to ``n_components``.
+        """
+        if not truncated:
+            u, s, vt = np.linalg.svd(np.asarray(data, dtype=float), full_matrices=False)
+            k = len(s) if n_components is None else n_components
+            return DimensionReductionResult(
+                transformed_data=u[:, :k] * s[:k],
+                components=vt[:k],
+                explained_variance=(s[:k] ** 2) / np.sum(s ** 2),
+                singular_values=s[:k]
+            )
+        if not SKLEARN_AVAILABLE:
+            raise ImportError("scikit-learn required")
+
+        k = n_components if n_components is not None else max(1, min(data.shape) - 1)
+        model = TruncatedSVD(n_components=k, **kwargs)
+        transformed = model.fit_transform(data)
+
+        return DimensionReductionResult(
+            transformed_data=transformed,
+            components=model.components_,
+            explained_variance=model.explained_variance_ratio_,
+            singular_values=model.singular_values_
+        )
+
+    def dictionary_learning(self, data: np.ndarray, n_components: int = 8, alpha: float = 1.0,
+                            mini_batch: bool = False, **kwargs) -> DimensionReductionResult:
+        """Sparse dictionary learning: X ~ codes @ dictionary, codes L1-sparse.
+
+        ``transformed_data`` holds the sparse codes, ``components`` the learned
+        dictionary atoms; ``alpha`` controls sparsity. ``mini_batch=True`` uses
+        MiniBatchDictionaryLearning for larger datasets.
+        """
+        if not SKLEARN_AVAILABLE:
+            raise ImportError("scikit-learn required")
+
+        cls = MiniBatchDictionaryLearning if mini_batch else DictionaryLearning
+        model = cls(n_components=n_components, alpha=alpha, **kwargs)
+        codes = model.fit_transform(data)
+        error = float(np.linalg.norm(data - codes @ model.components_) / np.linalg.norm(data))
+
+        return DimensionReductionResult(
+            transformed_data=codes,
+            components=model.components_,
+            reconstruction_error=error
+        )
+
+    def lle(self, data: np.ndarray, n_components: int = 2, n_neighbors: int = 10,
+            method: str = 'standard', **kwargs) -> DimensionReductionResult:
+        """Locally Linear Embedding (non-linear manifold learning).
+
+        ``method`` is one of scikit-learn's ``standard``, ``modified``, ``hessian``
+        or ``ltsa``; ``hessian`` needs ``n_neighbors > n_components * (n_components + 3) / 2``.
+        """
+        if not SKLEARN_AVAILABLE:
+            raise ImportError("scikit-learn required")
+
+        model = LocallyLinearEmbedding(n_components=n_components, n_neighbors=n_neighbors,
+                                       method=method, **kwargs)
+        transformed = model.fit_transform(data)
+
+        return DimensionReductionResult(
+            transformed_data=transformed,
+            reconstruction_error=float(model.reconstruction_error_)
         )
 
     def autoencoder(self, data: np.ndarray, encoding_dim: int = 32, epochs: int = 50) -> DimensionReductionResult:
