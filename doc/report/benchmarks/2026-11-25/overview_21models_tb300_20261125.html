@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>21 local models, time-budget protocol (300 s), 25-26 Nov 2026</title><style>table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #999;padding:3px 6px;text-align:left}</style></head><body>
+<h1>21 local models, time-budget protocol (300 s), 25-26 Nov 2026</h1>
+<p>Screening is a rule-based pre-assessment, not a verdict: &#x27;correct&#x27; and &#x27;incorrect&#x27; are candidates, &#x27;manual review&#x27; needs a human. Latency is wall-clock time per request after a warm-up, on this machine.</p>
+<ul>
+<li>Protocol: same wall-clock budget per request for every model (300 s), max_tokens 16384 as a backstop only, loop detection after 10 repetitions, temperature 0, 2 runs per task, warm-up before measuring. Ollama on CPU, AMD Ryzen AI 7 PRO 350, 31 GB RAM, no GPU offload.</li>
+<li>Correct = candidate_correct* of the rule-based screening (version 4.8), not reviewed by a human for this run. Total = PL + EN out of 64.</li>
+<li>Timing caveat: the assistant&#x27;s own test runs loaded the CPU during the gemma3:12b (23:04 to 23:29 UTC) and qwen3:4b-instruct (23:30 to 23:44 UTC) windows, so their seconds may be overstated; their scores are not affected.</li>
+<li>bielik-11b-v3.1 answers most English questions in Polish (24/32), which costs it the EN score; pllum-12b does it in 8/32. &#x27;EN answers in Polish&#x27; is a heuristic (Polish letters or common Polish words in the answer).</li>
+<li>Agent-RAG: prompt v2, min_score 0.6 (bge-m3), top_k 3, max 5 steps. Rows for older models come from the 24 Nov v2 runs; bielik-4.5b fp16 was run in two variants only. pllum and bielik-11b-v3.1 do not call tools in the agent variants (retrieval 0/9), so they need the search_first_calc variant.</li>
+</ul>
+<table>
+<caption>Bilingual reasoning, 16 tasks x 2 runs per language</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">PL correct</th><th scope="col">EN correct</th><th scope="col">Total</th><th scope="col">PL median s</th><th scope="col">EN median s</th><th scope="col">p90 s</th><th scope="col">First token median s</th><th scope="col">Time limit stops</th><th scope="col">Loop stops</th><th scope="col">EN answers in Polish</th><th scope="col">Run window UTC</th></tr></thead>
+<tbody>
+<tr><th scope="row">bielik-4.5b-v3:q8_0</th><td>28/32</td><td>30/32</td><td>58</td><td>24.7</td><td>19.4</td><td>53.6</td><td>0.7</td><td>0</td><td>0</td><td>0/32</td><td>2026-11-25T15:17 to 15:49</td></tr>
+<tr><th scope="row">bielik-minitron-7b-v3:q4_k_m</th><td>28/32</td><td>28/32</td><td>56</td><td>23.0</td><td>11.2</td><td>26.7</td><td>0.7</td><td>0</td><td>0</td><td>0/32</td><td>2026-11-25T22:27 to 22:44</td></tr>
+<tr><th scope="row">bielik-11b-v2.6:q4_k_m</th><td>26/32</td><td>28/32</td><td>54</td><td>61.3</td><td>24.8</td><td>115.1</td><td>1.2</td><td>2</td><td>0</td><td>0/32</td><td>2026-11-25T16:56 to 17:57</td></tr>
+<tr><th scope="row">llama3.1:8b</th><td>26/32</td><td>26/32</td><td>52</td><td>4.5</td><td>9.3</td><td>20.9</td><td>0.5</td><td>0</td><td>0</td><td>2/32</td><td>2026-11-25T17:58 to 18:07</td></tr>
+<tr><th scope="row">phi4-mini</th><td>26/32</td><td>26/32</td><td>52</td><td>5.9</td><td>4.6</td><td>11.2</td><td>0.3</td><td>0</td><td>0</td><td>0/32</td><td>2026-11-25T18:07 to 18:15</td></tr>
+<tr><th scope="row">pllum-8b-2512:q4_k_m</th><td>24/32</td><td>28/32</td><td>52</td><td>3.3</td><td>2.0</td><td>20.2</td><td>0.5</td><td>0</td><td>0</td><td>0/32</td><td>2026-11-25T22:45 to 22:54</td></tr>
+<tr><th scope="row">gemma3:12b</th><td>27/32</td><td>24/32</td><td>51</td><td>15.4</td><td>19.3</td><td>50.4</td><td>1.2</td><td>0</td><td>0</td><td>0/32</td><td>2026-11-25T23:04 to 23:29</td></tr>
+<tr><th scope="row">llama3.2:3b</th><td>24/32</td><td>26/32</td><td>50</td><td>1.9</td><td>3.7</td><td>9.1</td><td>0.2</td><td>0</td><td>0</td><td>0/32</td><td>2026-11-25T14:38 to 14:43</td></tr>
+<tr><th scope="row">gemma3:4b</th><td>24/32</td><td>26/32</td><td>50</td><td>5.7</td><td>8.8</td><td>20.5</td><td>0.4</td><td>0</td><td>0</td><td>0/32</td><td>2026-11-25T14:46 to 14:56</td></tr>
+<tr><th scope="row">pllum-12b-2512:q4_k_m</th><td>28/32</td><td>22/32</td><td>50</td><td>3.9</td><td>3.5</td><td>23.5</td><td>0.6</td><td>0</td><td>2</td><td>8/32</td><td>2026-11-25T22:55 to 23:03</td></tr>
+<tr><th scope="row">qwen2.5:1.5b</th><td>21/32</td><td>28/32</td><td>49</td><td>2.7</td><td>4.0</td><td>8.1</td><td>0.2</td><td>2</td><td>3</td><td>2/32</td><td>2026-11-25T14:12 to 14:26</td></tr>
+<tr><th scope="row">bielik-4.5b-v3:fp16</th><td>22/32</td><td>26/32</td><td>48</td><td>51.5</td><td>32.0</td><td>123.3</td><td>0.8</td><td>2</td><td>0</td><td>0/32</td><td>2026-11-25T15:50 to 16:54</td></tr>
+<tr><th scope="row">qwen3:4b</th><td>26/32</td><td>22/32</td><td>48</td><td>71.6</td><td>67.2</td><td>247.4</td><td>0.5</td><td>3</td><td>0</td><td>0/32</td><td>2026-11-25T18:15 to 19:57</td></tr>
+<tr><th scope="row">qwen3:4b-instruct</th><td>22/32</td><td>26/32</td><td>48</td><td>13.0</td><td>10.7</td><td>23.6</td><td>0.4</td><td>0</td><td>0</td><td>2/32</td><td>2026-11-25T23:30 to 23:44</td></tr>
+<tr><th scope="row">gemma3:1b</th><td>20/32</td><td>26/32</td><td>46</td><td>1.7</td><td>2.3</td><td>6.1</td><td>0.1</td><td>0</td><td>0</td><td>0/32</td><td>2026-11-25T14:43 to 14:46</td></tr>
+<tr><th scope="row">phi3:mini</th><td>20/32</td><td>26/32</td><td>46</td><td>6.9</td><td>5.9</td><td>52.6</td><td>0.4</td><td>0</td><td>6</td><td>2/32</td><td>2026-11-25T14:56 to 15:12</td></tr>
+<tr><th scope="row">qwen2.5:3b</th><td>18/32</td><td>26/32</td><td>44</td><td>4.8</td><td>6.9</td><td>14.8</td><td>0.3</td><td>0</td><td>0</td><td>0/32</td><td>2026-11-25T14:26 to 14:34</td></tr>
+<tr><th scope="row">bielik-1.5b-v3:q4_k_m</th><td>19/32</td><td>25/32</td><td>44</td><td>1.5</td><td>3.0</td><td>7.2</td><td>0.1</td><td>0</td><td>0</td><td>0/32</td><td>2026-11-25T15:13 to 15:16</td></tr>
+<tr><th scope="row">bielik-11b-v3.1:q4_k_m</th><td>24/32</td><td>18/32</td><td>42</td><td>26.1</td><td>27.1</td><td>52.3</td><td>1.5</td><td>0</td><td>0</td><td>24/32</td><td>2026-11-25T21:56 to 22:26</td></tr>
+<tr><th scope="row">qwen2.5:0.5b</th><td>7/32</td><td>26/32</td><td>33</td><td>0.3</td><td>1.1</td><td>3.6</td><td>0.1</td><td>0</td><td>3</td><td>0/32</td><td>2026-11-25T14:10 to 14:12</td></tr>
+<tr><th scope="row">llama3.2:1b</th><td>14/32</td><td>18/32</td><td>32</td><td>1.3</td><td>1.8</td><td>6.1</td><td>0.1</td><td>0</td><td>0</td><td>0/32</td><td>2026-11-25T14:35 to 14:37</td></tr>
+</tbody>
+</table>
+<table>
+<caption>Agent-RAG, 11 tasks per variant</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">rag</th><th scope="col">agent_search</th><th scope="col">agent_search_calc</th><th scope="col">search_first_calc</th><th scope="col">Best</th><th scope="col">rag mean s</th><th scope="col">Report</th></tr></thead>
+<tbody>
+<tr><th scope="row">gemma3:4b</th><td>10/11</td><td>7/11</td><td>8/11</td><td>10/11</td><td>10 (rag, search_first_calc)</td><td>6.1</td><td>agent_rag_v2_ollama_20261124.json (prompt v2)</td></tr>
+<tr><th scope="row">bielik-4.5b-v3:fp16</th><td>10/11</td><td></td><td></td><td>5/11</td><td>10 (rag)</td><td>30.3</td><td>agent_rag_v2_bielik45_20261124.json (prompt v2)</td></tr>
+<tr><th scope="row">bielik-minitron-7b-v3:q4_k_m</th><td>10/11</td><td>8/11</td><td>9/11</td><td>10/11</td><td>10 (rag, search_first_calc)</td><td>23.3</td><td>agent_rag_v2_new_20261125.json (prompt v2)</td></tr>
+<tr><th scope="row">gemma3:12b</th><td>9/11</td><td>9/11</td><td>10/11</td><td>7/11</td><td>10 (agent_search_calc)</td><td>16.6</td><td>agent_rag_v2_new_20261125.json (prompt v2)</td></tr>
+<tr><th scope="row">pllum-12b-2512:q4_k_m</th><td>10/11</td><td>2/11</td><td>3/11</td><td>10/11</td><td>10 (rag, search_first_calc)</td><td>12.4</td><td>agent_rag_v2_new_20261125.json (prompt v2)</td></tr>
+<tr><th scope="row">qwen3:4b-instruct</th><td>9/11</td><td>5/11</td><td>7/11</td><td>10/11</td><td>10 (search_first_calc)</td><td>6.0</td><td>agent_rag_v2_new_20261125.json (prompt v2)</td></tr>
+<tr><th scope="row">bielik-11b-v3.1:q4_k_m</th><td>9/11</td><td>2/11</td><td>1/11</td><td>9/11</td><td>9 (rag, search_first_calc)</td><td>36.3</td><td>agent_rag_v2_new_20261125.json (prompt v2)</td></tr>
+<tr><th scope="row">pllum-8b-2512:q4_k_m</th><td>8/11</td><td>2/11</td><td>2/11</td><td>9/11</td><td>9 (search_first_calc)</td><td>7.7</td><td>agent_rag_v2_new_20261125.json (prompt v2)</td></tr>
+<tr><th scope="row">llama3.2:3b</th><td>8/11</td><td>6/11</td><td>7/11</td><td>8/11</td><td>8 (rag, search_first_calc)</td><td>2.8</td><td>agent_rag_v2_ollama_20261124.json (prompt v2)</td></tr>
+<tr><th scope="row">qwen2.5:3b</th><td>7/11</td><td>5/11</td><td>7/11</td><td>7/11</td><td>7 (rag, agent_search_calc, search_first_calc)</td><td>2.9</td><td>agent_rag_v2_ollama_20261124.json (prompt v2)</td></tr>
+<tr><th scope="row">gemma3:1b</th><td>5/11</td><td>4/11</td><td>2/11</td><td>5/11</td><td>5 (rag, search_first_calc)</td><td>1.8</td><td>agent_rag_v2_ollama_20261124.json (prompt v2)</td></tr>
+</tbody>
+</table>
+</body></html>

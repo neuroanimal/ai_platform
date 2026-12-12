@@ -83,11 +83,13 @@ def test_catalog_reads_reports_and_prefers_time_budget_runs(tmp_path):
     rag = tmp_path / "agent_rag_x.json"
     rag.write_text(json.dumps({"schema": "ai_platform.agent_rag_benchmark.report/1", "summary": [
         {"model": "m", "variant": "rag", "tasks": 11, "correct": 10, "mean_seconds": 6.0},
-        {"model": "m", "variant": "agent_search", "tasks": 11, "correct": 7}]}),
+        {"model": "m", "variant": "agent_search", "tasks": 11, "correct": 7},
+        {"model": "m", "variant": "search_first_calc", "tasks": 11, "correct": 11}]}),
         encoding="utf-8")
     measured = collect_measurements([legacy, budget, rag])  # legacy listed first = newer
     assert measured["m"]["quality"]["chat:pl"] == 0.75      # the time-budget run wins
     assert measured["m"]["quality"]["documents"] == pytest.approx(0.909, abs=1e-3)
+    # search_first_calc (search done by code) does not count as tool use
     assert measured["m"]["quality"]["tools"] == pytest.approx(0.636, abs=1e-3)
     profiles = build_profiles([{"name": "m:latest", "size_gb": 1, "capabilities": ["completion"],
                                 "loaded": True}], measured)
@@ -137,3 +139,29 @@ def test_chat_auto_model_emits_route():
                                   "messages": [{"role": "user", "content": "Cześć, co słychać?"}]}))
     assert events[0]["type"] == "route" and events[0]["model"] == "ollama:b"
     assert events[0]["language"] == "pl" and events[-1]["type"] == "done"
+
+
+def test_screening_finds_its_report_beside_it_and_by_relative_source(tmp_path):
+    """source_report is a summary dict without max_seconds; source is relative."""
+    curated = tmp_path / "curated"
+    curated.mkdir()
+    rows = [{"model": "m", "language": "pl", "elapsed_seconds": 2.0,
+             "automatic_assessment": {"answer_screening": {"status": "candidate_correct"}}}]
+    (curated / "llm_benchmark_x.json").write_text(json.dumps({"max_seconds": 300}),
+                                                  encoding="utf-8")
+    screening = curated / "llm_benchmark_x_screening.json"
+    screening.write_text(json.dumps({"source": "results/llm_benchmark_x.json",
+                                     "source_report": {"schema": "s", "models": ["m"]},
+                                     "results": rows}), encoding="utf-8")
+    measured = collect_measurements([screening])
+    assert measured["m"]["budget"]["chat:pl"] is True
+
+    runs = tmp_path / "test_env"
+    (runs / "results").mkdir(parents=True)
+    (runs / "results" / "llm_benchmark_y.json").write_text(json.dumps({"max_seconds": 300}),
+                                                            encoding="utf-8")
+    moved = runs / "results" / "renamed_screening.json"
+    moved.write_text(screening.read_text(encoding="utf-8").replace("llm_benchmark_x",
+                                                                   "llm_benchmark_y"),
+                     encoding="utf-8")
+    assert collect_measurements([moved])["m"]["budget"]["chat:pl"] is True

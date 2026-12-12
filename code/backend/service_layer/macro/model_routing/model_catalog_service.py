@@ -13,7 +13,11 @@ Model catalog: the installed models with what our benchmarks measured about them
     (``candidate_correct*``; a human verdict, where given, wins), and the
     median seconds per answer;
   - agent-RAG (``agent_rag*.json``): ``documents`` = plain RAG variant
-    correct / tasks; ``tools`` falls back to the best agent variant;
+    correct / tasks; ``tools`` falls back to the best agent variant in which
+    the model itself decides to call tools (``search_first_calc`` is left
+    out: its search is done by code, so a model that never calls a tool
+    still scores there - PLLuM and Bielik 11B v3.1 did, 2026-11-25; the same
+    holds for ``orchestrator``, whose searches are run by code too);
   - tool use (``tool_use*.json``): ``tools`` = best mode both_ok / tasks.
 
 Only reports of the time-budget protocol (``max_seconds`` set, from
@@ -44,6 +48,8 @@ REPO_ROOT = Path(__file__).resolve().parents[5]
 REPORT_DIRS = (REPO_ROOT / "doc" / "report" / "benchmarks",
                REPO_ROOT / "config" / "test_env" / "results")
 FACTS_CACHE_SECONDS = 10.0
+#: Agent-RAG variants whose search is run by code, not chosen by the model.
+SEARCH_DONE_BY_CODE = frozenset({"search_first_calc", "orchestrator"})
 
 
 def find_reports(directories: Iterable[Path] = REPORT_DIRS) -> List[Path]:
@@ -71,9 +77,42 @@ def _correct(row: Dict[str, Any]) -> bool:
     return str(assessment.get("status", "")).startswith("candidate_correct")
 
 
-def _screening_scores(data: Dict[str, Any]) -> Dict[Tuple[str, str], Tuple[float, float, bool]]:
+def _source_report(data: Dict[str, Any], path: Optional[Path]) -> Dict[str, Any]:
+    """The benchmark report a screening was made from.
+
+    ``source_report`` is a summary dict (not a path) and may omit
+    ``max_seconds``; ``source`` is relative to the benchmark's working
+    directory (``config/test_env``). Tried in order: the summary if it has
+    ``max_seconds``, the sibling file without ``_screening`` (curated copies
+    keep both together), ``source`` as given, next to the screening's
+    parent directory, and under ``config/test_env``.
+    """
+    summary = data.get("source_report")
+    if isinstance(summary, dict) and "max_seconds" in summary:
+        return summary
+    candidates: List[Path] = []
+    if path is not None:
+        candidates.append(path.with_name(path.name.replace("_screening", "", 1)))
+    source = data.get("source") or (summary if isinstance(summary, str) else "")
+    if source:
+        source_path = Path(str(source))
+        candidates.append(source_path)
+        if not source_path.is_absolute():
+            if path is not None:
+                candidates.append(path.parent.parent / source_path)
+            candidates.append(REPO_ROOT / "config" / "test_env" / source_path)
+    for candidate in candidates:
+        if candidate != path:
+            report = _load(candidate)
+            if report:
+                return report
+    return {}
+
+
+def _screening_scores(data: Dict[str, Any], path: Optional[Path] = None
+                      ) -> Dict[Tuple[str, str], Tuple[float, float, bool]]:
     """(model, language) -> (share correct, median seconds, time-budget protocol)."""
-    report = _load(Path(str(data.get("source_report") or data.get("source") or ""))) or {}
+    report = _source_report(data, path)
     budget = report.get("max_seconds") is not None
     groups: Dict[Tuple[str, str], List[Dict[str, Any]]] = defaultdict(list)
     for row in data.get("results", []):
@@ -113,7 +152,7 @@ def collect_measurements(paths: Sequence[Path]) -> Dict[str, Dict[str, Any]]:  #
         schema = str(data.get("schema") or "")
         if "screening" in path.name and isinstance(data.get("results"), list):
             for (model, language), (share, seconds, budget) in \
-                    _screening_scores(data).items():
+                    _screening_scores(data, path).items():
                 put(model, f"chat:{language}", share, seconds, path.name, budget)
         elif schema.startswith("ai_platform.agent_rag_benchmark"):
             for entry in data.get("summary", []):
@@ -123,6 +162,8 @@ def collect_measurements(paths: Sequence[Path]) -> Dict[str, Dict[str, Any]]:  #
                 if entry.get("variant") == "rag":
                     put(entry["model"], "documents", share, entry.get("mean_seconds"),
                         path.name)
+                elif entry.get("variant") in SEARCH_DONE_BY_CODE:
+                    continue  # the model did not have to choose a tool
                 elif "tools" not in out[entry["model"]]["sources"] or \
                         out[entry["model"]]["sources"]["tools"].startswith("agent_rag"):
                     best = out[entry["model"]]["quality"].get("tools", -1)
