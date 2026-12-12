@@ -38,6 +38,12 @@ def test_unknown_step_kind_falls_back():
     assert plan.source == "fallback" and "unknown kind" in plan.repairs[0]
 
 
+def test_step_that_is_not_an_object_falls_back():
+    plan = parse_plan(json.dumps({"steps": ["search cena przeglądu", {"kind": "answer"}]}), Q)
+    assert plan.source == "fallback" and "not an object" in plan.repairs[0]
+    assert [s.kind for s in plan.steps] == ["search", "answer"]
+
+
 def test_plan_appends_answer_and_caps():
     steps = [{"kind": "search", "input": str(n)} for n in range(9)]
     plan = parse_plan(json.dumps({"steps": steps}), Q, max_steps=4)

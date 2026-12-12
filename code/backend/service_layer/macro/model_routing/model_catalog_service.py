@@ -155,6 +155,10 @@ def collect_measurements(paths: Sequence[Path]) -> Dict[str, Dict[str, Any]]:  #
                     _screening_scores(data, path).items():
                 put(model, f"chat:{language}", share, seconds, path.name, budget)
         elif schema.startswith("ai_platform.agent_rag_benchmark"):
+            # tools: best tool-choosing variant WITHIN this report; across reports the
+            # newest one wins (it used to be the maximum over every report on disk, so
+            # an old run with another prompt could override the newest one).
+            report_best: Dict[str, Dict[str, Any]] = {}
             for entry in data.get("summary", []):
                 share = _ratio(entry, "correct")
                 if share is None:
@@ -164,13 +168,16 @@ def collect_measurements(paths: Sequence[Path]) -> Dict[str, Dict[str, Any]]:  #
                         path.name)
                 elif entry.get("variant") in SEARCH_DONE_BY_CODE:
                     continue  # the model did not have to choose a tool
-                elif "tools" not in out[entry["model"]]["sources"] or \
-                        out[entry["model"]]["sources"]["tools"].startswith("agent_rag"):
-                    best = out[entry["model"]]["quality"].get("tools", -1)
-                    if share > best:
-                        out[entry["model"]]["quality"]["tools"] = round(share, 3)
-                        out[entry["model"]]["seconds"]["tools"] = entry.get("mean_seconds")
-                        out[entry["model"]]["sources"]["tools"] = path.name
+                elif share > report_best.get(entry["model"], {}).get("share", -1):
+                    report_best[entry["model"]] = {"share": share,
+                                                   "seconds": entry.get("mean_seconds")}
+            for model, best in report_best.items():
+                if "tools" in out[model]["sources"]:
+                    continue  # a newer agent-RAG report or a tool-use report set it
+                out[model]["quality"]["tools"] = round(best["share"], 3)
+                if best["seconds"] is not None:
+                    out[model]["seconds"]["tools"] = round(best["seconds"], 1)
+                out[model]["sources"]["tools"] = path.name
         elif schema.startswith("ai_platform.tool_use_benchmark"):
             best: Dict[str, float] = {}
             for entry in data.get("summary", []):

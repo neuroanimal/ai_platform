@@ -91,6 +91,15 @@ def test_catalog_reads_reports_and_prefers_time_budget_runs(tmp_path):
     assert measured["m"]["quality"]["documents"] == pytest.approx(0.909, abs=1e-3)
     # search_first_calc (search done by code) does not count as tool use
     assert measured["m"]["quality"]["tools"] == pytest.approx(0.636, abs=1e-3)
+    older_rag = tmp_path / "agent_rag_older.json"
+    older_rag.write_text(json.dumps({"schema": "ai_platform.agent_rag_benchmark.report/1",
+                                     "summary": [{"model": "m", "variant": "agent_search",
+                                                  "tasks": 11, "correct": 11}]}),
+                         encoding="utf-8")
+    # an older agent-RAG report with a better score does not override the newest one
+    assert collect_measurements([rag, older_rag])["m"]["quality"]["tools"] == \
+        pytest.approx(0.636, abs=1e-3)
+    assert collect_measurements([older_rag, rag])["m"]["quality"]["tools"] == 1.0
     profiles = build_profiles([{"name": "m:latest", "size_gb": 1, "capabilities": ["completion"],
                                 "loaded": True}], measured)
     assert profiles[0].quality["chat:pl"] == 0.75           # "m" in reports = "m:latest"

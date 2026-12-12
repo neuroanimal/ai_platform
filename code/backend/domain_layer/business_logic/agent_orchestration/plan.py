@@ -15,13 +15,15 @@ fence, prose around it, a bare list - and never fails: an unusable reply
 becomes ``fallback_plan`` (search the question, then answer), with
 ``source = "fallback"`` and the reason, so a report can count how often
 the planner was not followed. Steps after the answer are dropped, a missing
-answer is appended, unknown kinds are dropped, and the number of steps is
-capped; every such repair is listed in ``Plan.repairs``.
+answer is appended, and the number of steps is capped; every such repair is
+listed in ``Plan.repairs``.
 
 A step of an unknown or missing kind is not merely dropped: the planner
 meant something there, and executing the rest would skip it (2026-11-30:
 bielik-4.5b q8 wrote ``"kinda"`` for ``"kind"`` and the plan lost its
-search). Such a plan becomes the fallback plan, with the reason.
+search). Such a plan becomes the fallback plan, with the reason. The same
+holds for a step that is not a JSON object at all (e.g. a bare string): it
+used to be dropped with a repair note, which skipped it just the same.
 
 Pure functions only (no model calls), so this sits in the domain layer.
 """
@@ -116,8 +118,8 @@ def parse_plan(text: str, question: str, max_steps: int = MAX_STEPS) -> Plan:
     steps: List[PlanStep] = []
     for index, item in enumerate(raw):
         if not isinstance(item, dict):
-            repairs.append(f"dropped a step that is not an object: {item!r:.40}")
-            continue
+            return fallback_plan(question,
+                                 f"planner wrote a step that is not an object: {item!r:.40}")
         kind = str(item.get("kind") or item.get("type") or item.get("tool") or "").lower()
         if kind not in STEP_KINDS:
             return fallback_plan(question, f"planner wrote a step of unknown kind {kind!r}")
