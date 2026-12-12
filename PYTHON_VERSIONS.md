@@ -64,6 +64,25 @@ The venvs share packages via symlinks where possible. Packages with compiled ext
   `import tensorflow` followed by `import triton` segfaults, which crashed
   `import umap` and `import tensorflow, torch, sentence_transformers`. Torch
   here is CPU-only and does not need it. The same crash exists in the BE venv.
+- Same trap with PaddlePaddle: `import tensorflow` then `import paddle`
+  segfaults (the other order works). ai_algorithms therefore imports TensorFlow
+  only when a method needs it, and `OCR("paddleocr")` refuses with a clear error
+  when TensorFlow is already loaded.
+- Installed **without dependencies** because their pins clash with the BE:
+  `argostranslate` (pins stanza 1.10.1, BE has 1.15.1) and `paddlepaddle`
+  (pins opt_einsum 3.3.0, BE has 3.4.0); both work with the BE versions.
+- `sentencepiece` is a **local 0.2.1**, not linked: the BE's 0.2.3 needs
+  protobuf >= 7 and the BE pins 6.33.6, which breaks every SentencePiece
+  tokenizer (TrOCR, MarianMT). Installed with `PIP_CONFIG_FILE=/dev/null` after
+  removing the symlink; `be_constraints.txt` pins 0.2.1 accordingly.
+- `google`, `zope`, `opentelemetry` (namespace packages) are real directories
+  with linked children, and `tests`, `docs` real and unlinked, so packages
+  installed later land here and not in the BE (pgmpy wrote `docs/`,
+  argostranslate `tests/` into the BE before that; both were restored).
+- spaCy models installed: `pl_core_news_sm`, `pl_core_news_md`, `en_core_web_sm`.
+- Running the tests fast: `pytest-xdist` is installed, so
+  `pytest --import-mode=importlib -n 8 test/basic-structural/` (about 4 min with
+  the model tests instead of 5-6 sequentially).
 
 ```bash
 source ~/repo/.venv.ai313/bin/activate
