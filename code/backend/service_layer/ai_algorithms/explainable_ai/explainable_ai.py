@@ -5,41 +5,19 @@ import numpy as np
 from typing import Dict, Any, Optional, List, Tuple
 from dataclasses import dataclass
 
-try:
-    import shap
-    SHAP_AVAILABLE = True
-except ImportError:
-    SHAP_AVAILABLE = False
+from .._optional import installed, require
 
-try:
-    import lime
-    from lime.lime_tabular import LimeTabularExplainer
-    LIME_AVAILABLE = True
-except ImportError:
-    LIME_AVAILABLE = False
-
-try:
-    from sklearn.tree import DecisionTreeClassifier, export_text
-    from sklearn.ensemble import RandomForestClassifier
-    SKLEARN_AVAILABLE = True
-except ImportError:
-    SKLEARN_AVAILABLE = False
-
-try:
-    import networkx as nx
-    NETWORKX_AVAILABLE = True
-except ImportError:
-    NETWORKX_AVAILABLE = False
+# Heavy libraries are imported lazily inside the methods (see _optional.py):
+# the flags only look the package up, they do not import it. This keeps
+# importing ai_algorithms cheap and free of the pgmpy FutureWarning.
+SHAP_AVAILABLE = installed("shap")
+LIME_AVAILABLE = installed("lime")
+SKLEARN_AVAILABLE = installed("sklearn")
+NETWORKX_AVAILABLE = installed("networkx")
 
 # Separate from networkx: build_dag() needs only networkx, so a missing pgmpy
 # must not disable it (it used to, when both were imported in one try block).
-try:
-    import pgmpy
-    from pgmpy.models import BayesianNetwork
-    from pgmpy.estimators import PC
-    PGMPY_AVAILABLE = True
-except ImportError:
-    PGMPY_AVAILABLE = False
+PGMPY_AVAILABLE = installed("pgmpy")
 
 # Kept for backward compatibility: True when everything causal is available.
 CAUSAL_AVAILABLE = NETWORKX_AVAILABLE and PGMPY_AVAILABLE
@@ -69,6 +47,7 @@ class ExplainableAI:
         """SHAP (SHapley Additive exPlanations) model explanation"""
         if not SHAP_AVAILABLE:
             raise ImportError("shap required")
+        shap = require("shap")
 
         # Choose appropriate explainer
         try:
@@ -99,6 +78,7 @@ class ExplainableAI:
         """LIME (Local Interpretable Model-agnostic Explanations)"""
         if not LIME_AVAILABLE:
             raise ImportError("lime required")
+        LimeTabularExplainer = require("lime.lime_tabular").LimeTabularExplainer
 
         explainer = LimeTabularExplainer(
             X_train,
@@ -131,6 +111,8 @@ class ExplainableAI:
         """Extract rules from decision tree"""
         if not SKLEARN_AVAILABLE:
             raise ImportError("scikit-learn required")
+        sk_tree = require("sklearn.tree", "scikit-learn")
+        DecisionTreeClassifier, export_text = sk_tree.DecisionTreeClassifier, sk_tree.export_text
 
         # Train decision tree
         tree = DecisionTreeClassifier(max_depth=max_depth, random_state=42)
@@ -159,6 +141,8 @@ class ExplainableAI:
         """Extract rules from random forest"""
         if not SKLEARN_AVAILABLE:
             raise ImportError("scikit-learn required")
+        export_text = require("sklearn.tree", "scikit-learn").export_text
+        RandomForestClassifier = require("sklearn.ensemble", "scikit-learn").RandomForestClassifier
 
         # Train random forest
         forest = RandomForestClassifier(n_estimators=n_estimators, max_depth=5, random_state=42)
@@ -183,6 +167,7 @@ class ExplainableAI:
         """PC algorithm for causal discovery"""
         if not CAUSAL_AVAILABLE:
             raise ImportError("pgmpy and networkx required")
+        PC = require("pgmpy.estimators").PC
 
         import pandas as pd
 
@@ -206,6 +191,7 @@ class ExplainableAI:
         """Build Structural Causal Model (SCM)"""
         if not PGMPY_AVAILABLE:
             raise ImportError("pgmpy required")
+        BayesianNetwork = require("pgmpy.models").BayesianNetwork
 
         # Create Bayesian Network with given structure
         model = BayesianNetwork(causal_structure)
@@ -231,6 +217,7 @@ class ExplainableAI:
         """Build Directed Acyclic Graph (DAG)"""
         if not NETWORKX_AVAILABLE:
             raise ImportError("networkx required")
+        nx = require("networkx")
 
         # Create directed graph
         G = nx.DiGraph()

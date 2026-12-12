@@ -328,6 +328,39 @@ python -m ai_platform.backend.ui_layer.cli.speech_cli compare --text "aaa" --boo
 
 **Supported:** Inkscape, SVG.js, Snap.svg, Raphaël, svgwrite
 
+### 🧮 AI algorithms
+
+Modules under `code/backend/service_layer/ai_algorithms/`. Heavy libraries
+(torch, TensorFlow, transformers, pgmpy, shap, ...) are imported on first use,
+so `import ai_platform.backend.service_layer.ai_algorithms` stays cheap and a
+missing library disables only the methods that need it.
+
+- `supervised` - SVM, kNN, naive Bayes, SGD, RVM, plus model selection (cross-validation, grid and Optuna search)
+- `unsupervised` - clustering, PCA, ICA, SVD, autoencoder (DL), LLE, t-SNE, UMAP
+- `text` - zero-shot, few-shot, translation, text mining, linguistic analysis
+- `ocr`, `generative` (diffusion), `evolutionary` (genetic algorithm)
+- `deep_learning` - CNN, transfer learning, LoRA fine-tuning
+- `knowledge` - knowledge base and graph, `reinforcement`, `data_mining`
+- `anomaly_detection` - scikit-learn detectors, change points and PyOD
+- also `time_series`, `computer_vision`, `explainable_ai`
+
+```python
+from ai_platform.backend.service_layer.ai_algorithms import SupervisedLearning
+import numpy as np
+X = np.random.randn(100, 4); y = (X[:, 0] > 0).astype(int)
+print(SupervisedLearning().svm(X, y).train_score)
+```
+
+**Tests:**
+
+```bash
+pytest --import-mode=importlib -q test/basic-structural/static/basic_unit_test/backend/test_ai_algorithms_extensions.py \
+    test/basic-structural/static/basic_unit_test/backend/test_ai_algorithms_optional_imports.py \
+    test/basic-structural/static/basic_unit_test/backend/test_supervised_and_model_selection.py
+# model-dependent, skipped when the model is not cached
+pytest --import-mode=importlib -q test/functional/integration_test/test_ai_algorithms_models.py
+```
+
 ## Browser chat
 
 Local chat with streaming, documents (RAG) and tools:

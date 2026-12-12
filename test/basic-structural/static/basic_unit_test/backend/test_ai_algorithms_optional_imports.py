@@ -62,3 +62,19 @@ def test_build_dag_works_without_pgmpy():
         print(e.NETWORKX_AVAILABLE, e.PGMPY_AVAILABLE, e.CAUSAL_AVAILABLE, dag.edges, scm)
     """)
     assert out == "True False False [('a', 'b')] pgmpy required"
+
+
+def test_import_ai_algorithms_is_lazy_and_silent():
+    out = _run("""
+        import sys
+        import warnings
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            import ai_platform.backend.service_layer.ai_algorithms  # noqa: F401
+            from ai_platform.backend.service_layer.ai_algorithms.explainable_ai import explainable_ai  # noqa: F401
+        heavy = [m for m in ("torch", "pgmpy", "shap", "lime", "tensorflow", "networkx")
+                 if m in sys.modules]
+        future = [w for w in caught if issubclass(w.category, FutureWarning)]
+        print(heavy, len(future))
+    """)
+    assert out == "[] 0"
