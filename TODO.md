@@ -1,5 +1,57 @@
 # TODO
 
+## Next, in this order (agreed 2026-12-12)
+
+1. Missing concepts from the 2026-12-12 list, each 1-3 h:
+   - (z7) perceptron: Rosenblatt perceptron, own implementation and scikit-learn's;
+   - (z4) RNN: a simple RNN/GRU sequence classifier, like `CNNClassifier`;
+   - (z) self-supervised: own contrastive learning (SimCLR-style) on small images;
+   - (z6) image + text multimodality: CLIP via `transformers` (zero-shot image
+     classification, image search by text);
+   - (o, r) greedy algorithms and dynamic programming: greedy feature selection,
+     knapsack, LCS, Viterbi;
+   - (v) text corpus loaders through `datasets` (Polish HF corpora), one format
+     for text mining;
+   - (z8) proprioception: only Gymnasium/MuJoCo body-state environments are close;
+     probably out of scope.
+2. Larger tasks: spaCy provider under the NLP contract; Polish TrOCR and a larger
+   Polish NLI model; diachrony (below).
+
+## Integration plan for the 2026-12-12 library list (night run)
+
+Tasks 01-15 are `scripts/night_run/tasks/*.md`, run by `scripts/night_run/run.sh`
+(one fresh kiro-cli session per task, sequential, timed; results in
+`scripts/night_run/results/`). Estimates recalibrated on measured pace: the
+2026-12-12 integration of 10 module groups took 1.5 h, about 10-20 min per group.
+
+| task | group | content | est. |
+|---|---|---|---|
+| 01 | cleanup | README section, lazy imports in explainable_ai | 20 min |
+| 02 | access | ai_algorithms CLI + browser-chat agent tools | 45 min |
+| 03 | G3 MCP | FastMCP server exposing ai_algorithms | 30 min |
+| 04 | G1 LLM gateway | LiteLLM adapter, Instructor structured output, PydanticAI | 40 min |
+| 05 | G8 documents, PII | MarkItDown, Presidio with Polish recognizers | 30 min |
+| 06 | G2 agent frameworks | verify LangChain/LangGraph/CrewAI/AutoGPT live; Agents SDK, ADK | 60 min |
+| 07 | G6 vector DBs | Weaviate, Milvus, pgvector, Qdrant in Docker, live verify | 40 min |
+| 08 | G5 RAG frameworks | Haystack, txtai, DSPy, LightRAG; benchmark | 60 min |
+| 09 | G7 evaluation | DeepEval, RAGAS live; Langfuse, Evidently, MLflow | 40 min |
+| 10 | G9 dataframes | Polars, DuckDB, Ibis adapters; Dask, PySpark verify | 30 min |
+| 11 | G15 ontologies | owlready2 reasoning, SHACL, Wikidata/Wikipedia/Wiktionary | 50 min |
+| 12 | G16 Polish resources | TextBlob, corpus loaders, sjp.pl word list | 40 min |
+| 13 | G11 AutoML | FLAML, AutoGluon, H2O, PyCaret, auto-sklearn, MLJAR | 60 min |
+| 14 | G14 GUI, charts | Streamlit app, chart adapters verify, plotnine, pyecharts, folium, great_tables | 45 min |
+| 15 | TODO concepts | perceptron, RNN, greedy/DP, CLIP, SimCLR | 60 min |
+
+Not scheduled: G4 n8n (Docker, after task 02/03), G10 data engineering (Prefect,
+data quality, scraping), G12 Lightning/fastai, G13 REST/BentoML/Ray, G18 desktop tools
+(FFmpeg/VLC need `sudo apt install`), G19 dev tooling (ty, Pyrefly, ruff, black).
+Skipped: G17 GPU-only (RAPIDS, Unsloth, vLLM), commercial or licensed (Tableau,
+Power BI, Statistica, Mathcad, MATLAB, Fiddler, Snowflake, Pentaho, Stardog,
+Palantir), unmaintained (Polyglot, AllenNLP). Unclear, need clarification:
+GPT-6, Delve, Hyper3D MCP, Web 3.0. The LaTeX chart library: in
+`~/repo/github/neuroanimal.github.io/finance/inflation/code/` - matplotlib pgf/TikZ
+backend, great_tables, datapane; which one was meant is to be confirmed.
+
 ## Diachrony (z22) - postponed
 
 Diachronic analysis of a language system: how forms, meanings and usage change
