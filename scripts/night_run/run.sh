@@ -19,8 +19,9 @@ TASK_TIMEOUT="${TASK_TIMEOUT:-75m}"     # hard cap per task (the task itself aim
 log() { echo "[$(date '+%F %T')] $*" | tee -a "$LOGS/run.log"; }
 
 net_ok() {  # public internet (pip, Hugging Face, GitHub) - VPN routes are not needed here
-  timeout 15 curl -s -o /dev/null -m 10 https://pypi.org/simple/ &&
-  timeout 15 curl -s -o /dev/null -m 10 https://huggingface.co/api/models?limit=1
+  # HEAD requests: a GET of pypi.org/simple/ downloads a 30 MB index and times out
+  timeout 15 curl -sfI -o /dev/null -m 10 https://pypi.org/simple/pip/ &&
+  timeout 15 curl -sfI -o /dev/null -m 10 https://huggingface.co/api/models/gpt2
 }
 
 ensure_net() {
