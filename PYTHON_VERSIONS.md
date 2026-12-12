@@ -79,6 +79,15 @@ The venvs share packages via symlinks where possible. Packages with compiled ext
   with linked children, and `tests`, `docs` real and unlinked, so packages
   installed later land here and not in the BE (pgmpy wrote `docs/`,
   argostranslate `tests/` into the BE before that; both were restored).
+- 2026-12-13: `openai-agents` 0.27.0 and `google-adk` 1.10.0 installed. google-adk's
+  dependencies wrote ~2400 files into the BE venv through the linked `google/cloud` and
+  `opentelemetry/exporter` directories (google-cloud-* packages, the GCP exporters);
+  they were deleted again (the BE's own content there is only googleapis-common-protos'
+  `common_resources*`, `extended_operations*`, `location`), `google/cloud` and
+  `opentelemetry/exporter` here became real directories with linked children, and the
+  google-cloud-* packages were reinstalled with `--force-reinstall --no-deps`.
+  `langchain-openai` (needs langchain-core >= 1.9, BE has 1.2.19) and `crewai`
+  (needs `json5~=0.10.0`) conflict with the constraints and are not installed.
 - spaCy models installed: `pl_core_news_sm`, `pl_core_news_md`, `en_core_web_sm`.
 - Running the tests fast: `pytest-xdist` is installed, so
   `pytest --import-mode=importlib -n 8 test/basic-structural/` (about 4 min with

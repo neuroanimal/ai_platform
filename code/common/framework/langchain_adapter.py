@@ -10,6 +10,11 @@ Configuration, one of:
   template with one variable).
 
 ``output`` is the chain's result (a string for the built chain).
+Verified against langchain-core 1.2.19 on 2026-12-13: a
+``ChatPromptTemplate | ChatOllama | StrOutputParser`` chain (``langchain-ollama``
+1.0.1) and the built ``prompt`` + ``llm`` chain, both against Ollama
+(``test_framework_adapters_live.py``). ``langchain-openai`` could not be
+installed next to the Back-End constraints of ``.venv.ai313``.
 Previously a stub echoing the task; the class name and the
 FrameworkAdapter methods are unchanged.
 """

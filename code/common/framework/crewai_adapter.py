@@ -4,8 +4,9 @@ Configuration: ``crew`` - a ``crewai.Crew`` built with CrewAI's API (agents,
 tasks, process). ``execute({"input": {...}})`` calls
 ``crew.kickoff(inputs=input)``; ``output`` is ``CrewOutput.raw``.
 
-Not verified against an installed CrewAI here (the package was not
-installed when this was written); unit tests drive it with a stand-in
+Still not verified against a real CrewAI on 2026-12-13: ``pip install crewai``
+conflicts with the Back-End constraints of ``.venv.ai313`` (crewai needs
+``json5~=0.10.0``), so it was skipped; unit tests drive it with a stand-in
 object. Previously a stub echoing the task; the class name and the
 FrameworkAdapter methods are unchanged.
 """

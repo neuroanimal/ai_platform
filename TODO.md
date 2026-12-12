@@ -94,3 +94,11 @@ provider reports `False`. Steps when it is taken up:
   protobuf >= 7 but the venv pins protobuf 6.33.6, so every SentencePiece tokenizer
   (TrOCR, XLM-R, MarianMT conversion) fails there. Not ours to change; the isolated
   `~/repo/.venv.ai313` uses its own sentencepiece 0.2.1.
+
+## Follow-ups from the 2026-12-13 night run (06_agent_frameworks)
+
+- CrewAI, AutoGen, Haystack, Semantic Kernel, Griptape, Langroid, Outlines, AutoGPT adapters are
+  still verified only with stand-in objects; `crewai` and `langchain-openai` conflict with the
+  Back-End constraints of `.venv.ai313` (a separate venv without `be_constraints.txt` would do).
+- `test_framework_adapters_live.py` covers LangChain, LangGraph, OpenAI Agents SDK and Google ADK
+  without tools; add a tool-calling agent test with a model that supports tools (`llama3.1:8b`).

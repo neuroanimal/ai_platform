@@ -9,8 +9,9 @@ Configuration, one of:
   answers ``input`` with the LLM - the minimal starting point to extend.
 
 ``output`` is ``state["output"]`` when present, else the whole final state.
-Not verified against an installed LangGraph here (the package was not
-installed when this was written). Previously a stub echoing the task; the
+Verified against langgraph 1.1.6 on 2026-12-13: a compiled graph with a
+``langchain-ollama`` node, and the one-node graph built from a platform LLM,
+both against Ollama (``test_framework_adapters_live.py``). Previously a stub echoing the task; the
 class name and the FrameworkAdapter methods are unchanged.
 """
 

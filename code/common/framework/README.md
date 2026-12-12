@@ -7,6 +7,8 @@ AI/Agent framework adapters.
 - **LangChain**: Chain-based LLM applications
 - **LangGraph**: Graph-based agent workflows
 - **CrewAI**: Multi-agent collaboration
+- **OpenAI Agents SDK**: `openai_agents_adapter.py` (verified live against Ollama)
+- **Google ADK**: `google_adk_adapter.py` (verified live against Ollama via LiteLLM)
 - **Akka**: Actor-based distributed systems
 
 ## Usage
