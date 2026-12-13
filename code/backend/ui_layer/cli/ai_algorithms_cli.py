@@ -48,12 +48,14 @@ def build_parser() -> argparse.ArgumentParser:
     tr.add_argument("--source", required=True, help="source language, e.g. pl")
     tr.add_argument("--target", required=True, help="target language, e.g. en")
     tr.add_argument("--backend", default="marian", choices=["marian", "argos"])
+    tr.add_argument("--model", help="model of the backend (e.g. a MarianMT repository id)")
     _add_text_arguments(tr)
 
     zs = sub.add_parser("zero-shot", help="classify a text into labels without training")
     zs.add_argument("--labels", required=True, help="comma-separated labels")
     zs.add_argument("--method", default="embedding", choices=["embedding", "nli"])
     zs.add_argument("--multi-label", action="store_true")
+    zs.add_argument("--model", help="embedding / NLI model instead of the default of the method")
     _add_text_arguments(zs)
 
     kw = sub.add_parser("keywords", help="keywords of a text")
@@ -81,12 +83,14 @@ def run(args: argparse.Namespace) -> dict:
         return operations.kg_query(args.ttl, args.sparql)
     text = operations.read_text(args.text, args.file)
     if command == "translate":
-        return operations.translate([text], args.source, args.target, args.backend)
+        return operations.translate([text], args.source, args.target, args.backend,
+                                    args.model)
     if command == "zero-shot":
         labels = [x.strip() for x in args.labels.split(",") if x.strip()]
         if not labels:
             raise ValueError("--labels needs at least one label")
-        return operations.zero_shot([text], labels, args.method, args.multi_label)
+        return operations.zero_shot([text], labels, args.method, args.multi_label,
+                                  args.model)
     if command == "keywords":
         return operations.keywords(text, args.method, args.top, args.language)
     return operations.analyze(text, args.language)

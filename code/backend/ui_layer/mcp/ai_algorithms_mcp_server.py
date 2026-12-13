@@ -9,7 +9,7 @@ operation (missing model or library, bad file) is reported to the client as a
 tool error, not as a crash of the server.
 """
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from fastmcp import FastMCP
 from fastmcp.exceptions import ToolError
@@ -38,18 +38,18 @@ def ocr(image: str, engine: str = "tesseract", lang: str = "pol+eng",
 
 @mcp.tool
 def translate(texts: List[str], source: str, target: str,
-              backend: str = "marian") -> Dict[str, Any]:
+              backend: str = "marian", model: Optional[str] = None) -> Dict[str, Any]:
     """Translate texts from source to target (ISO 639-1 codes). backend: marian or argos."""
-    return _run("translate", operations.translate, texts, source, target, backend)
+    return _run("translate", operations.translate, texts, source, target, backend, model)
 
 
 @mcp.tool
 def zero_shot(texts: List[str], labels: List[str], method: str = "embedding",
-              multi_label: bool = False) -> Dict[str, Any]:
+              multi_label: bool = False, model: Optional[str] = None) -> Dict[str, Any]:
     """Score every label for every text without training. method: embedding or nli."""
     if not labels:
         raise ToolError("zero_shot: ValueError: at least one label is needed")
-    return _run("zero_shot", operations.zero_shot, texts, labels, method, multi_label)
+    return _run("zero_shot", operations.zero_shot, texts, labels, method, multi_label, model)
 
 
 @mcp.tool

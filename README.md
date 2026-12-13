@@ -144,7 +144,7 @@ db.disconnect()
 
 ### 🎨 Visualization (10 Libraries)
 
-**Supported:** Matplotlib, Plotly, Seaborn, Bokeh, Altair, D3.js, Chart.js, Vega-Lite, ggplot2 (R), Grafana, Tableau, Power BI, Superset, Metabase
+**Supported:** Matplotlib, Plotly, Seaborn, Bokeh, Altair, plotnine, pyecharts, folium, great_tables, D3.js, Chart.js, Vega-Lite, ggplot2 (R), Grafana, Tableau, Power BI, Superset, Metabase
 
 ```python
 from ai_platform.common.visualization.plotly_adapter import PlotlyAdapter

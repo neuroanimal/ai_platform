@@ -16,13 +16,18 @@ Endpoints can be overridden with environment variables:
 
 Servers used when the test was written (container names ``aip-*``)::
 
-    docker run -d --name aip-qdrant -p 6333:6333 qdrant/qdrant
+    # Qdrant: client and server must be within one minor version. qdrant-client 1.16.x
+    # (pinned <1.17 in pyproject.toml) goes with server v1.16.2; `latest` (v1.20.3)
+    # makes the client warn about an incompatible version.
+    docker run -d --name aip-qdrant -p 6333:6333 qdrant/qdrant:v1.16.2
     docker run -d --name aip-weaviate -p 8080:8080 \\
         -e AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED=true \\
         -e PERSISTENCE_DATA_PATH=/var/lib/weaviate -e DEFAULT_VECTORIZER_MODULE=none \\
         -e CLUSTER_HOSTNAME=node1 semitechnologies/weaviate
     docker run -d --name aip-chroma -p 8000:8000 chromadb/chroma
-    # Milvus standalone with embedded etcd (the 3.x image needs DEPLOY_MODE):
+    # Milvus standalone with embedded etcd. The 3.x image (pymilvus 3.0.x) refuses to
+    # start without DEPLOY_MODE=STANDALONE (the default is a cluster deployment that
+    # expects separate etcd/MinIO/Pulsar services); 2.x images did not need it:
     docker run -d --name aip-milvus -p 19530:19530 -p 9091:9091 \\
         -v <dir>/embedEtcd.yaml:/milvus/configs/embedEtcd.yaml -e DEPLOY_MODE=STANDALONE \\
         -e ETCD_USE_EMBED=true -e ETCD_DATA_DIR=/var/lib/milvus/etcd \\

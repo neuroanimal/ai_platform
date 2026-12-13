@@ -10,6 +10,10 @@ Data visualization library adapters.
 - **Seaborn**: Statistical visualization
 - **Altair**: Declarative visualization
 - **Bokeh**: Interactive web plots
+- **plotnine**: ggplot2-style grammar of graphics (.png/.svg/.pdf)
+- **pyecharts**: Apache ECharts (.html/.json)
+- **folium**: Leaflet maps, x = latitude, y = longitude, `scatter` only (.html)
+- **great_tables**: publication tables (.html/.tex)
 
 ### JavaScript
 - **D3.js**: Data-driven documents

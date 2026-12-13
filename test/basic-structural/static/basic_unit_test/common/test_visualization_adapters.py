@@ -163,3 +163,88 @@ def test_save_before_plot():
     adapter.initialize({})
     with pytest.raises(VisualizationError, match="plot"):
         adapter.save("x.json")
+
+
+# ---------------------------------------------- plotnine, pyecharts, folium, great_tables
+# Rendered to a temporary directory (pytest tmp_path, under /tmp) and read back.
+
+def _need(module):
+    return pytest.mark.skipif(not importlib.util.find_spec(module), reason=f"{module} not installed")
+
+
+@_need("plotnine")
+@pytest.mark.parametrize("plot_type", TYPES)
+def test_plotnine_writes_real_images(plot_type, tmp_path):
+    from PIL import Image  # pylint: disable=import-outside-toplevel
+    from ai_platform.common.visualization.plotnine_adapter import PlotnineAdapter
+    adapter = PlotnineAdapter()
+    adapter.initialize({"width": 400, "height": 300})
+    adapter.plot(SERIES, plot_type, title="T", xlabel="run", ylabel="s")
+    adapter.save(str(tmp_path / f"{plot_type}.png"))
+    with Image.open(tmp_path / f"{plot_type}.png") as image:
+        assert image.size == (400, 300)
+    adapter.save(str(tmp_path / f"{plot_type}.svg"))
+    assert "<svg" in (tmp_path / f"{plot_type}.svg").read_text(encoding="utf-8")[:500]
+    with pytest.raises(VisualizationError):
+        adapter.save(str(tmp_path / "x.html"))
+
+
+@_need("pyecharts")
+@pytest.mark.parametrize("plot_type", TYPES)
+def test_pyecharts_html_and_json(plot_type, tmp_path):
+    from ai_platform.common.visualization.pyecharts_adapter import PyEchartsAdapter
+    adapter = PyEchartsAdapter()
+    adapter.initialize({})
+    adapter.plot(SERIES, plot_type, title="Czas")
+    adapter.save(str(tmp_path / "c.html"))
+    assert "echarts" in (tmp_path / "c.html").read_text(encoding="utf-8")
+    adapter.save(str(tmp_path / "c.json"))
+    options = json.loads((tmp_path / "c.json").read_text(encoding="utf-8"))
+    assert options["title"][0]["text"] == "Czas" and len(options["series"]) == 2
+    with pytest.raises(VisualizationError):
+        adapter.save(str(tmp_path / "c.png"))
+
+
+@_need("folium")
+def test_folium_map_has_markers(tmp_path):
+    from ai_platform.common.visualization.folium_adapter import FoliumAdapter
+    adapter = FoliumAdapter()
+    adapter.initialize({})
+    adapter.plot({"x": [52.23, 50.06], "series": {"miasta": [21.01, 19.94]}}, "scatter",
+                 title="Miasta", tiles=None)
+    adapter.save(str(tmp_path / "map.html"))
+    page = (tmp_path / "map.html").read_text(encoding="utf-8")
+    assert "L.marker" in page and "52.23" in page and "Miasta" in page
+    with pytest.raises(VisualizationError, match="scatter"):
+        adapter.plot([1, 2], "line")
+    with pytest.raises(VisualizationError, match="coordinate"):
+        adapter.plot({"x": [100.0], "y": [10.0]}, "scatter")
+
+
+@_need("great_tables")
+@pytest.mark.parametrize("plot_type", ["line", "hist"])
+def test_great_tables_html_and_latex(plot_type, tmp_path):
+    from ai_platform.common.visualization.great_tables_adapter import GreatTablesAdapter
+    adapter = GreatTablesAdapter()
+    adapter.initialize({})
+    adapter.plot(SERIES, plot_type, title="Tabela")
+    adapter.save(str(tmp_path / "t.html"))
+    page = (tmp_path / "t.html").read_text(encoding="utf-8")
+    assert "<table" in page and "Tabela" in page and "qwen" in page
+    adapter.save(str(tmp_path / "t.tex"))
+    assert "qwen" in (tmp_path / "t.tex").read_text(encoding="utf-8")
+    with pytest.raises(VisualizationError):
+        adapter.save(str(tmp_path / "t.png"))
+
+
+@pytest.mark.parametrize("module,cls", [
+    ("plotnine", "plotnine_adapter.PlotnineAdapter"),
+    ("pyecharts", "pyecharts_adapter.PyEchartsAdapter"),
+    ("folium", "folium_adapter.FoliumAdapter"),
+    ("great_tables", "great_tables_adapter.GreatTablesAdapter")])
+def test_new_adapters_need_initialize(module, cls):
+    mod, name = cls.split(".")
+    adapter = getattr(importlib.import_module(f"ai_platform.common.visualization.{mod}"), name)()
+    with pytest.raises(VisualizationError, match="not initialized"):
+        adapter.plot([1, 2], "line")
+    assert module

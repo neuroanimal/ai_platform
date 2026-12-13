@@ -75,3 +75,16 @@ def test_cli_kg_query(capsys, tmp_path):
     ttl.write_text("@prefix kg: <http://ai-platform.local/kg/> . kg:a kg:knows kg:b .\n")
     out = _run(capsys, "kg-query", str(ttl), "SELECT ?o WHERE { kg:a kg:knows ?o }")
     assert out["count"] == 1
+
+
+def test_cli_translate_and_zero_shot_with_model(capsys):
+    pytest.importorskip("transformers")
+    pytest.importorskip("sentence_transformers")
+    need_model("Helsinki-NLP/opus-mt-pl-en")
+    need_model(MINILM)
+    out = _run(capsys, "translate", "--source", "pl", "--target", "en",
+               "--model", "Helsinki-NLP/opus-mt-pl-en", "Kot siedzi na macie.")
+    assert out["model"] == "Helsinki-NLP/opus-mt-pl-en" and "cat" in out["translations"][0].lower()
+    out = _run(capsys, "zero-shot", "--labels", "sport,ekonomia", "--model", MINILM,
+               "Bank podniósł stopy.")
+    assert out["model"] == MINILM and out["results"][0]["label"] == "ekonomia"

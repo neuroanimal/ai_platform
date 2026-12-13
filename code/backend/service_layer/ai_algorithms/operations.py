@@ -24,20 +24,27 @@ def ocr(image: str, engine: str = "tesseract", lang: str = "pol+eng",
 
 
 def translate(texts: Sequence[str], source: str, target: str,
-              backend: str = "marian") -> Dict[str, Any]:
-    """Translate ``texts`` from ``source`` to ``target`` (ISO 639-1 codes)."""
+              backend: str = "marian", model: Optional[str] = None) -> Dict[str, Any]:
+    """Translate ``texts`` from ``source`` to ``target`` (ISO 639-1 codes).
+
+    ``model`` overrides the model of the backend (e.g. a MarianMT repository id).
+    """
     from .text import Translator  # pylint: disable=import-outside-toplevel
-    out = Translator(backend=backend).translate(list(texts), source, target)
-    return {"backend": backend, "source": source, "target": target,
+    out = Translator(backend=backend, model=model).translate(list(texts), source, target)
+    return {"backend": backend, "model": model, "source": source, "target": target,
             "translations": out}
 
 
 def zero_shot(texts: Sequence[str], labels: Sequence[str], method: str = "embedding",
-              multi_label: bool = False) -> Dict[str, Any]:
-    """Score every label for every text without training."""
+              multi_label: bool = False, model: Optional[str] = None) -> Dict[str, Any]:
+    """Score every label for every text without training.
+
+    ``model`` overrides the default embedding / NLI model of the method.
+    """
     from .text import ZeroShotClassifier  # pylint: disable=import-outside-toplevel
-    results = ZeroShotClassifier(method).classify(list(texts), list(labels), multi_label)
-    return {"method": method, "results": [
+    results = ZeroShotClassifier(method, model=model).classify(
+        list(texts), list(labels), multi_label)
+    return {"method": method, "model": model, "results": [
         {"text": r.text, "label": r.label,
          "scores": {lab: round(float(s), 4) for lab, s in zip(r.labels, r.scores)}}
         for r in results]}
