@@ -23,7 +23,9 @@
   `console.x.ai` keys start with `xai-` and need a card). Skipped by Greg: Qwen/DashScope
   (account verification impossible outside Mainland China), Together (15 USD prepay), Azure
   OpenAI (only a work account; do not mix work and private). Next: one live completion per
-  OK provider, smallest model, max_tokens <= 50, after Greg's go.
+  OK provider - done 2026-12-14 ("Say OK", max_tokens 3): Cohere works; OpenAI, Anthropic,
+  DeepSeek, Mistral fail on BILLING (no credits / subscription); Gemini 404 on every model
+  although the key lists models (key type `AQ.`) - night task 26.
 - **LaTeX chart library** from the 2026-12-12 list: matplotlib pgf/TikZ, great_tables
   or datapane (all tried in `neuroanimal.github.io/finance/inflation/code/`)?
 

@@ -25,11 +25,13 @@ and record every decision in your result file. Work only on YOUR task below.
 Priority: 1) save transfer, 2) save disk space.
 - Never delete caches, models, Docker images or venv packages to free space: re-downloading
   costs money. Ask instead.
-- Before any download over 100 MB (pip wheel, model, Docker image, dataset) check its size and
-  whether it is already present (HF cache, `docker images`, `pip download --dry-run` /
-  `pip install --dry-run --report`); skip and record it in the result file if it is not needed
-  for the task's core. Never pull `latest` when a tag is present. Total budget per task: 300 MB.
-- Paid APIs (keys in `.env`): only when the task says so, smallest model, `max_tokens` <= 50;
+- Before downloading anything large, check first: is it already present (HF cache,
+  `docker images`, pip dry-run), and how big is it (HTTP HEAD / `Content-Length`, the
+  Hub's file sizes, `pip install --dry-run --report`). Prefer HEAD before GET. Download what
+  the task needs; record sizes of everything over 100 MB in the result file. Never pull
+  `latest` when the image is already present under another tag.
+- Paid APIs (keys in `.env`): only when the task says so; smallest model, a few-word prompt,
+  `max_tokens` <= 5 for checks;
   key checks use free metadata endpoints (`api_keys_cli`).
 
 ## Disk space
