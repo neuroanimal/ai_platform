@@ -5,8 +5,7 @@ Builds a ``bokeh.plotting.figure`` (``line``, ``vbar`` with dodged groups,
 page (BokehJS from the CDN) with ``bokeh.io.save``; .png needs Bokeh's
 selenium-based export and is not offered.
 
-Not verified against an installed Bokeh here (the package was not
-installed when this was written). Previously a stub returning a dict; the
+Verified live with bokeh 3.10.2 (2026-12-13): .html is written. Previously a stub returning a dict; the
 class name and the VisualizationAdapter methods are unchanged.
 """
 

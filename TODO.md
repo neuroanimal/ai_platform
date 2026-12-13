@@ -2,6 +2,7 @@
 
 ## Next, in this order (agreed 2026-12-12)
 
+0f. From 14_streamlit_viz: no adapters yet for plotnine, pyecharts, folium and great_tables (installed only); the OCR upload page is not covered by AppTest (file_uploader cannot be driven) and was not run against a real image; PNG export for Plotly needs kaleido (needs Chrome, not installed); ggplot2 needs R (absent).
 0e. From 11_ontologies_wiki: `linkml` and `pyoxigraph` are installed but not wrapped (no module uses them yet); Pellet and `infer_property_values` not exercised; `Ontology.load` of remote IRIs untested; Wikimedia helpers have no retry or rate limiting and no Wikidata entity search helper.
 0d. From 09_eval_observability: the Langfuse adapter was never run against a real Langfuse server (the ClickHouse image did not pull); only a fake client and a check of the SDK method names. DeepEval and RAGAS were live-verified with a 4B judge (3 questions, ordering only); `ragas.metrics` imports are deprecated in favour of `ragas.metrics.collections`.
 0c. From 07_vector_dbs: Lantern (inherits PGVector) and the other adapters (Elasticsearch, OpenSearch, LanceDB, SQLite, txtai) have no `where`/`delete` and were not run live; Qdrant client 1.16.2 warns about server 1.20.3 (pin the container or the client); Weaviate/Milvus live runs used `latest` images (Milvus 3.x needs `DEPLOY_MODE=STANDALONE`).

@@ -390,6 +390,19 @@ Register it in kiro-cli (`~/.kiro/settings/mcp.json`) or Claude Desktop
 Test (in-memory client, no network):
 `pytest --import-mode=importlib test/basic-structural/static/basic_unit_test/backend/test_ai_algorithms_mcp_server.py`
 
+## Streamlit app
+
+Pages for OCR (image upload), translation, zero-shot, keywords, linguistic
+analysis and charts, on the same functions as the CLI:
+
+```bash
+streamlit run code/backend/ui_layer/web/streamlit_app/ai_algorithms_app.py
+```
+
+Local use only, no authentication: do not expose it beyond localhost.
+It lives under `backend/ui_layer/web` (not `frontend`) because the frontend may
+not import the backend. Test: `test_streamlit_app.py` (streamlit.testing, offline).
+
 ## Browser chat
 
 Local chat with streaming, documents (RAG) and tools:

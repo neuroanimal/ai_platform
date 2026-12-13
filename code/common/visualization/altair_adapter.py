@@ -4,9 +4,10 @@ Builds an ``altair.Chart`` from the chart's long-format records with the
 same encodings as ``VegaLiteAdapter``. ``save`` writes .html or .json via
 ``Chart.save``; .png/.svg need Altair's ``vl-convert-python`` extra.
 
-Not verified against an installed Altair here (the package was not
-installed when this was written); ``VegaLiteAdapter`` produces the
-equivalent specification without the dependency. Previously a stub
+Verified live with altair 6.4.0 (2026-12-13): .html and .json are written
+by Altair itself, .png and .svg once ``vl-convert-python`` is installed.
+``VegaLiteAdapter`` produces the equivalent specification without the
+dependency. Previously a stub
 returning a dict; the class name and the VisualizationAdapter methods are
 unchanged.
 """
