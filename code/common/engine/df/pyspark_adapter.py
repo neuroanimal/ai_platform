@@ -68,10 +68,11 @@ class PySparkDataFrame(BaseDataFrame):
 
     def normalize(self) -> None:
         self._require_df()
-        self.df.columns = [
+        # Spark's DataFrame.columns is read-only, so rename with toDF
+        self.df = self.df.toDF(*[
             c.strip().strip('"').strip("'")
             for c in self.df.columns
-        ]
+        ])
 
     def save(self, destination: str, **kwargs):
         """Save Spark DataFrame to CSV"""
@@ -92,3 +93,17 @@ class PySparkDataFrame(BaseDataFrame):
     def filter(self, condition):
         """Filter rows by condition"""
         return self.df.filter(condition)
+
+    def group_agg(self, by, aggs):
+        """Group by `by` and aggregate {column: function name}."""
+        from pyspark.sql import functions as F  # pylint: disable=import-outside-toplevel
+        return self.df.groupBy(*by).agg(
+            *[getattr(F, f)(c).alias(c) for c, f in aggs.items()])
+
+    def join(self, other, on, how="inner"):
+        """Join with the data of another PySparkDataFrame."""
+        return self.df.join(other.df, on=on, how=how)
+
+    def to_pandas(self, frame=None):
+        """Collect `frame` (or the loaded data) into a pandas DataFrame."""
+        return (self.df if frame is None else frame).toPandas()

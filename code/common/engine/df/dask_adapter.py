@@ -64,3 +64,15 @@ class DaskDataFrame(BaseDataFrame):
 
     def filter(self, condition):
         return self.df.query(condition)
+
+    def group_agg(self, by, aggs):
+        """Group by `by` and aggregate {column: function name} (lazy)."""
+        return self.df.groupby(by).agg(aggs).reset_index()
+
+    def join(self, other, on, how="inner"):
+        """Join with the data of another DaskDataFrame (lazy)."""
+        return self.df.merge(other.df, on=on, how=how)
+
+    def to_pandas(self, frame=None):
+        """Compute `frame` (or the loaded data) into a pandas DataFrame."""
+        return (self.df if frame is None else frame).compute()

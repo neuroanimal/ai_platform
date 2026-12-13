@@ -53,3 +53,15 @@ class PandasDataFrame(BaseDataFrame):
 
     def filter(self, condition):
         return self.df.query(condition)
+
+    def group_agg(self, by, aggs):
+        """Group by `by` and aggregate {column: function name}."""
+        return self.df.groupby(by, as_index=False).agg(aggs)
+
+    def join(self, other, on, how="inner"):
+        """Join with the data of another PandasDataFrame."""
+        return self.df.merge(other.df, on=on, how=how)
+
+    def to_pandas(self, frame=None):
+        """Return `frame` (or the loaded data) as a pandas DataFrame."""
+        return self.df if frame is None else frame

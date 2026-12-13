@@ -3,7 +3,7 @@ Base abstract class for DataFrame adapters.
 """
 
 from abc import ABC, abstractmethod
-from typing import Any, List, Optional, TypeVar, cast
+from typing import Any, Dict, List, Optional, TypeVar, cast
 
 T = TypeVar("T")
 
@@ -43,3 +43,17 @@ class BaseDataFrame(ABC):
     @abstractmethod
     def filter(self, condition: Any) -> Any:
         """Filter rows based on condition"""
+
+    # Relational operations shared by every engine (added for the engine
+    # comparison test). Not abstract, so older adapters (r, julia) stay valid.
+    def group_agg(self, by: List[str], aggs: Dict[str, str]) -> Any:
+        """Group by columns `by` and aggregate {column: sum|mean|count|min|max}."""
+        raise NotImplementedError(f"{type(self).__name__} has no group_agg")
+
+    def join(self, other: "BaseDataFrame", on: List[str], how: str = "inner") -> Any:
+        """Join with the data of another adapter of the same engine."""
+        raise NotImplementedError(f"{type(self).__name__} has no join")
+
+    def to_pandas(self, frame: Optional[Any] = None) -> Any:
+        """Convert `frame` (a result of this adapter) or the loaded data to pandas."""
+        raise NotImplementedError(f"{type(self).__name__} has no to_pandas")
