@@ -20,7 +20,21 @@ req:
 	pip install -r config/requirements/r.txt
 	pip install -r config/requirements/julia.txt
 
-.PHONY: install install-all install-llm install-ml install-rag install-viz install-speech install-dev install-js test clean system-deps
+.PHONY: lint-ruff typecheck-ty typecheck-pyrefly install install-all install-llm install-ml install-rag install-viz install-speech install-dev install-js test clean system-deps
+
+# Static checks of ai_algorithms only (findings are reported, not fixed, 2026-12-13:
+# ruff 21, ty 33, pyrefly 1). VENV is the venv that has the tools installed.
+VENV ?= $(HOME)/repo/.venv.ai313
+AIA_DIR = code/backend/service_layer/ai_algorithms/
+
+lint-ruff:
+	$(VENV)/bin/ruff check --no-cache $(AIA_DIR)
+
+typecheck-ty:
+	$(VENV)/bin/ty check --python $(VENV) $(AIA_DIR)
+
+typecheck-pyrefly:
+	$(VENV)/bin/pyrefly check --python-interpreter-path $(VENV)/bin/python $(AIA_DIR)
 
 # Install system dependencies (Linux/WSL only)
 system-deps:

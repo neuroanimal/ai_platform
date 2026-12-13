@@ -2,6 +2,8 @@
 
 ## Next, in this order (agreed 2026-12-12)
 
+- **Static-check findings in ai_algorithms** (night run 20, not fixed): `make lint-ruff` 21 (17 F401, 4 E722), `make typecheck-ty` 33, `make typecheck-pyrefly` 1 (`FeatureResult.__init__` unexpected keyword `metadata`).
+
 ### Decisions needed (Greg) - from the night-run reports, 2026-12-13
 - **Prefect 3 and Soda Core** (night run 18): Prefect 3.x needs `fastapi>=0.139,<0.151` or `>=0.165`
   (BE pins 0.136.3) and early 3.0 needs `click<8.2`; `soda-core` is `ResolutionImpossible`. Prefect 1.4.1

@@ -118,6 +118,40 @@ def test_cnn_classifies_digits():
     assert model.get_params()["epochs"] == 15
 
 
+@pytest.mark.parametrize("trainer", ["torch", "lightning"])
+def test_cnn_trainers_reach_095_on_digits(trainer):
+    pytest.importorskip("torch")
+    if trainer == "lightning":
+        pytest.importorskip("lightning")
+    from sklearn.datasets import load_digits
+    from sklearn.model_selection import train_test_split
+    dl = _module("deep_learning.cnn")
+    X, y = load_digits(return_X_y=True)
+    X_tr, X_te, y_tr, y_te = train_test_split(X.reshape(-1, 8, 8), y, random_state=0)
+    model = dl.CNNClassifier(epochs=15, trainer=trainer).fit(X_tr, y_tr)
+    assert model.score(X_te, y_te) > 0.95
+    assert len(model.loss_history_) == 15
+    assert model.get_params()["trainer"] == trainer
+
+
+def test_cnn_rejects_unknown_trainer():
+    dl = _module("deep_learning.cnn")
+    with pytest.raises(ValueError):
+        dl.CNNClassifier(trainer="keras")
+
+
+def test_fastai_tabular_classifies_wine():
+    pytest.importorskip("fastai")
+    from sklearn.datasets import load_wine
+    from sklearn.model_selection import train_test_split
+    dl = _module("deep_learning.fastai_tabular")
+    X, y = load_wine(return_X_y=True)
+    X_tr, X_te, y_tr, y_te = train_test_split(X, y, random_state=0, stratify=y)
+    model = dl.FastaiTabularClassifier(epochs=30).fit(X_tr, y_tr)
+    assert model.score(X_te, y_te) > 0.9
+    assert model.predict_proba(X_te[:3]).shape == (3, 3)
+
+
 # ------------------------------------------------------------------ RL
 
 def test_q_learning_solves_frozen_lake():
