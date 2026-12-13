@@ -322,7 +322,12 @@ python -m ai_platform.backend.ui_layer.cli.speech_cli compare --text "aaa" --boo
 
 ### 📊 LaTeX Graphics (6 Libraries)
 
-**Supported:** TikZ, PGF, PGFPlots, CircuiTikZ, Asymptote, MetaPost
+**Supported:** TikZ, PGF, PGFPlots, CircuiTikZ, Asymptote, MetaPost (adapters in `code/common/latex/`;
+compiling needs TeX on PATH, and only the TeX-free parts work without it).
+Matplotlib charts as `.pgf`/`.pdf` and PGFPlots `.tex`: `code/common/visualization/pgf_matplotlib_adapter.py`;
+tables as LaTeX: `great_tables_adapter.py`. TeX was installed in user space (TinyTeX, `~/.TinyTeX`);
+add `~/.TinyTeX/bin/x86_64-linux` to PATH for the `latex` adapters (the pgf adapter finds it itself).
+Asymptote and MetaPost are not installed here, so those two adapters are untested end to end.
 
 ### 🎨 SVG Tools (5 Libraries)
 

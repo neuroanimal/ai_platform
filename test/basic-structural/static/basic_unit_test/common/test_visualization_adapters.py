@@ -234,7 +234,7 @@ def test_great_tables_html_and_latex(plot_type, tmp_path):
     adapter.save(str(tmp_path / "t.tex"))
     assert "qwen" in (tmp_path / "t.tex").read_text(encoding="utf-8")
     with pytest.raises(VisualizationError):
-        adapter.save(str(tmp_path / "t.png"))
+        adapter.save(str(tmp_path / "t.gif"))
 
 
 @pytest.mark.parametrize("module,cls", [

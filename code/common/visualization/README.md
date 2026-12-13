@@ -13,7 +13,8 @@ Data visualization library adapters.
 - **plotnine**: ggplot2-style grammar of graphics (.png/.svg/.pdf)
 - **pyecharts**: Apache ECharts (.html/.json)
 - **folium**: Leaflet maps, x = latitude, y = longitude, `scatter` only (.html)
-- **great_tables**: publication tables (.html/.tex)
+- **great_tables**: publication tables (.html, .tex via `GT.as_latex`, .png via Playwright Chromium)
+- **PgfMatplotlibAdapter** (`pgf_matplotlib_adapter.py`): Matplotlib chart for LaTeX: `.pgf` (for `\input`) and `.pdf` through the pgf backend (needs TeX; engine `texsystem`, default lualatex), and a native PGFPlots `.tex` written from the data with no TeX. TeX is found on PATH or in `~/.TinyTeX/bin/x86_64-linux`
 
 ### JavaScript
 - **D3.js**: Data-driven documents
