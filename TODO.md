@@ -14,13 +14,14 @@
    - `build_scm` fails with pgmpy: `BayesianNetwork` is deprecated, use `DiscreteBayesianNetwork`;
    - `causal_discovery_pc` still emits a pgmpy FutureWarning (`pearsonr`) at run time.
 1. Missing concepts from the 2026-12-12 list, each 1-3 h:
-   - (z7) perceptron: Rosenblatt perceptron, own implementation and scikit-learn's;
-   - (z4) RNN: a simple RNN/GRU sequence classifier, like `CNNClassifier`;
-   - (z) self-supervised: own contrastive learning (SimCLR-style) on small images;
-   - (z6) image + text multimodality: CLIP via `transformers` (zero-shot image
-     classification, image search by text);
-   - (o, r) greedy algorithms and dynamic programming: greedy feature selection,
-     knapsack, LCS, Viterbi;
+   - (z7) DONE 2026-12-13: `supervised/perceptron.py` (`RosenblattPerceptron`, `sklearn_perceptron`);
+   - (z4) DONE 2026-12-13: `deep_learning/rnn.py` (`RNNClassifier`: rnn/gru/lstm, variable length);
+   - (z) DONE 2026-12-13: `deep_learning/simclr.py` (`SimCLR`, `nt_xent_loss`; digits linear probe 0.93
+     against 0.82 for an untrained encoder); open: bigger images, other augmentations;
+   - (z6) DONE 2026-12-13: `deep_learning/clip.py` (`CLIPEncoder`: `classify`, `search`);
+     open: tested only on synthetic colour images, not on real photos;
+   - (o, r) DONE 2026-12-13: `algorithms/` (`greedy_forward_selection`, `knapsack_greedy`, `knapsack_dp`,
+     `lcs`, `viterbi`); open: not wired into the CLI / MCP server;
    - (v) DONE 2026-12-13: `text/corpora.py` (`Corpus`, HF, Wikipedia, folder, SJP);
      open: plug `Corpus` into `TextMining` and the diachrony work, SJP odmiany parsing;
    - (z8) proprioception: only Gymnasium/MuJoCo body-state environments are close;

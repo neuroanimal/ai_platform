@@ -27,7 +27,22 @@ from .text import (
 from .ocr import OCR, OCRResult
 from .generative import ToyDDPM, DiffusionImageGenerator
 from .evolutionary import GeneticAlgorithm, GAResult, crossover
-from .deep_learning import CNNClassifier, TransferLearningClassifier, LoRATextClassifier
+from .deep_learning import (
+    CNNClassifier,
+    RNNClassifier,
+    SimCLR,
+    CLIPEncoder,
+    TransferLearningClassifier,
+    LoRATextClassifier,
+)
+from .algorithms import (
+    greedy_forward_selection,
+    knapsack_greedy,
+    knapsack_dp,
+    lcs,
+    viterbi,
+)
+from .supervised import RosenblattPerceptron, sklearn_perceptron
 from .knowledge import KnowledgeGraph, KnowledgeBase
 from .reinforcement import QLearningAgent, DeepRLAgent
 from .data_mining import DataMining, AssociationRule
@@ -90,8 +105,20 @@ __all__ = [
 
     # Deep learning
     'CNNClassifier',
+    'RNNClassifier',
+    'SimCLR',
+    'CLIPEncoder',
     'TransferLearningClassifier',
     'LoRATextClassifier',
+
+    # Greedy and dynamic programming
+    'greedy_forward_selection',
+    'knapsack_greedy',
+    'knapsack_dp',
+    'lcs',
+    'viterbi',
+    'RosenblattPerceptron',
+    'sklearn_perceptron',
 
     # Knowledge representation
     'KnowledgeGraph',

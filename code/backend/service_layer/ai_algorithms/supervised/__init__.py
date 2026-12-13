@@ -2,6 +2,7 @@
 Supervised Learning Algorithms and model selection
 """
 from .supervised_learning import SupervisedLearning, SupervisedResult
+from .perceptron import RosenblattPerceptron, sklearn_perceptron
 from .rvm import RelevanceVectorClassifier, RelevanceVectorRegressor
 from .model_selection import (
     CV_METHODS,
@@ -21,6 +22,8 @@ __all__ = [
     'SupervisedResult',
     'RelevanceVectorClassifier',
     'RelevanceVectorRegressor',
+    'RosenblattPerceptron',
+    'sklearn_perceptron',
     'CV_METHODS',
     'CrossValidationResult',
     'DataSplit',

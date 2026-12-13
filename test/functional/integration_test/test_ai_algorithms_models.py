@@ -265,3 +265,19 @@ def test_keybert_keywords():
     keywords = TextMining().keywords("Kot siedzi na macie i pije mleko. Kot lubi mleko.",
                                      method="keybert", top_n=3)
     assert len(keywords) == 3 and any("kot" in k or "mleko" in k for k, _ in keywords)
+
+
+# ------------------------------------------------------------------- CLIP
+
+def test_clip_zero_shot_classification_and_text_to_image_search():
+    pytest.importorskip("transformers")
+    need_model("openai/clip-vit-base-patch32")
+    from ai_platform.backend.service_layer.ai_algorithms.deep_learning import CLIPEncoder
+    colours = {"red": (220, 20, 20), "green": (20, 200, 20), "blue": (20, 20, 220)}
+    images = [np.full((64, 64, 3), rgb, dtype=np.uint8) for rgb in colours.values()]
+    clip = CLIPEncoder()
+    result = clip.classify(images, [f"{name} colour" for name in colours], template="a {} image")
+    assert result.predictions == [f"{name} colour" for name in colours]
+    assert np.allclose(result.probabilities.sum(axis=1), 1.0, atol=1e-5)
+    hits = clip.search("a plain blue image", images, top_k=2)
+    assert hits[0].index == 2 and hits[0].score > hits[1].score
