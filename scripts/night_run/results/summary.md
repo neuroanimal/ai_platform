@@ -16,3 +16,8 @@
 | 13_automl | exit 143, no result file | 10:53 | 11:25 | 32 | 143 | 236d760 |
 | 14_streamlit_viz | done | 11:25 | 11:29 | 5 | 0 | e09be41 |
 | 15_todo_concepts | done | 11:29 | 11:38 | 9 | 0 | d6e3438 |
+| 16_open_items | done | 20:13 | 20:22 | 9 | 0 | 9b7ad33 |
+| 17_n8n | done | 20:22 | 20:44 | 23 | 0 | 28854e7 |
+| 18_data_engineering | done | 20:44 | 20:49 | 5 | 0 | ed8eb3c |
+| 19_serving | done | 20:49 | 20:55 | 7 | 0 | 58496cb |
+| 20_dl_frameworks_devtools | done | 20:55 | 21:02 | 7 | 0 | b039051 |
