@@ -10,10 +10,14 @@ Configuration (on top of NativeRAGAdapter's shared keys):
     document_store   a Haystack document store; default InMemoryDocumentStore
     retriever        a component whose ``run(query=..., top_k=...)`` returns
                      ``{"documents": [...]}``; default InMemoryBM25Retriever
+    embedder         platform Embedder or spec string (e.g. "ollama:bge-m3"):
+                     documents are stored with embeddings and retrieved with
+                     InMemoryEmbeddingRetriever - needed for cross-lingual
+                     questions, where BM25 finds nothing
 
-Not verified against an installed Haystack here (the package was not
-installed when this was written); unit tests cover the calls through a fake
-module. Previously a stub returning a fabricated answer; the class name and
+Verified live with haystack-ai 3.2.0 (BM25 and embedding retrieval, see
+``doc/report/benchmarks``); unit tests cover the calls through a fake module.
+Previously a stub returning a fabricated answer; the class name and
 the RAGAdapter methods are unchanged.
 """
 
@@ -46,6 +50,15 @@ class HaystackRAGAdapter(NativeRAGAdapter):
             raise RAGError("HaystackRAGAdapter requires: pip install haystack-ai") from exc
         self._document_cls = Document
         self._store = config.get("document_store") or InMemoryDocumentStore()
+        embedder = config.get("embedder")
+        if embedder is not None and config.get("retriever") is None:
+            from haystack.components.retrievers.in_memory import (  # pylint: disable=import-outside-toplevel
+                InMemoryEmbeddingRetriever,
+            )
+            from ai_platform.common.rag.embedder import create_embedder  # pylint: disable=import-outside-toplevel
+            self.embedder = create_embedder(embedder) if isinstance(embedder, str) else embedder
+            self._retriever = InMemoryEmbeddingRetriever(document_store=self._store)
+            return
         self._retriever = config.get("retriever") or InMemoryBM25Retriever(
             document_store=self._store)
 
@@ -54,12 +67,21 @@ class HaystackRAGAdapter(NativeRAGAdapter):
         self._require()
         texts, metadata = self.chunk_documents(documents)
         if texts:
-            self._store.write_documents([
-                self._document_cls(id=m["id"], content=t, meta=m)
-                for t, m in zip(texts, metadata)])
+            if self.embedder is None:
+                self._store.write_documents([
+                    self._document_cls(id=m["id"], content=t, meta=m)
+                    for t, m in zip(texts, metadata)])
+            else:
+                self._store.write_documents([
+                    self._document_cls(id=m["id"], content=t, meta=m, embedding=v)
+                    for t, m, v in zip(texts, metadata, self.embedder.embed(texts))])
 
     def _retrieve(self, question: str, top_k: int) -> List[Dict[str, Any]]:
-        found = self._retriever.run(query=question, top_k=top_k).get("documents", [])
+        if self.embedder is not None:
+            found = self._retriever.run(query_embedding=self.embedder.embed_one(question),
+                                        top_k=top_k).get("documents", [])
+        else:
+            found = self._retriever.run(query=question, top_k=top_k).get("documents", [])
         return [self.make_source(doc.id, doc.score, {**(doc.meta or {}), "text": doc.content})
                 for doc in found]
 

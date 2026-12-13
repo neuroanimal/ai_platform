@@ -21,7 +21,7 @@ name and the RAGAdapter methods are unchanged.
 
 from typing import Any, Dict, List
 
-from ai_platform.common.rag.embedder import HashingEmbedder
+from ai_platform.common.rag.embedder import HashingEmbedder, create_embedder
 from ai_platform.common.rag.native_rag_adapter import NativeRAGAdapter, RAGError
 
 
@@ -61,8 +61,10 @@ class LangChainRAGAdapter(NativeRAGAdapter):
         except ImportError as exc:
             raise RAGError("LangChainRAGAdapter requires: pip install langchain-core") from exc
         self._document_cls = Document
-        embeddings = config.get("embeddings") or wrap_embedder(
-            config.get("embedder") or HashingEmbedder())
+        embedder = config.get("embedder") or HashingEmbedder()
+        # A string is an embedder spec, e.g. "ollama:bge-m3" (see create_embedder).
+        embedder = create_embedder(embedder) if isinstance(embedder, str) else embedder
+        embeddings = config.get("embeddings") or wrap_embedder(embedder)
         self._store = config.get("vectorstore") or InMemoryVectorStore(embedding=embeddings)
         self.chat_model = config.get("chat_model")
 

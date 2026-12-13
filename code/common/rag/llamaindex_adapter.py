@@ -11,15 +11,15 @@ Configuration (on top of NativeRAGAdapter's shared keys):
     embed_model   a LlamaIndex embedding model (overrides ``embedder``)
     embedder      platform Embedder (default HashingEmbedder)
 
-Not verified against an installed LlamaIndex here (the package was not
-installed when this was written); unit tests cover the calls through a fake
+Verified live with llama-index-core 0.14.26 and Ollama ``bge-m3`` embeddings
+(see ``doc/report/benchmarks``); unit tests cover the calls through a fake
 module. Previously a stub returning a fabricated answer; the class name and
 the RAGAdapter methods are unchanged.
 """
 
 from typing import Any, Dict, List
 
-from ai_platform.common.rag.embedder import HashingEmbedder
+from ai_platform.common.rag.embedder import HashingEmbedder, create_embedder
 from ai_platform.common.rag.native_rag_adapter import NativeRAGAdapter, RAGError
 
 
@@ -62,8 +62,10 @@ class LlamaIndexAdapter(NativeRAGAdapter):
         except ImportError as exc:
             raise RAGError("LlamaIndexAdapter requires: pip install llama-index-core") from exc
         self._node_cls = TextNode
-        embed_model = config.get("embed_model") or wrap_embedder(
-            config.get("embedder") or HashingEmbedder(), BaseEmbedding)
+        embedder = config.get("embedder") or HashingEmbedder()
+        # A string is an embedder spec, e.g. "ollama:bge-m3" (see create_embedder).
+        embedder = create_embedder(embedder) if isinstance(embedder, str) else embedder
+        embed_model = config.get("embed_model") or wrap_embedder(embedder, BaseEmbedding)
         self._index = VectorStoreIndex(nodes=[], embed_model=embed_model)
 
     def ingest(self, documents: List[Dict[str, Any]]) -> None:

@@ -13,6 +13,8 @@ from ai_platform.common.rag.ragflow_adapter import RAGFlowAdapter
 from ai_platform.common.rag.canopy_adapter import CanopyAdapter
 from ai_platform.common.rag.embedchain_adapter import EmbedchainAdapter
 from ai_platform.common.rag.txtai_rag_adapter import TxtaiRAGAdapter
+from ai_platform.common.rag.dspy_rag_adapter import DSPyRAGAdapter
+from ai_platform.common.rag.lightrag_adapter import LightRAGAdapter
 
 def main():
     """Register all RAG stacks and run retrieval with the usable ones."""
@@ -28,6 +30,8 @@ def main():
         "canopy": CanopyAdapter,
         "embedchain": EmbedchainAdapter,
         "txtai": TxtaiRAGAdapter,
+        "dspy": DSPyRAGAdapter,
+        "lightrag": LightRAGAdapter,
     }
 
     for name, adapter_class in stacks.items():

@@ -10,8 +10,8 @@ Configuration (on top of NativeRAGAdapter's shared keys):
               "sentence-transformers/all-MiniLM-L6-v2" (downloaded on first use)
     txtai     extra txtai Embeddings configuration (dict)
 
-Not verified against an installed txtai here (the package was not installed
-when this was written); unit tests cover the calls through a fake module.
+Verified live with txtai 9.15.0 and the cached multilingual MiniLM (see
+``doc/report/benchmarks``); unit tests cover the calls through a fake module.
 Previously a stub returning a fabricated answer; the class name and the
 RAGAdapter methods are unchanged.
 """

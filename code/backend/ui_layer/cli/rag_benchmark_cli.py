@@ -9,6 +9,13 @@ Command line for comparing embedders on a retrieval set.
         --provider ollama --models bielik-4.5b-v3:q8_0 gemma3:4b \\
         --embedder ollama:bge-m3 --output results/rag_qa.json
 
+``adapters`` compares whole RAG stacks (spec ``<stack>[:<embedder>]``, stacks:
+native, haystack, txtai, llamaindex, langchain, dspy, lightrag)::
+
+    python -m ai_platform.backend.ui_layer.cli.rag_benchmark_cli adapters \\
+        --stacks haystack langchain:ollama:bge-m3 dspy:ollama:bge-m3 \\
+        --output results/rag_stacks.json
+
 ``qa`` answers the QA set closed-book and with retrieved context, per model.
 
 Embedder names:
@@ -27,6 +34,9 @@ import sys
 from pathlib import Path
 from typing import List, Optional
 
+from ai_platform.backend.service_layer.macro.rag_benchmark.adapter_evaluator import (
+    evaluate_adapters,
+)
 from ai_platform.backend.service_layer.macro.rag_benchmark.qa_evaluator import (
     evaluate_qa,
     get_qa_set,
@@ -122,6 +132,33 @@ def command_run(args) -> int:
     return 0 if any(r["status"] == "PASS" for r in report["results"]) else 1
 
 
+def command_adapters(args) -> int:
+    """Evaluate whole RAG stacks and write JSON, HTML and Markdown."""
+    adapter_cls, default_url = PROVIDERS[args.provider]
+
+    def llm_factory():
+        llm = adapter_cls()
+        llm.initialize({"model": args.llm_model, "base_url": args.base_url or default_url,
+                        "temperature": 0, "max_tokens": 512, "timeout": args.timeout})
+        return llm
+
+    report = evaluate_adapters(get_retrieval_set(args.retrieval_set), args.stacks,
+                               top_k=args.top_k, llm_factory=llm_factory,
+                               progress=lambda m: print(m, file=sys.stderr, flush=True))
+    output = Path(args.output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    import html as html_module  # pylint: disable=import-outside-toplevel
+    page, markdown = render(report, html_module.escape(args.title or "RAG stack benchmark"))
+    page = page.replace(">Embedders<", ">RAG stacks (spec = stack:embedder)<")
+    markdown = markdown.replace("## Embedders", "## RAG stacks (spec = stack:embedder)")
+    output.with_suffix(".html").write_text(page, encoding="utf-8")
+    output.with_suffix(".md").write_text(markdown, encoding="utf-8")
+    for path in (output, output.with_suffix(".html"), output.with_suffix(".md")):
+        print(path.resolve())
+    return 0 if any(r["status"] == "PASS" for r in report["results"]) else 1
+
+
 def command_qa(args) -> int:
     """Closed-book vs RAG question answering; JSON + HTML + Markdown."""
     adapter_cls, default_url = PROVIDERS[args.provider]
@@ -182,6 +219,17 @@ def main(argv: Optional[List[str]] = None) -> int:
     run.add_argument("--title", default=None)
     run.add_argument("--output", required=True)
     run.set_defaults(func=command_run)
+    ad = sub.add_parser("adapters", help="compare whole RAG stacks")
+    ad.add_argument("--retrieval-set", default="bilingual_retrieval")
+    ad.add_argument("--stacks", nargs="+", required=True)
+    ad.add_argument("--provider", choices=sorted(PROVIDERS), default="ollama")
+    ad.add_argument("--base-url", default=None)
+    ad.add_argument("--llm-model", default="qwen2.5:3b", help="LLM for stacks that need one (lightrag)")
+    ad.add_argument("--top-k", type=int, default=5)
+    ad.add_argument("--timeout", type=float, default=300.0)
+    ad.add_argument("--title", default=None)
+    ad.add_argument("--output", required=True)
+    ad.set_defaults(func=command_adapters)
     qa = sub.add_parser("qa", help="closed-book vs RAG question answering")
     qa.add_argument("--qa-set", default="bilingual_qa")
     qa.add_argument("--provider", choices=sorted(PROVIDERS), default="ollama")
