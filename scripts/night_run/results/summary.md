@@ -8,3 +8,11 @@
 | 06_agent_frameworks | done | 00:51 | 00:57 | 7 | 0 | c24cf3f |
 | 07_vector_dbs | done | 00:57 | 01:08 | 12 | 0 | 87e111c |
 | 08_rag_frameworks | exit 143, no result file | 01:08 | 01:20 | 12 | 143 | 87e111c |
+| 08_rag_frameworks | done | 10:19 | 10:28 | 9 | 0 | 687b795 |
+| 09_eval_observability | done | 10:28 | 10:36 | 9 | 0 | affc4b2 |
+| 10_dataframes | done | 10:36 | 10:45 | 10 | 0 | 4ff8434 |
+| 11_ontologies_wiki | done | 10:45 | 10:49 | 5 | 0 | ee6cca7 |
+| 12_polish_resources | done | 10:49 | 10:53 | 4 | 0 | 236d760 |
+| 13_automl | exit 143, no result file | 10:53 | 11:25 | 32 | 143 | 236d760 |
+| 14_streamlit_viz | done | 11:25 | 11:29 | 5 | 0 | e09be41 |
+| 15_todo_concepts | done | 11:29 | 11:38 | 9 | 0 | d6e3438 |
