@@ -27,6 +27,12 @@ and record every decision in your result file. Work only on YOUR task below.
   Back-End's python. No `sudo`.
 - Never `find /`, `grep -r /` or any search of the whole filesystem (WSL mounts
   Windows drives); search only inside the repo, the venv, `~/.cache`, `/tmp`.
+- Never kill processes by name or pattern (`pkill`, `killall`, `ps | grep | xargs kill`):
+  your own kiro-cli process carries this whole prompt on its command line, so a pattern
+  such as "pytest" or "python" matches it and you kill yourself (task 13 did exactly
+  that on 2026-12-13). Kill only PIDs you started yourself (`$!`), or use `timeout`.
+- Something that starts a server or JVM (H2O, Spark, Docker services) runs in its own
+  subprocess with a timeout, never inside a parallel (`-n`) pytest worker.
 - Every shell command gets a timeout of at most 10 minutes (`timeout 600`). Long
   jobs (model downloads, benchmarks) go to the background with a log you poll.
 - Tests: run only the tests of what you changed, in parallel:
