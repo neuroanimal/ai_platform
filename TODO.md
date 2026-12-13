@@ -16,8 +16,14 @@
   about 3-5 GB, used only by those adapters' tests.
 - **Langfuse server**: its Docker stack needs ClickHouse, whose image did not pull at
   night (Docker Hub DNS). Retry in the day, or use Langfuse Cloud with a key.
-- **Paid APIs** (OpenAI, Anthropic, DeepSeek, Qwen, Google, Pinecone): adapters exist,
-  never called - no keys in the environment.
+- **API keys** (2026-12-14, `python -m ai_platform.backend.ui_layer.cli.api_keys_cli`, free
+  metadata endpoints): OK - OpenAI, Anthropic, Gemini, DeepSeek, Mistral, Cohere, Replicate,
+  HF, Pinecone, LangSmith (EU: needs `LANGSMITH_ENDPOINT=https://eu.api.smith.langchain.com`),
+  Langfuse Cloud. FAIL - xAI (the `grok_` key from the "Cursor" option is not an xAI API key;
+  `console.x.ai` keys start with `xai-` and need a card). Skipped by Greg: Qwen/DashScope
+  (account verification impossible outside Mainland China), Together (15 USD prepay), Azure
+  OpenAI (only a work account; do not mix work and private). Next: one live completion per
+  OK provider, smallest model, max_tokens <= 50, after Greg's go.
 - **LaTeX chart library** from the 2026-12-12 list: matplotlib pgf/TikZ, great_tables
   or datapane (all tried in `neuroanimal.github.io/finance/inflation/code/`)?
 

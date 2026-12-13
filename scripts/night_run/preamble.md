@@ -21,6 +21,17 @@ and record every decision in your result file. Work only on YOUR task below.
 - Docker is available. Name containers `aip-<name>`, stop and remove them at the end
   of your task, and record the `docker run` command in your result file.
 
+## Network is METERED (SIM card) - data costs money (Greg, 2026-12-14)
+Priority: 1) save transfer, 2) save disk space.
+- Never delete caches, models, Docker images or venv packages to free space: re-downloading
+  costs money. Ask instead.
+- Before any download over 100 MB (pip wheel, model, Docker image, dataset) check its size and
+  whether it is already present (HF cache, `docker images`, `pip download --dry-run` /
+  `pip install --dry-run --report`); skip and record it in the result file if it is not needed
+  for the task's core. Never pull `latest` when a tag is present. Total budget per task: 300 MB.
+- Paid APIs (keys in `.env`): only when the task says so, smallest model, `max_tokens` <= 50;
+  key checks use free metadata endpoints (`api_keys_cli`).
+
 ## Disk space
 - `df -h /` inside WSL shows the virtual disk (about 1 TB), NOT the real free space.
   The real limit is Windows drive C: - check `df -h /mnt/c`. Its free space was 162 GB on
