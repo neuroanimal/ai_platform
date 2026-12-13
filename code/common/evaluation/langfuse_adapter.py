@@ -15,6 +15,16 @@ Configuration:
                      LANGFUSE_HOST
     trace_name       default "ai_platform.evaluation"; evaluate(trace_name=...)
                      overrides per call
+    score_transport  "ingestion" or "sdk". The scores are sent either with
+                     ``client.create_score`` ("sdk") or with a synchronous POST to
+                     ``/api/public/ingestion`` ("ingestion"). Default: "ingestion"
+                     when the adapter builds its own client, "sdk" for a client
+                     passed in. Reason: SDK 5.x posts scores in a batch to
+                     ``/api/public/scores``, which a Langfuse v3 server rejects
+                     ("Invalid request data", HTTP 400, logged by the SDK thread
+                     only, so the scores are silently lost); the ingestion
+                     endpoint is accepted by v3 and v4 servers. Verified live
+                     against langfuse/langfuse:3 (test_langfuse_live.py).
     metrics, judge   as in NativeEvaluationAdapter
 
 The result gets ``trace_id`` and ``trace_url`` (None when the client cannot
@@ -22,6 +32,13 @@ build one). Spans are sent in the background; ``evaluate`` calls ``flush`` so
 the data has left the process when it returns.
 """
 
+import base64
+import json
+import os
+import urllib.error
+import urllib.request
+import uuid
+from datetime import datetime, timezone
 from typing import Any, Dict
 
 from ai_platform.common.evaluation.native_evaluation_adapter import (
@@ -40,11 +57,17 @@ class LangfuseAdapter(NativeEvaluationAdapter):
         self._client = None
         self._owns_client = False
         self.trace_name = "ai_platform.evaluation"
+        self._score_transport = "sdk"
+        self._endpoint = None
 
     def _setup(self, config: Dict[str, Any]) -> None:
         self.trace_name = config.get("trace_name", self.trace_name)
         self._client = config.get("client")
         self._owns_client = False
+        self._score_transport = config.get("score_transport") or (
+            "sdk" if self._client is not None else "ingestion")
+        if self._score_transport not in ("sdk", "ingestion"):
+            raise EvaluationError("score_transport must be 'sdk' or 'ingestion'")
         if self._client is None:
             try:
                 from langfuse import Langfuse  # pylint: disable=import-outside-toplevel
@@ -54,6 +77,36 @@ class LangfuseAdapter(NativeEvaluationAdapter):
                        if config.get(k)}
             self._client = Langfuse(**options)
             self._owns_client = True
+        self._endpoint = None
+        if self._score_transport == "ingestion":
+            public = config.get("public_key") or os.environ.get("LANGFUSE_PUBLIC_KEY")
+            secret = config.get("secret_key") or os.environ.get("LANGFUSE_SECRET_KEY")
+            host = config.get("host") or os.environ.get("LANGFUSE_HOST") \
+                or os.environ.get("LANGFUSE_BASE_URL") or "https://cloud.langfuse.com"
+            if not (public and secret):
+                raise EvaluationError("score_transport='ingestion' needs public_key and "
+                                      "secret_key (or LANGFUSE_PUBLIC_KEY / LANGFUSE_SECRET_KEY)")
+            token = base64.b64encode(f"{public}:{secret}".encode()).decode()
+            self._endpoint = (host.rstrip("/") + "/api/public/ingestion", token)
+
+    def _post_scores(self, scores, trace_id: str) -> None:
+        """Send the (name, value, comment) scores with one ingestion batch request."""
+        now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        batch = [{"id": str(uuid.uuid4()), "type": "score-create", "timestamp": now,
+                  "body": {"id": str(uuid.uuid4()), "traceId": trace_id, "name": name,
+                           "value": value, "dataType": "NUMERIC", "comment": comment}}
+                 for name, value, comment in scores]
+        url, token = self._endpoint
+        request = urllib.request.Request(
+            url, data=json.dumps({"batch": batch}).encode(), method="POST",
+            headers={"Authorization": f"Basic {token}", "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                body = json.load(response)
+        except (urllib.error.URLError, OSError) as exc:
+            raise EvaluationError(f"Langfuse score upload failed: {exc}") from exc
+        if body.get("errors"):
+            raise EvaluationError(f"Langfuse rejected scores: {body['errors']}")
 
     def _log(self, result: Dict[str, Any], kwargs: Dict[str, Any]) -> Dict[str, Any]:
         client = self._client
@@ -74,10 +127,16 @@ class LangfuseAdapter(NativeEvaluationAdapter):
             child.end()
         root.update(output=result["metrics"])
         root.end()
-        for name, value in result["metrics"].items():
-            client.create_score(name=name, value=float(value), trace_id=trace_id,
-                                data_type="NUMERIC", comment=f"ai_platform, n={result['n']}")
-        client.flush()
+        comment = f"ai_platform, n={result['n']}"
+        if self._score_transport == "ingestion":
+            client.flush()
+            self._post_scores([(name, float(value), comment)
+                               for name, value in result["metrics"].items()], trace_id)
+        else:
+            for name, value in result["metrics"].items():
+                client.create_score(name=name, value=float(value), trace_id=trace_id,
+                                    data_type="NUMERIC", comment=comment)
+            client.flush()
         try:
             url = client.get_trace_url(trace_id=trace_id)
         except Exception:  # pylint: disable=broad-exception-caught

@@ -1,0 +1,71 @@
+# Langfuse v3 stack, adapted from the official docker-compose.yml (v4 upstream) to the v3 images.
+x-env: &env
+  DATABASE_URL: postgresql://postgres:postgres@postgres:5432/postgres
+  SALT: mysalt
+  ENCRYPTION_KEY: "0000000000000000000000000000000000000000000000000000000000000000"
+  TELEMETRY_ENABLED: "false"
+  CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
+  CLICKHOUSE_URL: http://clickhouse:8123
+  CLICKHOUSE_USER: clickhouse
+  CLICKHOUSE_PASSWORD: clickhouse
+  CLICKHOUSE_CLUSTER_ENABLED: "false"
+  LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+  LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: minio
+  LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: miniosecret
+  LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://minio:9000
+  LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_EVENT_UPLOAD_PREFIX: events/
+  LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_MEDIA_UPLOAD_REGION: auto
+  LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: minio
+  LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: miniosecret
+  LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://minio:9000
+  LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_MEDIA_UPLOAD_PREFIX: media/
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  REDIS_AUTH: myredissecret
+  NEXTAUTH_URL: http://localhost:3000
+services:
+  langfuse-worker:
+    container_name: aip-lf-worker
+    image: langfuse/langfuse-worker:3
+    depends_on: [postgres, minio, redis, clickhouse]
+    environment: *env
+  langfuse-web:
+    container_name: aip-lf-web
+    image: langfuse/langfuse:3
+    depends_on: [postgres, minio, redis, clickhouse]
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      <<: *env
+      NEXTAUTH_SECRET: mysecret
+      LANGFUSE_INIT_ORG_ID: aip-local-org
+      LANGFUSE_INIT_ORG_NAME: ai-platform-local
+      LANGFUSE_INIT_PROJECT_ID: aip-local-project
+      LANGFUSE_INIT_PROJECT_NAME: ai-platform
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${PK}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${SK}
+      LANGFUSE_INIT_USER_EMAIL: aip@example.com
+      LANGFUSE_INIT_USER_NAME: aip
+      LANGFUSE_INIT_USER_PASSWORD: aip-local-password
+  clickhouse:
+    container_name: aip-lf-clickhouse
+    image: clickhouse/clickhouse-server:25.8
+    user: "101:101"
+    environment: {CLICKHOUSE_DB: default, CLICKHOUSE_USER: clickhouse, CLICKHOUSE_PASSWORD: clickhouse}
+  minio:
+    container_name: aip-lf-minio
+    image: cgr.dev/chainguard/minio
+    entrypoint: sh
+    command: -c 'mkdir -p /data/langfuse && minio server --address ":9000" /data'
+    environment: {MINIO_ROOT_USER: minio, MINIO_ROOT_PASSWORD: miniosecret}
+  redis:
+    container_name: aip-lf-redis
+    image: redis:7-alpine
+    command: --requirepass myredissecret --maxmemory-policy noeviction
+  postgres:
+    container_name: aip-lf-postgres
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres, POSTGRES_DB: postgres}

@@ -1,7 +1,8 @@
 """Tests of the Langfuse and Evidently adapters and of MLflow tracking of a model.
 
-Langfuse runs against a fake client (no server was started), so these tests prove
-the wiring against the langfuse >= 3 method names, not a live export. Evidently
+Langfuse runs against a fake client here, so these tests prove
+the wiring against the langfuse >= 3 method names; the live export is in
+test_langfuse_live.py. Evidently
 and MLflow run for real in a temporary directory.
 """
 # pylint: disable=invalid-name,missing-function-docstring,import-outside-toplevel
