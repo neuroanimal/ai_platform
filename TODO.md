@@ -20,8 +20,8 @@
      classification, image search by text);
    - (o, r) greedy algorithms and dynamic programming: greedy feature selection,
      knapsack, LCS, Viterbi;
-   - (v) text corpus loaders through `datasets` (Polish HF corpora), one format
-     for text mining;
+   - (v) DONE 2026-12-13: `text/corpora.py` (`Corpus`, HF, Wikipedia, folder, SJP);
+     open: plug `Corpus` into `TextMining` and the diachrony work, SJP odmiany parsing;
    - (z8) proprioception: only Gymnasium/MuJoCo body-state environments are close;
      probably out of scope.
 2. Larger tasks: spaCy provider under the NLP contract; Polish TrOCR and a larger
