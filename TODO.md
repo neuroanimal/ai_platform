@@ -3,6 +3,9 @@
 ## Next, in this order (agreed 2026-12-12)
 
 ### Decisions needed (Greg) - from the night-run reports, 2026-12-13
+- **Prefect 3 and Soda Core** (night run 18): Prefect 3.x needs `fastapi>=0.139,<0.151` or `>=0.165`
+  (BE pins 0.136.3) and early 3.0 needs `click<8.2`; `soda-core` is `ResolutionImpossible`. Prefect 1.4.1
+  is installed instead (works locally, legacy). Move `PrefectFlowAdapter` to Prefect 3 in the free venv.
 - **Second venv for packages that conflict with the Back-End pins** (`.venv.ai313` is
   constrained by the BE's `pip freeze`): `crewai` (json5), `langchain-openai`
   (langchain-core >= 1.9 vs 1.2.19), `autogluon.tabular`, `pycaret`, `auto-sklearn`

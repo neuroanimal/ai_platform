@@ -9,6 +9,7 @@ from .text_mining import TextMining, TopicModelResult, tokenize
 from .linguistic import LinguisticAnalyzer, LinguisticAnalysis
 from .documents import to_markdown
 from .pii import PIIDetector, PIIFinding
+from .web import WebText, extract_text, fetch_text
 from .english_sentiment import SentimentResult, sentiment, noun_phrases
 from .corpora import (Corpus, Document, from_huggingface, from_wikipedia, from_folder,
                       from_sjp, SJP_SOURCES)
@@ -26,6 +27,9 @@ __all__ = [
     'to_markdown',
     'PIIDetector',
     'PIIFinding',
+    'WebText',
+    'extract_text',
+    'fetch_text',
     'SentimentResult',
     'sentiment',
     'noun_phrases',
