@@ -12,13 +12,19 @@
 
 Configuration: ``url`` (default http://127.0.0.1:5678), ``api_key`` /
 ``api_key_env`` (default env N8N_API_KEY, sent as X-N8N-API-KEY),
-``activate`` (default True).
+``activate`` (default True), ``webhook_wait`` (default 15 s).
 
-Not verified against a running n8n here; unit tests use a fake server.
-Previously a stub returning fabricated ids; the class name and the
+Verified live against n8nio/n8n (``test/functional/integration_test/test_n8n_live.py``):
+activation is asynchronous, so the webhook can answer 404 "not registered" for a moment
+after ``activate`` returns; ``execute_workflow`` retries such a 404 for ``webhook_wait``
+seconds (default 15). The API key needs the scopes workflow:create, workflow:activate and
+workflow:deactivate (plus workflow:delete to clean up); a key without ``workflow:activate``
+gets HTTP 403 on activation.
+Unit tests use a fake server. Previously a stub returning fabricated ids; the class name and the
 LowCodeAdapter methods are unchanged.
 """
 
+import time
 from typing import Any, Dict
 
 from ai_platform.common.lowcode.lowcode_support import LowCodeBase, LowCodeError
@@ -39,10 +45,12 @@ class N8nAdapter(LowCodeBase):
     def __init__(self):
         super().__init__()
         self.activate = True
+        self.webhook_wait = 15.0
         self.webhook_paths: Dict[str, str] = {}
 
     def _configure(self, config: Dict[str, Any]) -> None:
         self.activate = bool(config.get("activate", True))
+        self.webhook_wait = float(config.get("webhook_wait", 15))
 
     def deploy_workflow(self, workflow: Dict[str, Any]) -> str:
         """Create (and activate) the workflow; return its id."""
@@ -67,6 +75,15 @@ class N8nAdapter(LowCodeBase):
         if not path:
             raise LowCodeError(f"n8n: no webhook path known for workflow {workflow_id}; "
                                "pass inputs['_webhook_path']")
-        answer = self._call("POST", f"/webhook/{path.lstrip('/')}", inputs)
+        deadline = time.monotonic() + self.webhook_wait
+        while True:
+            try:
+                answer = self._call("POST", f"/webhook/{path.lstrip('/')}", inputs)
+                break
+            except LowCodeError as exc:
+                # activation is asynchronous: the webhook is registered a moment later
+                if "HTTP 404" not in str(exc) or time.monotonic() >= deadline:
+                    raise
+                time.sleep(0.5)
         result = answer if isinstance(answer, dict) else {"data": answer}
         return {"workflow_id": str(workflow_id), **result}
