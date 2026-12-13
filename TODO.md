@@ -2,6 +2,7 @@
 
 ## Next, in this order (agreed 2026-12-12)
 
+- **Free venv follow-ups** (night run 21): `pycaret`, `auto-sklearn`, `datapane` do not install on Python 3.13 (see `PYTHON_VERSIONS.md`); their `automl.py` backends (`pycaret`, `autosklearn`) are unverified: try a Python 3.10/3.11 venv. `test_automl.py::test_h2o_classification` fails (also without my changes, JVM/H2O), not investigated. `doc/AUTOML.md` mentioned in the old docstring does not exist.
 - **Static-check findings in ai_algorithms** (night run 20, not fixed): `make lint-ruff` 21 (17 F401, 4 E722), `make typecheck-ty` 33, `make typecheck-pyrefly` 1 (`FeatureResult.__init__` unexpected keyword `metadata`).
 
 ### Decisions needed (Greg) - from the night-run reports, 2026-12-13

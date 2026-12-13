@@ -10,9 +10,16 @@ The backends search models within a time budget and return a leaderboard
 - ``h2o``: H2O AutoML (``pip install h2o``, needs Java);
 - ``mljar``: mljar-supervised (``pip install mljar-supervised``).
 
+- ``autogluon``: AutoGluon Tabular (``autogluon.tabular``);
+- ``pycaret``: PyCaret ``compare_models`` (``pycaret``);
+- ``autosklearn``: auto-sklearn (``auto-sklearn``).
+
 ``autogluon.tabular``, ``pycaret`` and ``auto-sklearn`` do not install next to the
-scikit-learn 1.8 / pandas 3 / Python 3.13 stack; they would need a venv of their
-own, so there is no backend for them (see ``doc/AUTOML.md``).
+scikit-learn / pandas 3 / Python 3.13 stack of ``.venv.ai313``; they are used from
+the independent venv ``~/repo/.venv.ai-free`` (see ``PYTHON_VERSIONS.md``). Only
+``autogluon`` was run there on 2026-12-13: ``pycaret`` and ``auto-sklearn`` did not
+install on Python 3.13 (build failures), so ``pycaret`` and ``autosklearn`` are
+written against the libraries' documented API and NOT verified.
 
 Scores are comparable inside one leaderboard only: higher is better, accuracy
 for ``classification`` and R^2 for ``regression`` where the backend reports it
@@ -20,7 +27,7 @@ for ``classification`` and R^2 for ``regression`` where the backend reports it
 ``metric`` in the result says which).
 """
 # pylint: disable=invalid-name,too-many-instance-attributes,import-outside-toplevel
-# pylint: disable=line-too-long,protected-access
+# pylint: disable=line-too-long,protected-access,import-error,too-few-public-methods
 # X / y follow the scikit-learn naming conventions; heavy libraries are imported
 # inside the methods that need them.
 import shutil
@@ -35,7 +42,12 @@ from .._optional import installed, require
 
 TASKS = ("classification", "regression")
 # backend name -> importable module, in the order "auto" tries them
-BACKEND_MODULES = {"flaml": "flaml", "mljar": "supervised", "h2o": "h2o", "sklearn": "sklearn"}
+BACKEND_MODULES = {"flaml": "flaml", "mljar": "supervised", "h2o": "h2o",
+                   "autogluon": "autogluon.tabular", "pycaret": "pycaret",
+                   "autosklearn": "autosklearn", "sklearn": "sklearn"}
+# backend name -> pip package, where it differs from the module name
+BACKEND_PACKAGES = {"mljar": "mljar-supervised", "autogluon": "autogluon.tabular",
+                    "autosklearn": "auto-sklearn"}
 
 
 @dataclass
@@ -93,7 +105,7 @@ def _candidates(task: str) -> List[tuple]:
 class AutoML:
     """Run an AutoML backend and keep its best model for ``predict``.
 
-    ``backend`` is ``"auto"`` (first installed of flaml, mljar, h2o, sklearn) or one
+    ``backend`` is ``"auto"`` (first installed of flaml, mljar, h2o, autogluon, pycaret, autosklearn, sklearn) or one
     of ``BACKEND_MODULES``. A missing library raises ``ImportError`` naming the package.
     H2O keeps a local cluster alive after ``fit`` (``predict`` needs it); call
     ``shutdown()`` or use the object as a context manager.
@@ -130,7 +142,7 @@ class AutoML:
         y = np.asarray(y)
         if len(X) != len(y):
             raise ValueError("X and y have different lengths")
-        require(BACKEND_MODULES[self.backend], {"mljar": "mljar-supervised"}.get(self.backend))
+        require(BACKEND_MODULES[self.backend], BACKEND_PACKAGES.get(self.backend))
         self._task = task
         start = time.time()
         result = getattr(self, f"_fit_{self.backend}")(X, y, task, float(time_budget_s))
@@ -246,3 +258,78 @@ class AutoML:
                                                        float(row["training_time_ms"]) / 1000))
         self.best_model_ = aml.leader
         return result
+
+    def _fit_autogluon(self, X, y, task, budget) -> AutoMLResult:
+        """AutoGluon Tabular; the leaderboard is its validation score (accuracy or R^2)."""
+        import pandas as pd
+        from autogluon.tabular import TabularPredictor
+        metric = "accuracy" if task == "classification" else "r2"
+        self._tmpdir = tempfile.mkdtemp(prefix="aip-autogluon-")
+        frame = pd.DataFrame(X, columns=[f"x{i}" for i in range(X.shape[1])])
+        frame["y"] = y
+        predictor = TabularPredictor(
+            label="y", eval_metric=metric, path=self._tmpdir, verbosity=0,
+            problem_type="regression" if task == "regression" else None,
+        ).fit(frame, time_limit=max(int(budget), 10), presets="medium_quality")
+        board = predictor.leaderboard(silent=True)
+        result = AutoMLResult("autogluon", task, metric, best_model=str(predictor.model_best))
+        for _, row in board.iterrows():
+            result.leaderboard.append(LeaderboardEntry(str(row["model"]), float(row["score_val"]),
+                                                       float(row["fit_time"])))
+        self.best_model_ = _FrameModel(predictor, X.shape[1])
+        return result
+
+    def _fit_pycaret(self, X, y, task, budget) -> AutoMLResult:
+        """PyCaret ``compare_models`` within ``budget`` (UNVERIFIED: not installable on 3.13)."""
+        import pandas as pd
+        frame = pd.DataFrame(X, columns=[f"x{i}" for i in range(X.shape[1])])
+        frame["y"] = y
+        if task == "classification":
+            from pycaret import classification as module
+            metric, column = "accuracy", "Accuracy"
+        else:
+            from pycaret import regression as module
+            metric, column = "r2", "R2"
+        module.setup(frame, target="y", session_id=self.random_state, verbose=False,
+                     n_jobs=self.n_jobs)
+        best = module.compare_models(budget_time=max(budget / 60, 0.2), verbose=False)
+        board = module.pull()
+        result = AutoMLResult("pycaret", task, metric, best_model=str(board.index[0]))
+        for _, row in board.iterrows():
+            result.leaderboard.append(LeaderboardEntry(str(row["Model"]), float(row[column]),
+                                                       float(row["TT (Sec)"])))
+        self.best_model_ = best
+        return result
+
+    def _fit_autosklearn(self, X, y, task, budget) -> AutoMLResult:
+        """auto-sklearn (UNVERIFIED: not installable on Python 3.13)."""
+        import autosklearn.classification
+        import autosklearn.regression
+        cls = (autosklearn.classification.AutoSklearnClassifier if task == "classification"
+               else autosklearn.regression.AutoSklearnRegressor)
+        automl = cls(time_left_for_this_task=max(int(budget), 30), seed=self.random_state,
+                     n_jobs=self.n_jobs, memory_limit=None)
+        automl.fit(X, y)
+        board = automl.leaderboard()
+        metric = "accuracy" if task == "classification" else "r2"
+        result = AutoMLResult("autosklearn", task, metric, best_model=str(board.index[0]))
+        for name, row in board.iterrows():
+            # leaderboard cost is 1 - metric for accuracy; R^2 reported as the negated cost
+            result.leaderboard.append(LeaderboardEntry(str(name), float(1 - row["cost"]),
+                                                       float(row.get("duration", 0.0))))
+        self.best_model_ = automl
+        return result
+
+
+class _FrameModel:
+    """Adapts a predictor that wants a DataFrame (AutoGluon) to ``predict(ndarray)``."""
+
+    def __init__(self, predictor, n_columns: int):
+        """Keep the predictor and the column names it was trained with."""
+        self.predictor = predictor
+        self.columns = [f"x{i}" for i in range(n_columns)]
+
+    def predict(self, X) -> np.ndarray:
+        """Predict for an array with the training column order."""
+        import pandas as pd
+        return self.predictor.predict(pd.DataFrame(np.asarray(X), columns=self.columns)).to_numpy()

@@ -97,3 +97,37 @@ The venvs share packages via symlinks where possible. Packages with compiled ext
 source ~/repo/.venv.ai313/bin/activate
 pytest --import-mode=importlib test/basic-structural/
 ```
+
+## `.venv.ai-free` (Python 3.13.2, independent, added 2026-12-13)
+
+`~/repo/.venv.ai-free` is a plain venv (`/home/estagrz/.pyenv/versions/3.13.2/bin/python -m venv`)
+with **no symlinks to the Back-End venv and no constraints file**, approved by Greg on 2026-12-13.
+It exists for packages that conflict with the CFG Back-End pins of `.venv.ai313`
+(CrewAI needs `json5~=0.10.0`, AutoGluon wants its own pandas / scikit-learn / torch pins,
+`langchain-openai` its own `openai` / `langchain-core`). Nothing here can touch the Back-End.
+Do not use it for Back-End work.
+
+What is in it (installed 2026-12-13, versions as resolved then):
+
+| group | result |
+|---|---|
+| `-e ai_platform --no-deps`, `pytest pytest-xdist numpy scikit-learn pandas` | installed |
+| `crewai` 1.15.52 | installed, live test against Ollama passes |
+| `langchain-openai` 1.8.9 + `langchain` 1.6.0 | installed, live test against Ollama passes |
+| `autogluon.tabular` 1.6.3 | installed (pulls pandas 2.3.3 and scikit-learn 1.9.1 down from the first resolve), AutoML backend test passes |
+| `pycaret` | FAILED: builds pandas from source, C errors on Python 3.13 (`_PyLong_AsByteArray`) |
+| `auto-sklearn` | FAILED: needs `numpy.distutils` (gone), no Python 3.13 build |
+| `datapane` | FAILED: needs Cython to build metadata, unmaintained |
+
+Torch is not installed (the `autogluon.tabular` meta-package did not pull it; the CPU index was not needed). The `automl.py` backends
+`pycaret` and `autosklearn` are written against the documented API only and are **not verified**.
+
+Run its tests (they `importorskip`, so the same file skips in `.venv.ai313`):
+
+```bash
+cd ~/repo/github/ai_platform
+OMP_NUM_THREADS=2 ~/repo/.venv.ai-free/bin/python -m pytest --import-mode=importlib -q -p no:cacheprovider \
+    test/functional/integration_test/test_free_venv_live.py
+```
+
+The CrewAI and langchain-openai tests need Ollama with `qwen2.5:0.5b`.
