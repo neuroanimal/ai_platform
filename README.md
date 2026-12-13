@@ -390,6 +390,23 @@ Register it in kiro-cli (`~/.kiro/settings/mcp.json`) or Claude Desktop
 Test (in-memory client, no network):
 `pytest --import-mode=importlib test/basic-structural/static/basic_unit_test/backend/test_ai_algorithms_mcp_server.py`
 
+## REST API (ai_algorithms)
+
+`ai_algorithms_api_server` serves the same operations as the CLI over HTTP
+(FastAPI): `POST /ocr` (image upload), `/translate`, `/zero-shot`, `/keywords`,
+`/analyze`, `POST /kg-query` (Turtle upload), `GET /methods`; OpenAPI docs at `/docs`.
+**There is no authentication**: it binds to 127.0.0.1 by default, do not expose it.
+
+```bash
+python -m ai_platform.backend.ui_layer.rest.ai_algorithms_api_server --port 8800
+curl -s localhost:8800/keywords -H 'content-type: application/json' \
+     -d '{"text": "Bank centralny podniósł stopy.", "language": "pl", "top_n": 3}'
+```
+
+Tests: `test_ai_algorithms_api_server.py` (TestClient, offline) and
+`test/functional/integration_test/test_ai_algorithms_api_server_live.py`
+(skipped when the model is not cached).
+
 ## Streamlit app
 
 Pages for OCR (image upload), translation, zero-shot, keywords, linguistic
