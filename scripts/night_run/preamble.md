@@ -21,6 +21,15 @@ and record every decision in your result file. Work only on YOUR task below.
 - Docker is available. Name containers `aip-<name>`, stop and remove them at the end
   of your task, and record the `docker run` command in your result file.
 
+## Disk space
+- `df -h /` inside WSL shows the virtual disk (about 1 TB), NOT the real free space.
+  The real limit is Windows drive C: - check `df -h /mnt/c`. Its free space was 162 GB on
+  2026-12-13 and Windows must keep working. Do not add more than 5 GB per task, and stop
+  installing or pulling if `/mnt/c` drops below 140 GB.
+- Deleting files inside WSL does not shrink the virtual disk on C:, so avoid downloading
+  things "to try" - dry-run and check sizes first. Prefer pinned image tags already
+  present (`docker images`) over pulling `latest`.
+
 ## Hard rules
 - Never touch `/home/estagrz/repo/gerrit/`, `/home/estagrz/repo/gitlab/` or the
   Back-End venv except to restore files as above. Never `pip install` with the
