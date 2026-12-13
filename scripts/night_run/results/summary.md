@@ -21,3 +21,6 @@
 | 18_data_engineering | done | 20:44 | 20:49 | 5 | 0 | ed8eb3c |
 | 19_serving | done | 20:49 | 20:55 | 7 | 0 | 58496cb |
 | 20_dl_frameworks_devtools | done | 20:55 | 21:02 | 7 | 0 | b039051 |
+| 21_free_venv | done | 21:39 | 22:12 | 34 | 0 | 629f35f |
+| 22_langfuse_live | done | 22:12 | 22:23 | 11 | 0 | 190197a |
+| 23_latex_tables | done | 22:23 | 22:31 | 9 | 0 | 65b6a9d |
