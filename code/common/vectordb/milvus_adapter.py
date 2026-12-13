@@ -15,8 +15,9 @@ The collection is created with string primary keys and the dynamic field
 enabled, so metadata keys are stored as-is. Milvus returns similarity for
 COSINE/IP and squared distance for L2 (converted to -distance).
 
-Not verified against a live Milvus here (pymilvus was not installed when
-this was written); unit tests cover the calls made through a fake client.
+Verified against a live Milvus 3.x standalone (pymilvus 3.0.4) by
+``test/functional/integration_test/test_vectordb_live.py``; unit tests cover the
+calls made through a fake client.
 Previously a stub returning a constant score; the class name and the
 VectorDBAdapter methods are unchanged.
 """
@@ -24,6 +25,7 @@ VectorDBAdapter methods are unchanged.
 # Adapters share the same contract and validation steps by design.
 # pylint: disable=duplicate-code,too-many-instance-attributes
 
+import json
 import os
 from typing import Any, Dict, List, Optional
 
@@ -33,6 +35,7 @@ from ai_platform.common.vectordb.vector_store_support import (
     VectorDBNotConnectedError,
     assign_ids,
     check_metric,
+    check_where,
     hit,
     validate_batch,
     validate_query,
@@ -93,15 +96,21 @@ class MilvusAdapter(VectorDBAdapter):
         self._count += len(ids)
         self.last_insert_ids = ids
 
-    def search(self, query_vector: List[float], top_k: int) -> List[Dict[str, Any]]:
-        """ANN search returning all dynamic fields as metadata."""
+    def search(self, query_vector: List[float], top_k: int,
+               where: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+        """ANN search returning all dynamic fields as metadata (``where``: equality filter)."""
         self._require()
         validate_query(query_vector, self.dimension, top_k)
+        flt = check_where(where)
         if not self._client.has_collection(self.collection):
             return []
         answer = self._client.search(collection_name=self.collection,
                                      data=[list(map(float, query_vector))],
-                                     limit=top_k, output_fields=["*"])
+                                     limit=top_k, output_fields=["*"],
+                                     # Strong: a delete or insert just made must be visible.
+                                     consistency_level="Strong",
+                                     filter=" and ".join(f"{k} == {json.dumps(v)}"
+                                                         for k, v in flt.items()))
         results = []
         for item in answer[0]:
             entity = dict(item.get("entity") or {})
@@ -111,6 +120,13 @@ class MilvusAdapter(VectorDBAdapter):
             score = -(max(value, 0.0) ** 0.5) if self.metric == "l2" else value
             results.append(hit(item["id"], score, entity))
         return results
+
+    def delete(self, ids: List[str]) -> None:
+        """Delete rows by primary key."""
+        self._require()
+        if ids and self._client.has_collection(self.collection):
+            self._client.delete(collection_name=self.collection, ids=[str(i) for i in ids])
+            self._count = max(0, self._count - len(ids))
 
     def disconnect(self) -> None:
         """Close the client."""

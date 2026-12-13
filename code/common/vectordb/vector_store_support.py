@@ -15,6 +15,10 @@ Contract every adapter in this package follows (on top of VectorDBAdapter):
   ``score`` is always "higher is more similar": cosine similarity for
   ``metric="cosine"``, inner product for ``"ip"`` and ``-distance`` for
   ``"l2"``, whatever convention the backend uses natively.
+- ``search(query_vector, top_k, where=None)`` and ``delete(ids)`` are supported
+  by the adapters verified live (Chroma, FAISS, Qdrant, Weaviate, Milvus,
+  PGVector, Lantern); ``where`` is a metadata equality filter (AND of
+  ``key == value``), ``delete`` removes records by id and ignores unknown ids.
 - Methods called before ``connect()`` raise ``VectorDBNotConnectedError``;
   a missing optional SDK raises ``VectorDBDependencyError``.
 """
@@ -89,6 +93,29 @@ def assign_ids(metadata: Sequence[Dict[str, Any]], next_id: int) -> List[str]:
     for offset, meta in enumerate(metadata):
         ids.append(str(meta["id"]) if "id" in meta else str(next_id + offset))
     return ids
+
+
+def check_where(where: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Validate a metadata equality filter: a dict of ``key -> str/int/float/bool``.
+
+    ``search(..., where={"color": "red", "n": 3})`` keeps only records whose
+    metadata equals every given value (logical AND).
+    """
+    if where is None:
+        return {}
+    if not isinstance(where, dict):
+        raise VectorDBConfigurationError("where must be a dict of metadata equalities")
+    for key, value in where.items():
+        if not isinstance(key, str) or not key.replace("_", "a").isalnum() or key[0].isdigit():
+            raise VectorDBConfigurationError(f"invalid filter key: {key!r}")
+        if not isinstance(value, (str, int, float, bool)):
+            raise VectorDBConfigurationError(f"filter value of {key!r} must be a scalar")
+    return dict(where)
+
+
+def matches(metadata: Dict[str, Any], where: Dict[str, Any]) -> bool:
+    """True when ``metadata`` equals every value of ``where``."""
+    return all(key in metadata and metadata[key] == value for key, value in where.items())
 
 
 def normalize(vector: Sequence[float]) -> List[float]:

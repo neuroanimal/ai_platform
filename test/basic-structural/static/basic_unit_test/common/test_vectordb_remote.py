@@ -185,6 +185,10 @@ def test_weaviate_schema_batch_and_graphql():
         store["schema"] = body
         return 200, body
 
+    def prop_post(_m, _p, body, _h):
+        store.setdefault("props", []).append(body)
+        return 200, body
+
     def batch(_m, _p, body, _h):
         store["objects"].extend(body["objects"])
         return 200, [{"result": {}} for _ in body["objects"]]
@@ -198,6 +202,7 @@ def test_weaviate_schema_batch_and_graphql():
         return 200, {"data": {"Get": {"Docs": items[:limit]}}}
 
     routes = {("GET", "/v1/schema/Docs"): schema_get, ("POST", "/v1/schema"): schema_post,
+              ("POST", "/v1/schema/Docs/properties"): prop_post,
               ("POST", "/v1/batch/objects"): batch, ("POST", "/v1/graphql"): graphql}
     with FakeJsonServer(routes) as server:
         db = WeaviateAdapter()
@@ -205,6 +210,8 @@ def test_weaviate_schema_batch_and_graphql():
         db.insert(VECTORS, META)
         results = db.search(QUERY, top_k=3)
     assert store["schema"]["vectorizer"] == "none"
+    # metadata keys become exact-match properties so that ``where`` can filter on them
+    assert all(p["name"].startswith("meta_") for p in store["props"])
     assert [r["id"] for r in results] == expected_order("cosine")
     assert results[0]["score"] == pytest.approx(cos(QUERY, [1.0, 0.0]))
 
@@ -333,7 +340,7 @@ class FakeMilvusClient:
         for row in data:
             self.collections[collection_name]["rows"][row["id"]] = row
 
-    def search(self, collection_name, data, limit, output_fields):
+    def search(self, collection_name, data, limit, output_fields, **_kwargs):
         """Brute-force COSINE search."""
         assert output_fields == ["*"]
         rows = self.collections[collection_name]["rows"].values()

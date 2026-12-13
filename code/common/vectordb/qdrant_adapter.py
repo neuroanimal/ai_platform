@@ -33,6 +33,7 @@ from ai_platform.common.vectordb.vector_store_support import (
     VectorDBNotConnectedError,
     assign_ids,
     check_metric,
+    check_where,
     hit,
     validate_batch,
     validate_query,
@@ -115,10 +116,12 @@ class QdrantAdapter(VectorDBAdapter):
         self._count += len(ids)
         self.last_insert_ids = ids
 
-    def search(self, query_vector: List[float], top_k: int) -> List[Dict[str, Any]]:
-        """Nearest-neighbour query."""
+    def search(self, query_vector: List[float], top_k: int,
+               where: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+        """Nearest-neighbour query (``where``: metadata equality filter)."""
         self._require()
         validate_query(query_vector, self.dimension, top_k)
+        flt = check_where(where)
         if not self._client.collection_exists(self.collection):
             return []
         answer = self._client.query_points(
@@ -126,6 +129,9 @@ class QdrantAdapter(VectorDBAdapter):
             query=list(map(float, query_vector)),
             limit=top_k,
             with_payload=True,
+            query_filter=self._models.Filter(must=[
+                self._models.FieldCondition(key=k, match=self._models.MatchValue(value=v))
+                for k, v in flt.items()]) if flt else None,
         )
         results = []
         for point in answer.points:
@@ -134,6 +140,16 @@ class QdrantAdapter(VectorDBAdapter):
             score = -point.score if self.metric == "l2" else point.score
             results.append(hit(record_id, score, payload))
         return results
+
+    def delete(self, ids: List[str]) -> None:
+        """Delete points by id."""
+        self._require()
+        if ids and self._client.collection_exists(self.collection):
+            self._client.delete(
+                collection_name=self.collection, wait=True,
+                points_selector=self._models.PointIdsList(
+                    points=[to_point_id(str(i)) for i in ids]))
+            self._count = self._client.count(self.collection).count
 
     def disconnect(self) -> None:
         """Close the client."""

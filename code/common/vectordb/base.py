@@ -20,6 +20,10 @@ class VectorDBAdapter(ABC):
         """Search for similar vectors."""
         pass
 
+    def delete(self, ids: List[str]) -> None:
+        """Delete records by id (optional; unknown ids are ignored)."""
+        raise NotImplementedError(f"{type(self).__name__} does not support delete")
+
     @abstractmethod
     def disconnect(self) -> None:
         """Disconnect from the vector database."""

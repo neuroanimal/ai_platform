@@ -21,7 +21,7 @@ VectorDBAdapter methods are unchanged.
 # Adapters share the same contract and validation steps by design.
 # pylint: disable=duplicate-code,too-many-instance-attributes
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from ai_platform.common.vectordb.base import VectorDBAdapter
 from ai_platform.common.vectordb.vector_store_support import (
@@ -29,6 +29,7 @@ from ai_platform.common.vectordb.vector_store_support import (
     VectorDBNotConnectedError,
     assign_ids,
     check_metric,
+    check_where,
     hit,
     validate_batch,
     validate_query,
@@ -83,16 +84,25 @@ class ChromaDBAdapter(VectorDBAdapter):
         )
         self.last_insert_ids = ids
 
-    def search(self, query_vector: List[float], top_k: int) -> List[Dict[str, Any]]:
-        """Search for similar vectors in ChromaDB."""
+    def search(self, query_vector: List[float], top_k: int,
+               where: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+        """Search for similar vectors in ChromaDB (``where``: metadata equality filter)."""
         self._require()
         validate_query(query_vector, None, top_k)
+        flt = check_where(where)
         count = self._collection.count()
         if count == 0:
             return []
+        # Chroma wants {"$and": [...]} for more than one condition.
+        chroma_where = None
+        if len(flt) == 1:
+            chroma_where = dict(flt)
+        elif flt:
+            chroma_where = {"$and": [{k: v} for k, v in flt.items()]}
         answer = self._collection.query(
             query_embeddings=[list(map(float, query_vector))],
             n_results=min(top_k, count),
+            where=chroma_where,
             include=["distances", "metadatas"],
         )
         results = []
@@ -100,6 +110,12 @@ class ChromaDBAdapter(VectorDBAdapter):
                                              answer["metadatas"][0]):
             results.append(hit(record_id, self._score(distance), meta))
         return results
+
+    def delete(self, ids: List[str]) -> None:
+        """Delete records by id."""
+        self._require()
+        if ids:
+            self._collection.delete(ids=[str(i) for i in ids])
 
     def disconnect(self) -> None:
         """Release the client (persistent data stays on disk)."""

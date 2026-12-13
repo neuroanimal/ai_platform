@@ -29,6 +29,8 @@ from ai_platform.common.vectordb.vector_store_support import (
     VectorDBNotConnectedError,
     assign_ids,
     check_metric,
+    check_where,
+    matches,
     hit,
     validate_batch,
     validate_query,
@@ -95,14 +97,17 @@ class FAISSAdapter(VectorDBAdapter):
         self._metadata.extend(dict(m) for m in metadata)
         self.last_insert_ids = ids
 
-    def search(self, query_vector: List[float], top_k: int) -> List[Dict[str, Any]]:
-        """Search for similar vectors in FAISS."""
+    def search(self, query_vector: List[float], top_k: int,
+               where: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+        """Search for similar vectors in FAISS (``where``: metadata equality filter)."""
         self._require()
         validate_query(query_vector, self.dimension, top_k)
+        flt = check_where(where)
         if self._index is None or self._index.ntotal == 0:
             return []
 
-        k = min(top_k, self._index.ntotal)
+        # A flat index has no filter: search everything and filter in Python.
+        k = self._index.ntotal if flt else min(top_k, self._index.ntotal)
         values, positions = self._index.search(self._prepare([query_vector]), k)
         results = []
         for value, position in zip(values[0], positions[0]):
@@ -110,8 +115,25 @@ class FAISSAdapter(VectorDBAdapter):
                 continue
             # IndexFlatL2 returns squared distances; score = -distance.
             score = -float(value) ** 0.5 if self.metric == "l2" else float(value)
+            if flt and not matches(self._metadata[position], flt):
+                continue
             results.append(hit(self._ids[position], score, self._metadata[position]))
-        return results
+        return results[:top_k]
+
+    def delete(self, ids: List[str]) -> None:
+        """Delete records by id (the index is rebuilt without them)."""
+        self._require()
+        drop = {str(i) for i in ids}
+        if self._index is None or not drop & set(self._ids):
+            return
+        keep = [pos for pos, rid in enumerate(self._ids) if rid not in drop]
+        stored = self._index.reconstruct_n(0, self._index.ntotal)
+        self._index = self._new_index(self.dimension)
+        if keep:
+            # Cosine vectors were normalized on insert, so they are unchanged here.
+            self._index.add(self._np.ascontiguousarray(stored[keep]))
+        self._ids = [self._ids[pos] for pos in keep]
+        self._metadata = [self._metadata[pos] for pos in keep]
 
     def disconnect(self) -> None:
         """Disconnect from FAISS."""

@@ -35,6 +35,7 @@ from ai_platform.common.vectordb.vector_store_support import (
     VectorDBNotConnectedError,
     assign_ids,
     check_metric,
+    check_where,
     hit,
     validate_batch,
     validate_query,
@@ -128,17 +129,21 @@ class PGVectorAdapter(VectorDBAdapter):
         self._conn.commit()
         self.last_insert_ids = ids
 
-    def search(self, query_vector: List[float], top_k: int) -> List[Dict[str, Any]]:
-        """ORDER BY distance LIMIT top_k."""
+    def search(self, query_vector: List[float], top_k: int,
+               where: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+        """ORDER BY distance LIMIT top_k (``where``: JSONB containment filter)."""
         self._require()
         validate_query(query_vector, self.dimension, top_k)
+        flt = check_where(where)
         if not self.dimension:
             return []
         distance = self._distance_sql()
+        condition = "WHERE metadata @> %s::jsonb " if flt else ""
+        params = (self._to_param(query_vector),) + ((json.dumps(flt),) if flt else ()) \
+            + (int(top_k),)
         rows = self._execute(
             f"SELECT id, metadata, {distance} AS distance FROM {self.table} "
-            f"ORDER BY distance LIMIT %s",
-            (self._to_param(query_vector), int(top_k)), fetch=True)
+            f"{condition}ORDER BY distance LIMIT %s", params, fetch=True)
         results = []
         for record_id, meta, value in rows:
             score = 1.0 - float(value) if self.metric == "cosine" else -float(value)
@@ -146,6 +151,13 @@ class PGVectorAdapter(VectorDBAdapter):
                 meta = json.loads(meta)
             results.append(hit(record_id, score, meta))
         return results
+
+    def delete(self, ids: List[str]) -> None:
+        """Delete rows by id."""
+        self._require()
+        if ids and self.dimension:
+            self._execute(f"DELETE FROM {self.table} WHERE id = ANY(%s)",
+                          ([str(i) for i in ids],))
 
     def disconnect(self) -> None:
         """Close the connection if this adapter opened it."""
