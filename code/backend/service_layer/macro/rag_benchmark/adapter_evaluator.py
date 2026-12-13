@@ -10,7 +10,8 @@ named in its spec. The report has the same shape as the embedder report
 Spec: ``<stack>[:<embedder spec>]``, for example ``langchain:ollama:bge-m3``,
 ``haystack`` (BM25, no embedder),
 ``txtai:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`` (txtai loads its own
-model by name) or ``lightrag:ollama:bge-m3`` (needs an LLM, ``llm_factory``). A stack that cannot run is recorded as FAIL with the error.
+model by name) or ``lightrag:ollama:bge-m3`` (needs an LLM, ``llm_factory``).
+A stack that cannot run is recorded as FAIL with the error.
 """
 
 import time
