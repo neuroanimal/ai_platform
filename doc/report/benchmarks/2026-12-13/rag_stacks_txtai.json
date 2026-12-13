@@ -1,0 +1,857 @@
+{
+  "schema": "ai_platform.retrieval_benchmark.report/1",
+  "retrieval_set": "bilingual_retrieval",
+  "retrieval_set_version": "1",
+  "created_at_utc": "2026-12-13T09:27:03.503648+00:00",
+  "top_k": 5,
+  "documents": 12,
+  "queries": 16,
+  "results": [
+    {
+      "embedder": "txtai:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "status": "PASS",
+      "index_seconds": 32.565,
+      "query_seconds_mean": 0.0184,
+      "metrics": {
+        "hit@1": 0.9375,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@1": 0.9375,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.96875
+      },
+      "by_direction": {
+        "en->en": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "en->pl": {
+          "hit@1": 0.8333333333333334,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.8333333333333334,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9166666666666666
+        },
+        "pl->en": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "pl->pl": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "queries": [
+        {
+          "embedder": "txtai:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q01",
+          "query": "Jak mierzy się wzrost cen w sklepach?",
+          "direction": "pl->pl",
+          "relevant": [
+            "cpi_pl"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "fx_en",
+            "helm_en",
+            "rates_pl",
+            "krakow_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "txtai:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q02",
+          "query": "Ile złotych trzeba zapłacić za dolara?",
+          "direction": "pl->en",
+          "relevant": [
+            "fx_en"
+          ],
+          "ranked": [
+            "fx_en",
+            "cpi_pl",
+            "rates_pl",
+            "whales_en",
+            "canberra_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "txtai:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q03",
+          "query": "Kto decyduje o wysokości oprocentowania kredytu?",
+          "direction": "pl->pl",
+          "relevant": [
+            "rates_pl"
+          ],
+          "ranked": [
+            "rates_pl",
+            "fx_en",
+            "cpi_pl",
+            "whales_en",
+            "netconf_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "txtai:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q04",
+          "query": "Czy kot domowy jest ssakiem?",
+          "direction": "pl->en",
+          "relevant": [
+            "cats_en"
+          ],
+          "ranked": [
+            "cats_en",
+            "whales_en",
+            "birds_pl",
+            "rates_pl",
+            "cpi_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "txtai:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q05",
+          "query": "Które zwierzę morskie karmi młode mlekiem?",
+          "direction": "pl->en",
+          "relevant": [
+            "whales_en"
+          ],
+          "ranked": [
+            "whales_en",
+            "birds_pl",
+            "cats_en",
+            "canberra_pl",
+            "rates_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "txtai:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q06",
+          "query": "Jakie miasto jest obecnie stolicą Polski?",
+          "direction": "pl->en",
+          "relevant": [
+            "warsaw_en"
+          ],
+          "ranked": [
+            "warsaw_en",
+            "krakow_pl",
+            "fx_en",
+            "canberra_pl",
+            "helm_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "txtai:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q07",
+          "query": "Jakim protokołem zmienia się konfigurację routera?",
+          "direction": "pl->en",
+          "relevant": [
+            "netconf_en"
+          ],
+          "ranked": [
+            "netconf_en",
+            "yang_pl",
+            "helm_en",
+            "rates_pl",
+            "cpi_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "txtai:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q08",
+          "query": "Czym są wykresy Helm w Kubernetesie?",
+          "direction": "pl->en",
+          "relevant": [
+            "helm_en"
+          ],
+          "ranked": [
+            "helm_en",
+            "yang_pl",
+            "fx_en",
+            "warsaw_en",
+            "cpi_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "txtai:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q09",
+          "query": "Which city is the capital of Australia?",
+          "direction": "en->pl",
+          "relevant": [
+            "canberra_pl"
+          ],
+          "ranked": [
+            "canberra_pl",
+            "krakow_pl",
+            "rates_pl",
+            "warsaw_en",
+            "whales_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "txtai:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q10",
+          "query": "Who sets the reference interest rate in Poland?",
+          "direction": "en->pl",
+          "relevant": [
+            "rates_pl"
+          ],
+          "ranked": [
+            "fx_en",
+            "rates_pl",
+            "warsaw_en",
+            "krakow_pl",
+            "cpi_pl"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "embedder": "txtai:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q11",
+          "query": "Is a sparrow a bird?",
+          "direction": "en->pl",
+          "relevant": [
+            "birds_pl"
+          ],
+          "ranked": [
+            "birds_pl",
+            "cats_en",
+            "warsaw_en",
+            "netconf_en",
+            "yang_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "txtai:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q12",
+          "query": "Where were Polish kings crowned?",
+          "direction": "en->pl",
+          "relevant": [
+            "krakow_pl"
+          ],
+          "ranked": [
+            "krakow_pl",
+            "warsaw_en",
+            "fx_en",
+            "birds_pl",
+            "helm_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "txtai:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q13",
+          "query": "What language describes configuration data models?",
+          "direction": "en->pl",
+          "relevant": [
+            "yang_pl"
+          ],
+          "ranked": [
+            "yang_pl",
+            "helm_en",
+            "netconf_en",
+            "rates_pl",
+            "birds_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "txtai:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q14",
+          "query": "How is the change of consumer prices measured?",
+          "direction": "en->pl",
+          "relevant": [
+            "cpi_pl"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "rates_pl",
+            "fx_en",
+            "helm_en",
+            "yang_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "txtai:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q15",
+          "query": "Do whales breathe air?",
+          "direction": "en->en",
+          "relevant": [
+            "whales_en"
+          ],
+          "ranked": [
+            "whales_en",
+            "cats_en",
+            "birds_pl",
+            "canberra_pl",
+            "rates_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "txtai:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q16",
+          "query": "What tool packages applications for Kubernetes?",
+          "direction": "en->en",
+          "relevant": [
+            "helm_en"
+          ],
+          "ranked": [
+            "helm_en",
+            "yang_pl",
+            "netconf_en",
+            "cpi_pl",
+            "rates_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        }
+      ]
+    },
+    {
+      "embedder": "native:st:paraphrase-multilingual-MiniLM-L12-v2",
+      "status": "PASS",
+      "index_seconds": 1.016,
+      "query_seconds_mean": 0.0205,
+      "metrics": {
+        "hit@1": 0.9375,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@1": 0.9375,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.96875
+      },
+      "by_direction": {
+        "en->en": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "en->pl": {
+          "hit@1": 0.8333333333333334,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.8333333333333334,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9166666666666666
+        },
+        "pl->en": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "pl->pl": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "queries": [
+        {
+          "embedder": "native:st:paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q01",
+          "query": "Jak mierzy się wzrost cen w sklepach?",
+          "direction": "pl->pl",
+          "relevant": [
+            "cpi_pl"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "fx_en",
+            "helm_en",
+            "rates_pl",
+            "krakow_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:st:paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q02",
+          "query": "Ile złotych trzeba zapłacić za dolara?",
+          "direction": "pl->en",
+          "relevant": [
+            "fx_en"
+          ],
+          "ranked": [
+            "fx_en",
+            "cpi_pl",
+            "rates_pl",
+            "whales_en",
+            "canberra_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:st:paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q03",
+          "query": "Kto decyduje o wysokości oprocentowania kredytu?",
+          "direction": "pl->pl",
+          "relevant": [
+            "rates_pl"
+          ],
+          "ranked": [
+            "rates_pl",
+            "fx_en",
+            "cpi_pl",
+            "whales_en",
+            "netconf_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:st:paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q04",
+          "query": "Czy kot domowy jest ssakiem?",
+          "direction": "pl->en",
+          "relevant": [
+            "cats_en"
+          ],
+          "ranked": [
+            "cats_en",
+            "whales_en",
+            "birds_pl",
+            "rates_pl",
+            "cpi_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:st:paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q05",
+          "query": "Które zwierzę morskie karmi młode mlekiem?",
+          "direction": "pl->en",
+          "relevant": [
+            "whales_en"
+          ],
+          "ranked": [
+            "whales_en",
+            "birds_pl",
+            "cats_en",
+            "canberra_pl",
+            "rates_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:st:paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q06",
+          "query": "Jakie miasto jest obecnie stolicą Polski?",
+          "direction": "pl->en",
+          "relevant": [
+            "warsaw_en"
+          ],
+          "ranked": [
+            "warsaw_en",
+            "krakow_pl",
+            "fx_en",
+            "canberra_pl",
+            "helm_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:st:paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q07",
+          "query": "Jakim protokołem zmienia się konfigurację routera?",
+          "direction": "pl->en",
+          "relevant": [
+            "netconf_en"
+          ],
+          "ranked": [
+            "netconf_en",
+            "yang_pl",
+            "helm_en",
+            "rates_pl",
+            "cpi_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:st:paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q08",
+          "query": "Czym są wykresy Helm w Kubernetesie?",
+          "direction": "pl->en",
+          "relevant": [
+            "helm_en"
+          ],
+          "ranked": [
+            "helm_en",
+            "yang_pl",
+            "fx_en",
+            "warsaw_en",
+            "cpi_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:st:paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q09",
+          "query": "Which city is the capital of Australia?",
+          "direction": "en->pl",
+          "relevant": [
+            "canberra_pl"
+          ],
+          "ranked": [
+            "canberra_pl",
+            "krakow_pl",
+            "rates_pl",
+            "warsaw_en",
+            "whales_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:st:paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q10",
+          "query": "Who sets the reference interest rate in Poland?",
+          "direction": "en->pl",
+          "relevant": [
+            "rates_pl"
+          ],
+          "ranked": [
+            "fx_en",
+            "rates_pl",
+            "warsaw_en",
+            "krakow_pl",
+            "cpi_pl"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "embedder": "native:st:paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q11",
+          "query": "Is a sparrow a bird?",
+          "direction": "en->pl",
+          "relevant": [
+            "birds_pl"
+          ],
+          "ranked": [
+            "birds_pl",
+            "cats_en",
+            "warsaw_en",
+            "netconf_en",
+            "yang_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:st:paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q12",
+          "query": "Where were Polish kings crowned?",
+          "direction": "en->pl",
+          "relevant": [
+            "krakow_pl"
+          ],
+          "ranked": [
+            "krakow_pl",
+            "warsaw_en",
+            "fx_en",
+            "birds_pl",
+            "helm_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:st:paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q13",
+          "query": "What language describes configuration data models?",
+          "direction": "en->pl",
+          "relevant": [
+            "yang_pl"
+          ],
+          "ranked": [
+            "yang_pl",
+            "helm_en",
+            "netconf_en",
+            "rates_pl",
+            "birds_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:st:paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q14",
+          "query": "How is the change of consumer prices measured?",
+          "direction": "en->pl",
+          "relevant": [
+            "cpi_pl"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "rates_pl",
+            "fx_en",
+            "helm_en",
+            "yang_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:st:paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q15",
+          "query": "Do whales breathe air?",
+          "direction": "en->en",
+          "relevant": [
+            "whales_en"
+          ],
+          "ranked": [
+            "whales_en",
+            "cats_en",
+            "birds_pl",
+            "canberra_pl",
+            "rates_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:st:paraphrase-multilingual-MiniLM-L12-v2",
+          "query_id": "q16",
+          "query": "What tool packages applications for Kubernetes?",
+          "direction": "en->en",
+          "relevant": [
+            "helm_en"
+          ],
+          "ranked": [
+            "helm_en",
+            "yang_pl",
+            "netconf_en",
+            "cpi_pl",
+            "rates_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        }
+      ]
+    }
+  ]
+}

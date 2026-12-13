@@ -1,0 +1,2959 @@
+{
+  "schema": "ai_platform.retrieval_benchmark.report/1",
+  "retrieval_set": "bilingual_retrieval",
+  "retrieval_set_version": "1",
+  "created_at_utc": "2026-12-13T09:24:38.976850+00:00",
+  "top_k": 5,
+  "documents": 12,
+  "queries": 16,
+  "results": [
+    {
+      "embedder": "native:hashing",
+      "status": "PASS",
+      "index_seconds": 0.01,
+      "query_seconds_mean": 0.0029,
+      "metrics": {
+        "hit@1": 0.25,
+        "hit@3": 0.4375,
+        "hit@5": 0.5,
+        "recall@1": 0.25,
+        "recall@3": 0.4375,
+        "recall@5": 0.5,
+        "mrr": 0.3489583333333333
+      },
+      "by_direction": {
+        "en->en": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "en->pl": {
+          "hit@1": 0.0,
+          "hit@3": 0.0,
+          "hit@5": 0.16666666666666666,
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.16666666666666666,
+          "mrr": 0.041666666666666664
+        },
+        "pl->en": {
+          "hit@1": 0.16666666666666666,
+          "hit@3": 0.5,
+          "hit@5": 0.5,
+          "recall@1": 0.16666666666666666,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "mrr": 0.3333333333333333
+        },
+        "pl->pl": {
+          "hit@1": 0.5,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.6666666666666666
+        }
+      },
+      "queries": [
+        {
+          "embedder": "native:hashing",
+          "query_id": "q01",
+          "query": "Jak mierzy się wzrost cen w sklepach?",
+          "direction": "pl->pl",
+          "relevant": [
+            "cpi_pl"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "netconf_en",
+            "fx_en",
+            "rates_pl",
+            "cats_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:hashing",
+          "query_id": "q02",
+          "query": "Ile złotych trzeba zapłacić za dolara?",
+          "direction": "pl->en",
+          "relevant": [
+            "fx_en"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "fx_en",
+            "rates_pl",
+            "cats_en",
+            "whales_en"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "embedder": "native:hashing",
+          "query_id": "q03",
+          "query": "Kto decyduje o wysokości oprocentowania kredytu?",
+          "direction": "pl->pl",
+          "relevant": [
+            "rates_pl"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "fx_en",
+            "rates_pl",
+            "cats_en",
+            "birds_pl"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 0.3333333333333333
+        },
+        {
+          "embedder": "native:hashing",
+          "query_id": "q04",
+          "query": "Czy kot domowy jest ssakiem?",
+          "direction": "pl->en",
+          "relevant": [
+            "cats_en"
+          ],
+          "ranked": [
+            "canberra_pl",
+            "cpi_pl",
+            "fx_en",
+            "rates_pl",
+            "birds_pl"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 0.0,
+          "hit@5": 0.0,
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "embedder": "native:hashing",
+          "query_id": "q05",
+          "query": "Które zwierzę morskie karmi młode mlekiem?",
+          "direction": "pl->en",
+          "relevant": [
+            "whales_en"
+          ],
+          "ranked": [
+            "krakow_pl",
+            "yang_pl",
+            "birds_pl",
+            "netconf_en",
+            "fx_en"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 0.0,
+          "hit@5": 0.0,
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "embedder": "native:hashing",
+          "query_id": "q06",
+          "query": "Jakie miasto jest obecnie stolicą Polski?",
+          "direction": "pl->en",
+          "relevant": [
+            "warsaw_en"
+          ],
+          "ranked": [
+            "canberra_pl",
+            "krakow_pl",
+            "cats_en",
+            "whales_en",
+            "cpi_pl"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 0.0,
+          "hit@5": 0.0,
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "embedder": "native:hashing",
+          "query_id": "q07",
+          "query": "Jakim protokołem zmienia się konfigurację routera?",
+          "direction": "pl->en",
+          "relevant": [
+            "netconf_en"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "netconf_en",
+            "fx_en",
+            "rates_pl",
+            "cats_en"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "embedder": "native:hashing",
+          "query_id": "q08",
+          "query": "Czym są wykresy Helm w Kubernetesie?",
+          "direction": "pl->en",
+          "relevant": [
+            "helm_en"
+          ],
+          "ranked": [
+            "helm_en",
+            "cpi_pl",
+            "fx_en",
+            "rates_pl",
+            "cats_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:hashing",
+          "query_id": "q09",
+          "query": "Which city is the capital of Australia?",
+          "direction": "en->pl",
+          "relevant": [
+            "canberra_pl"
+          ],
+          "ranked": [
+            "warsaw_en",
+            "fx_en",
+            "netconf_en",
+            "yang_pl",
+            "helm_en"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 0.0,
+          "hit@5": 0.0,
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "embedder": "native:hashing",
+          "query_id": "q10",
+          "query": "Who sets the reference interest rate in Poland?",
+          "direction": "en->pl",
+          "relevant": [
+            "rates_pl"
+          ],
+          "ranked": [
+            "warsaw_en",
+            "fx_en",
+            "whales_en",
+            "netconf_en",
+            "helm_en"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 0.0,
+          "hit@5": 0.0,
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "embedder": "native:hashing",
+          "query_id": "q11",
+          "query": "Is a sparrow a bird?",
+          "direction": "en->pl",
+          "relevant": [
+            "birds_pl"
+          ],
+          "ranked": [
+            "netconf_en",
+            "canberra_pl",
+            "yang_pl",
+            "birds_pl",
+            "cpi_pl"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 0.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 1.0,
+          "rr": 0.25
+        },
+        {
+          "embedder": "native:hashing",
+          "query_id": "q12",
+          "query": "Where were Polish kings crowned?",
+          "direction": "en->pl",
+          "relevant": [
+            "krakow_pl"
+          ],
+          "ranked": [
+            "whales_en",
+            "fx_en",
+            "cpi_pl",
+            "rates_pl",
+            "cats_en"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 0.0,
+          "hit@5": 0.0,
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "embedder": "native:hashing",
+          "query_id": "q13",
+          "query": "What language describes configuration data models?",
+          "direction": "en->pl",
+          "relevant": [
+            "yang_pl"
+          ],
+          "ranked": [
+            "netconf_en",
+            "cpi_pl",
+            "fx_en",
+            "rates_pl",
+            "cats_en"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 0.0,
+          "hit@5": 0.0,
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "embedder": "native:hashing",
+          "query_id": "q14",
+          "query": "How is the change of consumer prices measured?",
+          "direction": "en->pl",
+          "relevant": [
+            "cpi_pl"
+          ],
+          "ranked": [
+            "fx_en",
+            "warsaw_en",
+            "netconf_en",
+            "yang_pl",
+            "helm_en"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 0.0,
+          "hit@5": 0.0,
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "embedder": "native:hashing",
+          "query_id": "q15",
+          "query": "Do whales breathe air?",
+          "direction": "en->en",
+          "relevant": [
+            "whales_en"
+          ],
+          "ranked": [
+            "whales_en",
+            "birds_pl",
+            "cpi_pl",
+            "fx_en",
+            "rates_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:hashing",
+          "query_id": "q16",
+          "query": "What tool packages applications for Kubernetes?",
+          "direction": "en->en",
+          "relevant": [
+            "helm_en"
+          ],
+          "ranked": [
+            "helm_en",
+            "cats_en",
+            "netconf_en",
+            "cpi_pl",
+            "fx_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        }
+      ]
+    },
+    {
+      "embedder": "native:ollama:bge-m3",
+      "status": "PASS",
+      "index_seconds": 4.006,
+      "query_seconds_mean": 0.0385,
+      "metrics": {
+        "hit@1": 0.9375,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@1": 0.9375,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.96875
+      },
+      "by_direction": {
+        "en->en": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "en->pl": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "pl->en": {
+          "hit@1": 0.8333333333333334,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.8333333333333334,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9166666666666666
+        },
+        "pl->pl": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "queries": [
+        {
+          "embedder": "native:ollama:bge-m3",
+          "query_id": "q01",
+          "query": "Jak mierzy się wzrost cen w sklepach?",
+          "direction": "pl->pl",
+          "relevant": [
+            "cpi_pl"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "rates_pl",
+            "fx_en",
+            "yang_pl",
+            "netconf_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:ollama:bge-m3",
+          "query_id": "q02",
+          "query": "Ile złotych trzeba zapłacić za dolara?",
+          "direction": "pl->en",
+          "relevant": [
+            "fx_en"
+          ],
+          "ranked": [
+            "fx_en",
+            "rates_pl",
+            "cpi_pl",
+            "krakow_pl",
+            "canberra_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:ollama:bge-m3",
+          "query_id": "q03",
+          "query": "Kto decyduje o wysokości oprocentowania kredytu?",
+          "direction": "pl->pl",
+          "relevant": [
+            "rates_pl"
+          ],
+          "ranked": [
+            "rates_pl",
+            "fx_en",
+            "cpi_pl",
+            "netconf_en",
+            "helm_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:ollama:bge-m3",
+          "query_id": "q04",
+          "query": "Czy kot domowy jest ssakiem?",
+          "direction": "pl->en",
+          "relevant": [
+            "cats_en"
+          ],
+          "ranked": [
+            "cats_en",
+            "birds_pl",
+            "whales_en",
+            "canberra_pl",
+            "krakow_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:ollama:bge-m3",
+          "query_id": "q05",
+          "query": "Które zwierzę morskie karmi młode mlekiem?",
+          "direction": "pl->en",
+          "relevant": [
+            "whales_en"
+          ],
+          "ranked": [
+            "whales_en",
+            "birds_pl",
+            "cats_en",
+            "canberra_pl",
+            "yang_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:ollama:bge-m3",
+          "query_id": "q06",
+          "query": "Jakie miasto jest obecnie stolicą Polski?",
+          "direction": "pl->en",
+          "relevant": [
+            "warsaw_en"
+          ],
+          "ranked": [
+            "krakow_pl",
+            "warsaw_en",
+            "canberra_pl",
+            "cats_en",
+            "fx_en"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "embedder": "native:ollama:bge-m3",
+          "query_id": "q07",
+          "query": "Jakim protokołem zmienia się konfigurację routera?",
+          "direction": "pl->en",
+          "relevant": [
+            "netconf_en"
+          ],
+          "ranked": [
+            "netconf_en",
+            "helm_en",
+            "yang_pl",
+            "rates_pl",
+            "fx_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:ollama:bge-m3",
+          "query_id": "q08",
+          "query": "Czym są wykresy Helm w Kubernetesie?",
+          "direction": "pl->en",
+          "relevant": [
+            "helm_en"
+          ],
+          "ranked": [
+            "helm_en",
+            "yang_pl",
+            "netconf_en",
+            "cpi_pl",
+            "rates_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:ollama:bge-m3",
+          "query_id": "q09",
+          "query": "Which city is the capital of Australia?",
+          "direction": "en->pl",
+          "relevant": [
+            "canberra_pl"
+          ],
+          "ranked": [
+            "canberra_pl",
+            "warsaw_en",
+            "krakow_pl",
+            "whales_en",
+            "cats_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:ollama:bge-m3",
+          "query_id": "q10",
+          "query": "Who sets the reference interest rate in Poland?",
+          "direction": "en->pl",
+          "relevant": [
+            "rates_pl"
+          ],
+          "ranked": [
+            "rates_pl",
+            "fx_en",
+            "warsaw_en",
+            "cpi_pl",
+            "netconf_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:ollama:bge-m3",
+          "query_id": "q11",
+          "query": "Is a sparrow a bird?",
+          "direction": "en->pl",
+          "relevant": [
+            "birds_pl"
+          ],
+          "ranked": [
+            "birds_pl",
+            "whales_en",
+            "cats_en",
+            "canberra_pl",
+            "warsaw_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:ollama:bge-m3",
+          "query_id": "q12",
+          "query": "Where were Polish kings crowned?",
+          "direction": "en->pl",
+          "relevant": [
+            "krakow_pl"
+          ],
+          "ranked": [
+            "krakow_pl",
+            "warsaw_en",
+            "fx_en",
+            "canberra_pl",
+            "birds_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:ollama:bge-m3",
+          "query_id": "q13",
+          "query": "What language describes configuration data models?",
+          "direction": "en->pl",
+          "relevant": [
+            "yang_pl"
+          ],
+          "ranked": [
+            "yang_pl",
+            "netconf_en",
+            "helm_en",
+            "cpi_pl",
+            "rates_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:ollama:bge-m3",
+          "query_id": "q14",
+          "query": "How is the change of consumer prices measured?",
+          "direction": "en->pl",
+          "relevant": [
+            "cpi_pl"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "fx_en",
+            "rates_pl",
+            "netconf_en",
+            "yang_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:ollama:bge-m3",
+          "query_id": "q15",
+          "query": "Do whales breathe air?",
+          "direction": "en->en",
+          "relevant": [
+            "whales_en"
+          ],
+          "ranked": [
+            "whales_en",
+            "birds_pl",
+            "cats_en",
+            "warsaw_en",
+            "canberra_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "native:ollama:bge-m3",
+          "query_id": "q16",
+          "query": "What tool packages applications for Kubernetes?",
+          "direction": "en->en",
+          "relevant": [
+            "helm_en"
+          ],
+          "ranked": [
+            "helm_en",
+            "yang_pl",
+            "netconf_en",
+            "birds_pl",
+            "cpi_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        }
+      ]
+    },
+    {
+      "embedder": "haystack:ollama:bge-m3",
+      "status": "PASS",
+      "index_seconds": 2.144,
+      "query_seconds_mean": 0.0316,
+      "metrics": {
+        "hit@1": 0.9375,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@1": 0.9375,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.96875
+      },
+      "by_direction": {
+        "en->en": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "en->pl": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "pl->en": {
+          "hit@1": 0.8333333333333334,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.8333333333333334,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9166666666666666
+        },
+        "pl->pl": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "queries": [
+        {
+          "embedder": "haystack:ollama:bge-m3",
+          "query_id": "q01",
+          "query": "Jak mierzy się wzrost cen w sklepach?",
+          "direction": "pl->pl",
+          "relevant": [
+            "cpi_pl"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "rates_pl",
+            "fx_en",
+            "yang_pl",
+            "netconf_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "haystack:ollama:bge-m3",
+          "query_id": "q02",
+          "query": "Ile złotych trzeba zapłacić za dolara?",
+          "direction": "pl->en",
+          "relevant": [
+            "fx_en"
+          ],
+          "ranked": [
+            "fx_en",
+            "rates_pl",
+            "cpi_pl",
+            "krakow_pl",
+            "canberra_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "haystack:ollama:bge-m3",
+          "query_id": "q03",
+          "query": "Kto decyduje o wysokości oprocentowania kredytu?",
+          "direction": "pl->pl",
+          "relevant": [
+            "rates_pl"
+          ],
+          "ranked": [
+            "rates_pl",
+            "fx_en",
+            "cpi_pl",
+            "netconf_en",
+            "helm_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "haystack:ollama:bge-m3",
+          "query_id": "q04",
+          "query": "Czy kot domowy jest ssakiem?",
+          "direction": "pl->en",
+          "relevant": [
+            "cats_en"
+          ],
+          "ranked": [
+            "cats_en",
+            "birds_pl",
+            "whales_en",
+            "canberra_pl",
+            "krakow_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "haystack:ollama:bge-m3",
+          "query_id": "q05",
+          "query": "Które zwierzę morskie karmi młode mlekiem?",
+          "direction": "pl->en",
+          "relevant": [
+            "whales_en"
+          ],
+          "ranked": [
+            "whales_en",
+            "birds_pl",
+            "cats_en",
+            "canberra_pl",
+            "yang_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "haystack:ollama:bge-m3",
+          "query_id": "q06",
+          "query": "Jakie miasto jest obecnie stolicą Polski?",
+          "direction": "pl->en",
+          "relevant": [
+            "warsaw_en"
+          ],
+          "ranked": [
+            "krakow_pl",
+            "warsaw_en",
+            "canberra_pl",
+            "cats_en",
+            "fx_en"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "embedder": "haystack:ollama:bge-m3",
+          "query_id": "q07",
+          "query": "Jakim protokołem zmienia się konfigurację routera?",
+          "direction": "pl->en",
+          "relevant": [
+            "netconf_en"
+          ],
+          "ranked": [
+            "netconf_en",
+            "helm_en",
+            "yang_pl",
+            "rates_pl",
+            "fx_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "haystack:ollama:bge-m3",
+          "query_id": "q08",
+          "query": "Czym są wykresy Helm w Kubernetesie?",
+          "direction": "pl->en",
+          "relevant": [
+            "helm_en"
+          ],
+          "ranked": [
+            "helm_en",
+            "yang_pl",
+            "netconf_en",
+            "cpi_pl",
+            "rates_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "haystack:ollama:bge-m3",
+          "query_id": "q09",
+          "query": "Which city is the capital of Australia?",
+          "direction": "en->pl",
+          "relevant": [
+            "canberra_pl"
+          ],
+          "ranked": [
+            "canberra_pl",
+            "warsaw_en",
+            "krakow_pl",
+            "whales_en",
+            "cats_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "haystack:ollama:bge-m3",
+          "query_id": "q10",
+          "query": "Who sets the reference interest rate in Poland?",
+          "direction": "en->pl",
+          "relevant": [
+            "rates_pl"
+          ],
+          "ranked": [
+            "rates_pl",
+            "fx_en",
+            "warsaw_en",
+            "cpi_pl",
+            "netconf_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "haystack:ollama:bge-m3",
+          "query_id": "q11",
+          "query": "Is a sparrow a bird?",
+          "direction": "en->pl",
+          "relevant": [
+            "birds_pl"
+          ],
+          "ranked": [
+            "birds_pl",
+            "whales_en",
+            "cats_en",
+            "canberra_pl",
+            "warsaw_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "haystack:ollama:bge-m3",
+          "query_id": "q12",
+          "query": "Where were Polish kings crowned?",
+          "direction": "en->pl",
+          "relevant": [
+            "krakow_pl"
+          ],
+          "ranked": [
+            "krakow_pl",
+            "warsaw_en",
+            "fx_en",
+            "canberra_pl",
+            "birds_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "haystack:ollama:bge-m3",
+          "query_id": "q13",
+          "query": "What language describes configuration data models?",
+          "direction": "en->pl",
+          "relevant": [
+            "yang_pl"
+          ],
+          "ranked": [
+            "yang_pl",
+            "netconf_en",
+            "helm_en",
+            "cpi_pl",
+            "rates_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "haystack:ollama:bge-m3",
+          "query_id": "q14",
+          "query": "How is the change of consumer prices measured?",
+          "direction": "en->pl",
+          "relevant": [
+            "cpi_pl"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "fx_en",
+            "rates_pl",
+            "netconf_en",
+            "yang_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "haystack:ollama:bge-m3",
+          "query_id": "q15",
+          "query": "Do whales breathe air?",
+          "direction": "en->en",
+          "relevant": [
+            "whales_en"
+          ],
+          "ranked": [
+            "whales_en",
+            "birds_pl",
+            "cats_en",
+            "warsaw_en",
+            "canberra_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "haystack:ollama:bge-m3",
+          "query_id": "q16",
+          "query": "What tool packages applications for Kubernetes?",
+          "direction": "en->en",
+          "relevant": [
+            "helm_en"
+          ],
+          "ranked": [
+            "helm_en",
+            "yang_pl",
+            "netconf_en",
+            "birds_pl",
+            "cpi_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        }
+      ]
+    },
+    {
+      "embedder": "txtai:ollama:bge-m3",
+      "status": "FAIL",
+      "error_type": "OSError",
+      "error": "bge-m3 is not a local folder and is not a valid model identifier listed on 'https://huggingface.co/models'\nIf this is a private repository, make sure to pass a token having permission to this repo either by logging in with `hf auth login` or by passing `token=<your_token>`"
+    },
+    {
+      "embedder": "llamaindex:ollama:bge-m3",
+      "status": "PASS",
+      "index_seconds": 3.013,
+      "query_seconds_mean": 0.0398,
+      "metrics": {
+        "hit@1": 0.875,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@1": 0.875,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.9375
+      },
+      "by_direction": {
+        "en->en": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "en->pl": {
+          "hit@1": 0.8333333333333334,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.8333333333333334,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9166666666666666
+        },
+        "pl->en": {
+          "hit@1": 0.8333333333333334,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.8333333333333334,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9166666666666666
+        },
+        "pl->pl": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "queries": [
+        {
+          "embedder": "llamaindex:ollama:bge-m3",
+          "query_id": "q01",
+          "query": "Jak mierzy się wzrost cen w sklepach?",
+          "direction": "pl->pl",
+          "relevant": [
+            "cpi_pl"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "rates_pl",
+            "fx_en",
+            "netconf_en",
+            "yang_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "llamaindex:ollama:bge-m3",
+          "query_id": "q02",
+          "query": "Ile złotych trzeba zapłacić za dolara?",
+          "direction": "pl->en",
+          "relevant": [
+            "fx_en"
+          ],
+          "ranked": [
+            "fx_en",
+            "rates_pl",
+            "cpi_pl",
+            "krakow_pl",
+            "canberra_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "llamaindex:ollama:bge-m3",
+          "query_id": "q03",
+          "query": "Kto decyduje o wysokości oprocentowania kredytu?",
+          "direction": "pl->pl",
+          "relevant": [
+            "rates_pl"
+          ],
+          "ranked": [
+            "rates_pl",
+            "cpi_pl",
+            "fx_en",
+            "netconf_en",
+            "helm_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "llamaindex:ollama:bge-m3",
+          "query_id": "q04",
+          "query": "Czy kot domowy jest ssakiem?",
+          "direction": "pl->en",
+          "relevant": [
+            "cats_en"
+          ],
+          "ranked": [
+            "cats_en",
+            "birds_pl",
+            "whales_en",
+            "helm_en",
+            "cpi_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "llamaindex:ollama:bge-m3",
+          "query_id": "q05",
+          "query": "Które zwierzę morskie karmi młode mlekiem?",
+          "direction": "pl->en",
+          "relevant": [
+            "whales_en"
+          ],
+          "ranked": [
+            "whales_en",
+            "birds_pl",
+            "cats_en",
+            "helm_en",
+            "fx_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "llamaindex:ollama:bge-m3",
+          "query_id": "q06",
+          "query": "Jakie miasto jest obecnie stolicą Polski?",
+          "direction": "pl->en",
+          "relevant": [
+            "warsaw_en"
+          ],
+          "ranked": [
+            "krakow_pl",
+            "warsaw_en",
+            "canberra_pl",
+            "rates_pl",
+            "cpi_pl"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "embedder": "llamaindex:ollama:bge-m3",
+          "query_id": "q07",
+          "query": "Jakim protokołem zmienia się konfigurację routera?",
+          "direction": "pl->en",
+          "relevant": [
+            "netconf_en"
+          ],
+          "ranked": [
+            "netconf_en",
+            "helm_en",
+            "rates_pl",
+            "yang_pl",
+            "fx_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "llamaindex:ollama:bge-m3",
+          "query_id": "q08",
+          "query": "Czym są wykresy Helm w Kubernetesie?",
+          "direction": "pl->en",
+          "relevant": [
+            "helm_en"
+          ],
+          "ranked": [
+            "helm_en",
+            "yang_pl",
+            "netconf_en",
+            "rates_pl",
+            "cpi_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "llamaindex:ollama:bge-m3",
+          "query_id": "q09",
+          "query": "Which city is the capital of Australia?",
+          "direction": "en->pl",
+          "relevant": [
+            "canberra_pl"
+          ],
+          "ranked": [
+            "canberra_pl",
+            "warsaw_en",
+            "krakow_pl",
+            "whales_en",
+            "netconf_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "llamaindex:ollama:bge-m3",
+          "query_id": "q10",
+          "query": "Who sets the reference interest rate in Poland?",
+          "direction": "en->pl",
+          "relevant": [
+            "rates_pl"
+          ],
+          "ranked": [
+            "rates_pl",
+            "fx_en",
+            "warsaw_en",
+            "cpi_pl",
+            "netconf_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "llamaindex:ollama:bge-m3",
+          "query_id": "q11",
+          "query": "Is a sparrow a bird?",
+          "direction": "en->pl",
+          "relevant": [
+            "birds_pl"
+          ],
+          "ranked": [
+            "birds_pl",
+            "whales_en",
+            "cats_en",
+            "warsaw_en",
+            "canberra_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "llamaindex:ollama:bge-m3",
+          "query_id": "q12",
+          "query": "Where were Polish kings crowned?",
+          "direction": "en->pl",
+          "relevant": [
+            "krakow_pl"
+          ],
+          "ranked": [
+            "warsaw_en",
+            "krakow_pl",
+            "fx_en",
+            "birds_pl",
+            "canberra_pl"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "embedder": "llamaindex:ollama:bge-m3",
+          "query_id": "q13",
+          "query": "What language describes configuration data models?",
+          "direction": "en->pl",
+          "relevant": [
+            "yang_pl"
+          ],
+          "ranked": [
+            "yang_pl",
+            "netconf_en",
+            "helm_en",
+            "rates_pl",
+            "cpi_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "llamaindex:ollama:bge-m3",
+          "query_id": "q14",
+          "query": "How is the change of consumer prices measured?",
+          "direction": "en->pl",
+          "relevant": [
+            "cpi_pl"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "rates_pl",
+            "fx_en",
+            "netconf_en",
+            "helm_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "llamaindex:ollama:bge-m3",
+          "query_id": "q15",
+          "query": "Do whales breathe air?",
+          "direction": "en->en",
+          "relevant": [
+            "whales_en"
+          ],
+          "ranked": [
+            "whales_en",
+            "birds_pl",
+            "cats_en",
+            "warsaw_en",
+            "helm_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "llamaindex:ollama:bge-m3",
+          "query_id": "q16",
+          "query": "What tool packages applications for Kubernetes?",
+          "direction": "en->en",
+          "relevant": [
+            "helm_en"
+          ],
+          "ranked": [
+            "helm_en",
+            "yang_pl",
+            "netconf_en",
+            "birds_pl",
+            "rates_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        }
+      ]
+    },
+    {
+      "embedder": "langchain:ollama:bge-m3",
+      "status": "PASS",
+      "index_seconds": 0.569,
+      "query_seconds_mean": 0.0305,
+      "metrics": {
+        "hit@1": 0.9375,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@1": 0.9375,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.96875
+      },
+      "by_direction": {
+        "en->en": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "en->pl": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "pl->en": {
+          "hit@1": 0.8333333333333334,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.8333333333333334,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9166666666666666
+        },
+        "pl->pl": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "queries": [
+        {
+          "embedder": "langchain:ollama:bge-m3",
+          "query_id": "q01",
+          "query": "Jak mierzy się wzrost cen w sklepach?",
+          "direction": "pl->pl",
+          "relevant": [
+            "cpi_pl"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "rates_pl",
+            "fx_en",
+            "yang_pl",
+            "netconf_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "langchain:ollama:bge-m3",
+          "query_id": "q02",
+          "query": "Ile złotych trzeba zapłacić za dolara?",
+          "direction": "pl->en",
+          "relevant": [
+            "fx_en"
+          ],
+          "ranked": [
+            "fx_en",
+            "rates_pl",
+            "cpi_pl",
+            "krakow_pl",
+            "canberra_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "langchain:ollama:bge-m3",
+          "query_id": "q03",
+          "query": "Kto decyduje o wysokości oprocentowania kredytu?",
+          "direction": "pl->pl",
+          "relevant": [
+            "rates_pl"
+          ],
+          "ranked": [
+            "rates_pl",
+            "fx_en",
+            "cpi_pl",
+            "netconf_en",
+            "helm_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "langchain:ollama:bge-m3",
+          "query_id": "q04",
+          "query": "Czy kot domowy jest ssakiem?",
+          "direction": "pl->en",
+          "relevant": [
+            "cats_en"
+          ],
+          "ranked": [
+            "cats_en",
+            "birds_pl",
+            "whales_en",
+            "canberra_pl",
+            "krakow_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "langchain:ollama:bge-m3",
+          "query_id": "q05",
+          "query": "Które zwierzę morskie karmi młode mlekiem?",
+          "direction": "pl->en",
+          "relevant": [
+            "whales_en"
+          ],
+          "ranked": [
+            "whales_en",
+            "birds_pl",
+            "cats_en",
+            "canberra_pl",
+            "yang_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "langchain:ollama:bge-m3",
+          "query_id": "q06",
+          "query": "Jakie miasto jest obecnie stolicą Polski?",
+          "direction": "pl->en",
+          "relevant": [
+            "warsaw_en"
+          ],
+          "ranked": [
+            "krakow_pl",
+            "warsaw_en",
+            "canberra_pl",
+            "cats_en",
+            "fx_en"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "embedder": "langchain:ollama:bge-m3",
+          "query_id": "q07",
+          "query": "Jakim protokołem zmienia się konfigurację routera?",
+          "direction": "pl->en",
+          "relevant": [
+            "netconf_en"
+          ],
+          "ranked": [
+            "netconf_en",
+            "helm_en",
+            "yang_pl",
+            "rates_pl",
+            "fx_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "langchain:ollama:bge-m3",
+          "query_id": "q08",
+          "query": "Czym są wykresy Helm w Kubernetesie?",
+          "direction": "pl->en",
+          "relevant": [
+            "helm_en"
+          ],
+          "ranked": [
+            "helm_en",
+            "yang_pl",
+            "netconf_en",
+            "cpi_pl",
+            "rates_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "langchain:ollama:bge-m3",
+          "query_id": "q09",
+          "query": "Which city is the capital of Australia?",
+          "direction": "en->pl",
+          "relevant": [
+            "canberra_pl"
+          ],
+          "ranked": [
+            "canberra_pl",
+            "warsaw_en",
+            "krakow_pl",
+            "whales_en",
+            "cats_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "langchain:ollama:bge-m3",
+          "query_id": "q10",
+          "query": "Who sets the reference interest rate in Poland?",
+          "direction": "en->pl",
+          "relevant": [
+            "rates_pl"
+          ],
+          "ranked": [
+            "rates_pl",
+            "fx_en",
+            "warsaw_en",
+            "cpi_pl",
+            "netconf_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "langchain:ollama:bge-m3",
+          "query_id": "q11",
+          "query": "Is a sparrow a bird?",
+          "direction": "en->pl",
+          "relevant": [
+            "birds_pl"
+          ],
+          "ranked": [
+            "birds_pl",
+            "whales_en",
+            "cats_en",
+            "canberra_pl",
+            "warsaw_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "langchain:ollama:bge-m3",
+          "query_id": "q12",
+          "query": "Where were Polish kings crowned?",
+          "direction": "en->pl",
+          "relevant": [
+            "krakow_pl"
+          ],
+          "ranked": [
+            "krakow_pl",
+            "warsaw_en",
+            "fx_en",
+            "canberra_pl",
+            "birds_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "langchain:ollama:bge-m3",
+          "query_id": "q13",
+          "query": "What language describes configuration data models?",
+          "direction": "en->pl",
+          "relevant": [
+            "yang_pl"
+          ],
+          "ranked": [
+            "yang_pl",
+            "netconf_en",
+            "helm_en",
+            "cpi_pl",
+            "rates_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "langchain:ollama:bge-m3",
+          "query_id": "q14",
+          "query": "How is the change of consumer prices measured?",
+          "direction": "en->pl",
+          "relevant": [
+            "cpi_pl"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "fx_en",
+            "rates_pl",
+            "netconf_en",
+            "yang_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "langchain:ollama:bge-m3",
+          "query_id": "q15",
+          "query": "Do whales breathe air?",
+          "direction": "en->en",
+          "relevant": [
+            "whales_en"
+          ],
+          "ranked": [
+            "whales_en",
+            "birds_pl",
+            "cats_en",
+            "warsaw_en",
+            "canberra_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "langchain:ollama:bge-m3",
+          "query_id": "q16",
+          "query": "What tool packages applications for Kubernetes?",
+          "direction": "en->en",
+          "relevant": [
+            "helm_en"
+          ],
+          "ranked": [
+            "helm_en",
+            "yang_pl",
+            "netconf_en",
+            "birds_pl",
+            "cpi_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        }
+      ]
+    },
+    {
+      "embedder": "dspy:ollama:bge-m3",
+      "status": "PASS",
+      "index_seconds": 1.636,
+      "query_seconds_mean": 0.1631,
+      "metrics": {
+        "hit@1": 0.9375,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "recall@1": 0.9375,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.96875
+      },
+      "by_direction": {
+        "en->en": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "en->pl": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "pl->en": {
+          "hit@1": 0.8333333333333334,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.8333333333333334,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9166666666666666
+        },
+        "pl->pl": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "queries": [
+        {
+          "embedder": "dspy:ollama:bge-m3",
+          "query_id": "q01",
+          "query": "Jak mierzy się wzrost cen w sklepach?",
+          "direction": "pl->pl",
+          "relevant": [
+            "cpi_pl"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "rates_pl",
+            "fx_en",
+            "yang_pl",
+            "netconf_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "dspy:ollama:bge-m3",
+          "query_id": "q02",
+          "query": "Ile złotych trzeba zapłacić za dolara?",
+          "direction": "pl->en",
+          "relevant": [
+            "fx_en"
+          ],
+          "ranked": [
+            "fx_en",
+            "rates_pl",
+            "cpi_pl",
+            "krakow_pl",
+            "canberra_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "dspy:ollama:bge-m3",
+          "query_id": "q03",
+          "query": "Kto decyduje o wysokości oprocentowania kredytu?",
+          "direction": "pl->pl",
+          "relevant": [
+            "rates_pl"
+          ],
+          "ranked": [
+            "rates_pl",
+            "fx_en",
+            "cpi_pl",
+            "netconf_en",
+            "helm_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "dspy:ollama:bge-m3",
+          "query_id": "q04",
+          "query": "Czy kot domowy jest ssakiem?",
+          "direction": "pl->en",
+          "relevant": [
+            "cats_en"
+          ],
+          "ranked": [
+            "cats_en",
+            "birds_pl",
+            "whales_en",
+            "canberra_pl",
+            "krakow_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "dspy:ollama:bge-m3",
+          "query_id": "q05",
+          "query": "Które zwierzę morskie karmi młode mlekiem?",
+          "direction": "pl->en",
+          "relevant": [
+            "whales_en"
+          ],
+          "ranked": [
+            "whales_en",
+            "birds_pl",
+            "cats_en",
+            "canberra_pl",
+            "yang_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "dspy:ollama:bge-m3",
+          "query_id": "q06",
+          "query": "Jakie miasto jest obecnie stolicą Polski?",
+          "direction": "pl->en",
+          "relevant": [
+            "warsaw_en"
+          ],
+          "ranked": [
+            "krakow_pl",
+            "warsaw_en",
+            "canberra_pl",
+            "cats_en",
+            "fx_en"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "embedder": "dspy:ollama:bge-m3",
+          "query_id": "q07",
+          "query": "Jakim protokołem zmienia się konfigurację routera?",
+          "direction": "pl->en",
+          "relevant": [
+            "netconf_en"
+          ],
+          "ranked": [
+            "netconf_en",
+            "helm_en",
+            "yang_pl",
+            "rates_pl",
+            "fx_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "dspy:ollama:bge-m3",
+          "query_id": "q08",
+          "query": "Czym są wykresy Helm w Kubernetesie?",
+          "direction": "pl->en",
+          "relevant": [
+            "helm_en"
+          ],
+          "ranked": [
+            "helm_en",
+            "yang_pl",
+            "netconf_en",
+            "cpi_pl",
+            "rates_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "dspy:ollama:bge-m3",
+          "query_id": "q09",
+          "query": "Which city is the capital of Australia?",
+          "direction": "en->pl",
+          "relevant": [
+            "canberra_pl"
+          ],
+          "ranked": [
+            "canberra_pl",
+            "warsaw_en",
+            "krakow_pl",
+            "whales_en",
+            "cats_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "dspy:ollama:bge-m3",
+          "query_id": "q10",
+          "query": "Who sets the reference interest rate in Poland?",
+          "direction": "en->pl",
+          "relevant": [
+            "rates_pl"
+          ],
+          "ranked": [
+            "rates_pl",
+            "fx_en",
+            "warsaw_en",
+            "cpi_pl",
+            "netconf_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "dspy:ollama:bge-m3",
+          "query_id": "q11",
+          "query": "Is a sparrow a bird?",
+          "direction": "en->pl",
+          "relevant": [
+            "birds_pl"
+          ],
+          "ranked": [
+            "birds_pl",
+            "whales_en",
+            "cats_en",
+            "canberra_pl",
+            "warsaw_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "dspy:ollama:bge-m3",
+          "query_id": "q12",
+          "query": "Where were Polish kings crowned?",
+          "direction": "en->pl",
+          "relevant": [
+            "krakow_pl"
+          ],
+          "ranked": [
+            "krakow_pl",
+            "warsaw_en",
+            "fx_en",
+            "canberra_pl",
+            "birds_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "dspy:ollama:bge-m3",
+          "query_id": "q13",
+          "query": "What language describes configuration data models?",
+          "direction": "en->pl",
+          "relevant": [
+            "yang_pl"
+          ],
+          "ranked": [
+            "yang_pl",
+            "netconf_en",
+            "helm_en",
+            "cpi_pl",
+            "rates_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "dspy:ollama:bge-m3",
+          "query_id": "q14",
+          "query": "How is the change of consumer prices measured?",
+          "direction": "en->pl",
+          "relevant": [
+            "cpi_pl"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "fx_en",
+            "rates_pl",
+            "netconf_en",
+            "yang_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "dspy:ollama:bge-m3",
+          "query_id": "q15",
+          "query": "Do whales breathe air?",
+          "direction": "en->en",
+          "relevant": [
+            "whales_en"
+          ],
+          "ranked": [
+            "whales_en",
+            "birds_pl",
+            "cats_en",
+            "warsaw_en",
+            "canberra_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "dspy:ollama:bge-m3",
+          "query_id": "q16",
+          "query": "What tool packages applications for Kubernetes?",
+          "direction": "en->en",
+          "relevant": [
+            "helm_en"
+          ],
+          "ranked": [
+            "helm_en",
+            "yang_pl",
+            "netconf_en",
+            "birds_pl",
+            "cpi_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        }
+      ]
+    },
+    {
+      "embedder": "lightrag:ollama:bge-m3",
+      "status": "PASS",
+      "index_seconds": 224.428,
+      "query_seconds_mean": 1.7557,
+      "metrics": {
+        "hit@1": 0.6875,
+        "hit@3": 0.75,
+        "hit@5": 0.75,
+        "recall@1": 0.6875,
+        "recall@3": 0.75,
+        "recall@5": 0.75,
+        "mrr": 0.71875
+      },
+      "by_direction": {
+        "en->en": {
+          "hit@1": 0.5,
+          "hit@3": 0.5,
+          "hit@5": 0.5,
+          "recall@1": 0.5,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "mrr": 0.5
+        },
+        "en->pl": {
+          "hit@1": 0.8333333333333334,
+          "hit@3": 0.8333333333333334,
+          "hit@5": 0.8333333333333334,
+          "recall@1": 0.8333333333333334,
+          "recall@3": 0.8333333333333334,
+          "recall@5": 0.8333333333333334,
+          "mrr": 0.8333333333333334
+        },
+        "pl->en": {
+          "hit@1": 0.5,
+          "hit@3": 0.6666666666666666,
+          "hit@5": 0.6666666666666666,
+          "recall@1": 0.5,
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "mrr": 0.5833333333333334
+        },
+        "pl->pl": {
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "queries": [
+        {
+          "embedder": "lightrag:ollama:bge-m3",
+          "query_id": "q01",
+          "query": "Jak mierzy się wzrost cen w sklepach?",
+          "direction": "pl->pl",
+          "relevant": [
+            "cpi_pl"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "rates_pl",
+            "helm_en",
+            "canberra_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "lightrag:ollama:bge-m3",
+          "query_id": "q02",
+          "query": "Ile złotych trzeba zapłacić za dolara?",
+          "direction": "pl->en",
+          "relevant": [
+            "fx_en"
+          ],
+          "ranked": [
+            "fx_en",
+            "rates_pl",
+            "cpi_pl",
+            "canberra_pl",
+            "cats_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "lightrag:ollama:bge-m3",
+          "query_id": "q03",
+          "query": "Kto decyduje o wysokości oprocentowania kredytu?",
+          "direction": "pl->pl",
+          "relevant": [
+            "rates_pl"
+          ],
+          "ranked": [
+            "rates_pl",
+            "cpi_pl",
+            "helm_en",
+            "birds_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "lightrag:ollama:bge-m3",
+          "query_id": "q04",
+          "query": "Czy kot domowy jest ssakiem?",
+          "direction": "pl->en",
+          "relevant": [
+            "cats_en"
+          ],
+          "ranked": [
+            "birds_pl",
+            "canberra_pl",
+            "cpi_pl"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 0.0,
+          "hit@5": 0.0,
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "embedder": "lightrag:ollama:bge-m3",
+          "query_id": "q05",
+          "query": "Które zwierzę morskie karmi młode mlekiem?",
+          "direction": "pl->en",
+          "relevant": [
+            "whales_en"
+          ],
+          "ranked": [
+            "birds_pl",
+            "canberra_pl",
+            "helm_en"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 0.0,
+          "hit@5": 0.0,
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "embedder": "lightrag:ollama:bge-m3",
+          "query_id": "q06",
+          "query": "Jakie miasto jest obecnie stolicą Polski?",
+          "direction": "pl->en",
+          "relevant": [
+            "warsaw_en"
+          ],
+          "ranked": [
+            "krakow_pl",
+            "warsaw_en",
+            "canberra_pl",
+            "cats_en",
+            "cpi_pl"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "embedder": "lightrag:ollama:bge-m3",
+          "query_id": "q07",
+          "query": "Jakim protokołem zmienia się konfigurację routera?",
+          "direction": "pl->en",
+          "relevant": [
+            "netconf_en"
+          ],
+          "ranked": [
+            "netconf_en",
+            "helm_en",
+            "yang_pl",
+            "rates_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "lightrag:ollama:bge-m3",
+          "query_id": "q08",
+          "query": "Czym są wykresy Helm w Kubernetesie?",
+          "direction": "pl->en",
+          "relevant": [
+            "helm_en"
+          ],
+          "ranked": [
+            "helm_en",
+            "yang_pl",
+            "birds_pl",
+            "cats_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "lightrag:ollama:bge-m3",
+          "query_id": "q09",
+          "query": "Which city is the capital of Australia?",
+          "direction": "en->pl",
+          "relevant": [
+            "canberra_pl"
+          ],
+          "ranked": [
+            "canberra_pl",
+            "cats_en",
+            "birds_pl",
+            "cpi_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "lightrag:ollama:bge-m3",
+          "query_id": "q10",
+          "query": "Who sets the reference interest rate in Poland?",
+          "direction": "en->pl",
+          "relevant": [
+            "rates_pl"
+          ],
+          "ranked": [
+            "rates_pl",
+            "cpi_pl",
+            "birds_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "lightrag:ollama:bge-m3",
+          "query_id": "q11",
+          "query": "Is a sparrow a bird?",
+          "direction": "en->pl",
+          "relevant": [
+            "birds_pl"
+          ],
+          "ranked": [
+            "birds_pl",
+            "cats_en",
+            "canberra_pl",
+            "helm_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "lightrag:ollama:bge-m3",
+          "query_id": "q12",
+          "query": "Where were Polish kings crowned?",
+          "direction": "en->pl",
+          "relevant": [
+            "krakow_pl"
+          ],
+          "ranked": [
+            "canberra_pl",
+            "birds_pl",
+            "cpi_pl"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 0.0,
+          "hit@5": 0.0,
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "embedder": "lightrag:ollama:bge-m3",
+          "query_id": "q13",
+          "query": "What language describes configuration data models?",
+          "direction": "en->pl",
+          "relevant": [
+            "yang_pl"
+          ],
+          "ranked": [
+            "yang_pl",
+            "netconf_en",
+            "helm_en",
+            "rates_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "lightrag:ollama:bge-m3",
+          "query_id": "q14",
+          "query": "How is the change of consumer prices measured?",
+          "direction": "en->pl",
+          "relevant": [
+            "cpi_pl"
+          ],
+          "ranked": [
+            "cpi_pl",
+            "rates_pl",
+            "netconf_en",
+            "yang_pl",
+            "canberra_pl"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "embedder": "lightrag:ollama:bge-m3",
+          "query_id": "q15",
+          "query": "Do whales breathe air?",
+          "direction": "en->en",
+          "relevant": [
+            "whales_en"
+          ],
+          "ranked": [
+            "birds_pl",
+            "canberra_pl",
+            "helm_en"
+          ],
+          "hit@1": 0.0,
+          "hit@3": 0.0,
+          "hit@5": 0.0,
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "embedder": "lightrag:ollama:bge-m3",
+          "query_id": "q16",
+          "query": "What tool packages applications for Kubernetes?",
+          "direction": "en->en",
+          "relevant": [
+            "helm_en"
+          ],
+          "ranked": [
+            "helm_en",
+            "yang_pl",
+            "netconf_en"
+          ],
+          "hit@1": 1.0,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        }
+      ]
+    }
+  ]
+}
