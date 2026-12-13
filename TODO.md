@@ -2,6 +2,19 @@
 
 ## Next, in this order (agreed 2026-12-12)
 
+### Decisions needed (Greg) - from the night-run reports, 2026-12-13
+- **Second venv for packages that conflict with the Back-End pins** (`.venv.ai313` is
+  constrained by the BE's `pip freeze`): `crewai` (json5), `langchain-openai`
+  (langchain-core >= 1.9 vs 1.2.19), `autogluon.tabular`, `pycaret`, `auto-sklearn`
+  (scikit-learn 1.8). Option: `~/repo/.venv.ai-free` without links and constraints,
+  about 3-5 GB, used only by those adapters' tests.
+- **Langfuse server**: its Docker stack needs ClickHouse, whose image did not pull at
+  night (Docker Hub DNS). Retry in the day, or use Langfuse Cloud with a key.
+- **Paid APIs** (OpenAI, Anthropic, DeepSeek, Qwen, Google, Pinecone): adapters exist,
+  never called - no keys in the environment.
+- **LaTeX chart library** from the 2026-12-12 list: matplotlib pgf/TikZ, great_tables
+  or datapane (all tried in `neuroanimal.github.io/finance/inflation/code/`)?
+
 0f. From 14_streamlit_viz: no adapters yet for plotnine, pyecharts, folium and great_tables (installed only); the OCR upload page is not covered by AppTest (file_uploader cannot be driven) and was not run against a real image; PNG export for Plotly needs kaleido (needs Chrome, not installed); ggplot2 needs R (absent).
 0e. From 11_ontologies_wiki: `linkml` and `pyoxigraph` are installed but not wrapped (no module uses them yet); Pellet and `infer_property_values` not exercised; `Ontology.load` of remote IRIs untested; Wikimedia helpers have no retry or rate limiting and no Wikidata entity search helper.
 0d. From 09_eval_observability: the Langfuse adapter was never run against a real Langfuse server (the ClickHouse image did not pull); only a fake client and a check of the SDK method names. DeepEval and RAGAS were live-verified with a 4B judge (3 questions, ordering only); `ragas.metrics` imports are deprecated in favour of `ragas.metrics.collections`.
