@@ -66,9 +66,10 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
 - Agent adapters still verified only with stand-in objects: AutoGen, Haystack (framework),
   Semantic Kernel, Griptape, Langroid, Outlines, AutoGPT. GradientJ, LangDock, Akka: not
   mentioned in any run.
-- Tool-calling tests are two simple tools and one question each: add harder cases (two tools
-  in one question, wrong tool offered, tool error) and smaller models (`qwen2.5:1.5b`,
-  `llama3.2:3b`).
+- Tool-calling: harder cases done (task 35, `doc/report/benchmarks/2026-12-14/tool_calling_hard.*`,
+  `scripts/benchmarks/tool_calling_hard.py`). Open: a `tool_error` variant where the framework's
+  own error handler is switched on (LangChain `handle_tool_error`, PydanticAI `ModelRetry`), more
+  than one run per cell, and a tool-calling model larger than 4B that is not Llama.
 - RAG: Canopy, Embedchain, RAGFlow, Verba never run.
 - Anthropic default live model `claude-3-5-haiku-latest` and the xAI, Together and DashScope
   defaults in `api_keys_cli --live` are unverified guesses (override with `AIP_LIVE_MODEL_*`).

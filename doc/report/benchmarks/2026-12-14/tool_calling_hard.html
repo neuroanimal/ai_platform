@@ -1,0 +1,31 @@
+<!doctype html><html lang='en'><meta charset='utf-8'><title>Tool calling, harder cases</title><style>body{font-family:sans-serif}table{border-collapse:collapse}td,th{border:1px solid #888;padding:4px 8px;text-align:left}</style><body><h1>Tool calling, harder cases</h1><p>Cell: right tools and no decoy / correct answer / seconds. Ollama only, temperature 0.</p><h2>Per model</h2><table><thead><tr><th>Model</th><th>Right tool</th><th>Correct answer</th><th>Mean seconds</th></tr></thead><tbody>
+<tr><td>qwen3:4b-instruct</td><td>20/20</td><td>16/20</td><td>3.6</td></tr>
+<tr><td>qwen2.5:3b</td><td>20/20</td><td>15/20</td><td>2.7</td></tr>
+<tr><td>qwen2.5:1.5b</td><td>18/20</td><td>13/20</td><td>2.9</td></tr>
+<tr><td>llama3.1:8b</td><td>15/20</td><td>9/20</td><td>6.8</td></tr>
+<tr><td>llama3.2:3b</td><td>15/20</td><td>7/20</td><td>3.3</td></tr></tbody></table><h2>Per framework</h2><table><thead><tr><th>Framework</th><th>Model</th><th>two_tools</th><th>wrong_tool</th><th>tool_error</th><th>no_tool</th></tr></thead><tbody>
+<tr><td>LangChain</td><td>llama3.1:8b</td><td>yes / yes / 26.0s</td><td>yes / yes / 4.7s</td><td>yes / no / 2.1s</td><td>no / no / 4.0s</td></tr>
+<tr><td>LangChain</td><td>qwen3:4b-instruct</td><td>yes / yes / 15.1s</td><td>yes / yes / 2.0s</td><td>yes / no / 1.5s</td><td>yes / yes / 0.3s</td></tr>
+<tr><td>LangChain</td><td>qwen2.5:3b</td><td>yes / yes / 8.4s</td><td>yes / yes / 1.8s</td><td>yes / no / 1.1s</td><td>yes / yes / 0.2s</td></tr>
+<tr><td>LangChain</td><td>llama3.2:3b</td><td>yes / yes / 11.9s</td><td>yes / no / 1.8s</td><td>yes / no / 1.2s</td><td>no / no / 1.5s</td></tr>
+<tr><td>LangChain</td><td>qwen2.5:1.5b</td><td>yes / yes / 5.8s</td><td>yes / yes / 1.3s</td><td>yes / no / 0.8s</td><td>yes / yes / 0.2s</td></tr>
+<tr><td>LangGraph</td><td>llama3.1:8b</td><td>yes / no / 8.2s</td><td>yes / yes / 4.9s</td><td>yes / no / 2.3s</td><td>no / no / 4.0s</td></tr>
+<tr><td>LangGraph</td><td>qwen3:4b-instruct</td><td>yes / yes / 5.9s</td><td>yes / yes / 2.0s</td><td>yes / no / 1.5s</td><td>yes / yes / 0.3s</td></tr>
+<tr><td>LangGraph</td><td>qwen2.5:3b</td><td>yes / yes / 5.7s</td><td>yes / yes / 1.8s</td><td>yes / no / 1.1s</td><td>yes / yes / 0.2s</td></tr>
+<tr><td>LangGraph</td><td>llama3.2:3b</td><td>yes / yes / 4.5s</td><td>yes / no / 1.8s</td><td>yes / no / 1.2s</td><td>no / no / 1.6s</td></tr>
+<tr><td>LangGraph</td><td>qwen2.5:1.5b</td><td>yes / yes / 3.3s</td><td>yes / yes / 1.3s</td><td>yes / no / 0.8s</td><td>yes / yes / 0.2s</td></tr>
+<tr><td>OpenAIAgents</td><td>llama3.1:8b</td><td>yes / yes / 13.4s</td><td>yes / yes / 4.9s</td><td>yes / yes / 5.3s</td><td>no / no / 4.2s</td></tr>
+<tr><td>OpenAIAgents</td><td>qwen3:4b-instruct</td><td>yes / yes / 10.3s</td><td>yes / yes / 1.9s</td><td>yes / yes / 3.4s</td><td>yes / yes / 0.3s</td></tr>
+<tr><td>OpenAIAgents</td><td>qwen2.5:3b</td><td>yes / yes / 7.7s</td><td>yes / yes / 1.8s</td><td>yes / no / 2.5s</td><td>yes / yes / 0.2s</td></tr>
+<tr><td>OpenAIAgents</td><td>llama3.2:3b</td><td>yes / yes / 7.0s</td><td>yes / no / 1.8s</td><td>yes / yes / 5.2s</td><td>no / no / 1.5s</td></tr>
+<tr><td>OpenAIAgents</td><td>qwen2.5:1.5b</td><td>no / no / 28.1s</td><td>yes / yes / 1.4s</td><td>yes / no / 1.4s</td><td>yes / yes / 0.2s</td></tr>
+<tr><td>PydanticAI</td><td>llama3.1:8b</td><td>yes / yes / 14.0s</td><td>yes / yes / 5.0s</td><td>yes / no / 2.3s</td><td>no / no / 4.1s</td></tr>
+<tr><td>PydanticAI</td><td>qwen3:4b-instruct</td><td>yes / yes / 9.2s</td><td>yes / yes / 2.0s</td><td>yes / no / 1.5s</td><td>yes / yes / 0.3s</td></tr>
+<tr><td>PydanticAI</td><td>qwen2.5:3b</td><td>yes / yes / 8.1s</td><td>yes / yes / 1.8s</td><td>yes / no / 1.1s</td><td>yes / yes / 0.2s</td></tr>
+<tr><td>PydanticAI</td><td>llama3.2:3b</td><td>yes / yes / 7.0s</td><td>yes / no / 1.8s</td><td>yes / no / 1.0s</td><td>no / no / 1.5s</td></tr>
+<tr><td>PydanticAI</td><td>qwen2.5:1.5b</td><td>yes / yes / 4.4s</td><td>yes / yes / 1.3s</td><td>yes / no / 0.8s</td><td>yes / yes / 0.2s</td></tr>
+<tr><td>GoogleADK</td><td>llama3.1:8b</td><td>yes / no / 16.4s</td><td>yes / yes / 3.1s</td><td>yes / no / 2.3s</td><td>no / no / 4.1s</td></tr>
+<tr><td>GoogleADK</td><td>qwen3:4b-instruct</td><td>yes / yes / 10.3s</td><td>yes / yes / 2.1s</td><td>yes / no / 1.5s</td><td>yes / yes / 0.3s</td></tr>
+<tr><td>GoogleADK</td><td>qwen2.5:3b</td><td>yes / yes / 6.7s</td><td>yes / yes / 1.6s</td><td>yes / no / 1.2s</td><td>yes / yes / 0.3s</td></tr>
+<tr><td>GoogleADK</td><td>llama3.2:3b</td><td>yes / yes / 7.5s</td><td>yes / yes / 2.1s</td><td>yes / no / 1.2s</td><td>no / no / 2.6s</td></tr>
+<tr><td>GoogleADK</td><td>qwen2.5:1.5b</td><td>yes / yes / 4.7s</td><td>no / no / 0.6s</td><td>yes / no / 0.8s</td><td>yes / yes / 0.2s</td></tr></tbody></table></body></html>
