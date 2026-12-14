@@ -268,6 +268,30 @@ def test_ragas_with_fake_module(monkeypatch):
     assert result["metrics"] == {"faithfulness": 1.0}
 
 
+def test_ragas_collections_metrics(monkeypatch):
+    """ragas.metrics.collections metrics are scored per sample, not through ragas.evaluate."""
+    class Faithfulness:
+        """Fake collections metric."""
+        name = "faithfulness"
+
+        async def ascore(self, user_input, response, retrieved_contexts):
+            """Return a result object; checks that only wanted fields arrive."""
+            kw = {"user_input": user_input, "response": response,
+                  "retrieved_contexts": retrieved_contexts}
+            assert set(kw) == {"user_input", "response", "retrieved_contexts"}
+            return types.SimpleNamespace(value=0.5 if kw["response"] == "a" else None)
+
+    fake = types.SimpleNamespace(
+        EvaluationDataset=None,
+        evaluate=lambda **kw: pytest.fail("evaluate must not be called"))
+    monkeypatch.setitem(sys.modules, "ragas", fake)
+    ev = RAGASAdapter()
+    ev.initialize({"metrics_objects": [Faithfulness()]})
+    result = ev.evaluate(["a", "b"], ["a", "c"], questions=["q1", "q2"])
+    assert result["metrics"] == {"faithfulness": 0.5}
+    assert math.isnan(result["per_example"]["faithfulness"][1])
+
+
 @pytest.mark.parametrize("cls", [TrulensAdapter, HumanLoopAdapter, MiraScopeAdapter])
 def test_refusing_adapters(cls):
     with pytest.raises(NotImplementedError, match="instead"):

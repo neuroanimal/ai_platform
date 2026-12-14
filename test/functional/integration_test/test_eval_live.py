@@ -60,23 +60,20 @@ def test_deepeval_with_ollama_judge(monkeypatch):
 @pytest.mark.skipif(not any(m.startswith("bge-m3") for m in MODELS),
                     reason="Ollama with bge-m3 is not available")
 def test_ragas_with_ollama_judge():
-    import warnings
-    from langchain_ollama import ChatOllama, OllamaEmbeddings
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        from ragas.embeddings import LangchainEmbeddingsWrapper
-        from ragas.llms import LangchainLLMWrapper
-        from ragas.metrics import AspectCritic, ResponseRelevancy
+    from openai import AsyncOpenAI
+    from ragas.embeddings import OpenAIEmbeddings
+    from ragas.llms import llm_factory
+    from ragas.metrics.collections import AnswerCorrectness, AnswerRelevancy
     from ai_platform.common.evaluation.ragas_adapter import RAGASAdapter
-    llm = LangchainLLMWrapper(ChatOllama(model=JUDGE, base_url=OLLAMA, temperature=0))
-    emb = LangchainEmbeddingsWrapper(OllamaEmbeddings(model="bge-m3", base_url=OLLAMA))
-    metrics = [AspectCritic(name="answers_question", llm=llm,
-                            definition="Does the response correctly answer the user's question?"),
-               ResponseRelevancy(llm=llm, embeddings=emb)]
+    client = AsyncOpenAI(base_url=f"{OLLAMA}/v1", api_key="ollama")
+    llm = llm_factory(JUDGE, provider="openai", client=client, temperature=0)
+    emb = OpenAIEmbeddings(client=client, model="bge-m3")
+    metrics = [AnswerCorrectness(llm=llm, embeddings=emb),
+               AnswerRelevancy(llm=llm, embeddings=emb)]
     adapter = RAGASAdapter()
-    adapter.initialize({"metrics_objects": metrics, "llm": llm, "embeddings": emb})
+    adapter.initialize({"metrics_objects": metrics})
     result = adapter.evaluate(ANSWERS, REFERENCES, questions=QUESTIONS)
-    critic = result["per_example"]["answers_question"]
+    critic = result["per_example"]["answer_correctness"]
     relevancy = result["per_example"]["answer_relevancy"]
     assert result["n"] == 3
     assert min(critic[:2]) > critic[2]
