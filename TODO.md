@@ -111,6 +111,22 @@ provider reports `False`. Steps when it is taken up:
 - expose the result as a provider with `supports_diachronic=True` under the NLP
   provider contract.
 
+First slice done 2026-12-14 (night run task 31): `ai_algorithms/text/diachrony.py`
+(`split_by_period`, `Diachrony.semantic_change` with orthogonal Procrustes,
+`frequency_change` with a G2 test), unit test on a synthetic corpus, and a demo on 13
+Wolne Lektury books (`scripts/demos/diachrony_wolnelektury.py`, report in
+`scripts/demos/results/`). `supports_diachronic` stays `False`: no NLP provider wraps
+it yet. Still open, in this order:
+
+- spelling normalisation of the old slice (e.g. `potym`, `mię`, `tedy`, `okazyjej`
+  show up as frequency changes that are partly spelling);
+- stability: average distances over several seeds (top 10 overlaps only partly
+  between seeds 0, 1 and 2) or use a bootstrap, and report the spread;
+- more than two slices on a real corpus (17th, 18th, 19th c.) and a per-genre
+  control, since the two slices differ in genre (chronicle and sermon against novel);
+- lemmatised counts (Morfeusz 2), so `państwo` and `państwa` count together;
+- a provider with `supports_diachronic=True` once the above is stable.
+
 ## Follow-ups from the 2026-12-12 integration
 
 - spaCy provider under the NLP contract: DONE (`spacy_provider.py`, `spacy_factory.py`, 2026-12-14).
