@@ -69,7 +69,7 @@ class TimeSeriesForecasting:
 
         return ForecastResult(
             predictions=forecast,
-            confidence_intervals=conf_int.values,
+            confidence_intervals=np.asarray(conf_int),  # ndarray input gives ndarray, pandas input a DataFrame
             model_params={'aic': fitted.aic, 'bic': fitted.bic}
         )
 
@@ -87,7 +87,7 @@ class TimeSeriesForecasting:
 
         return ForecastResult(
             predictions=forecast,
-            confidence_intervals=conf_int.values,
+            confidence_intervals=np.asarray(conf_int),  # ndarray input gives ndarray, pandas input a DataFrame
             model_params={'aic': fitted.aic, 'bic': fitted.bic}
         )
 
