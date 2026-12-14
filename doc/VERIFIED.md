@@ -10,7 +10,7 @@ without the Back-End pins; see `PYTHON_VERSIONS.md`.
 - not verified / not working: not installed, no key, or known to fail
 - unknown: not established
 
-Rows: verified live 42, fakes only 7, not verified / not working 7, unknown 13.
+Rows: verified live 43, fakes only 8, not verified / not working 7, unknown 13.
 
 
 ## ML adapters
@@ -147,7 +147,8 @@ Rows: verified live 42, fakes only 7, not verified / not working 7, unknown 13.
 | explainable_ai (SHAP, LIME, PC, SCM) | verified live | 2026-12-14 | .venv.ai313 | night run 25, three defects fixed with tests |
 | Documents (MarkItDown), PII (Presidio, Polish recognizers), corpora, English sentiment | verified live | 2026-12-13 | .venv.ai313 | night runs 05 and 12; SJP odmiany are raw lines; clarin-pl polemo2-official not run |
 | Ontology (owlready2, HermiT), SHACL, Oxigraph, LinkML, Wikimedia | verified live | 2026-12-14 | .venv.ai313 | night runs 11 and 30; Pellet, remote IRIs and persistent Oxigraph not tested |
-| Diachrony (Procrustes, G2) | verified live | 2026-12-14 | .venv.ai313 | night run 31: synthetic test plus a demo on 13 Wolne Lektury books; stability and spelling not handled |
+| Diachrony (Procrustes, G2) | verified live | 2026-12-14 | .venv.ai313 | night runs 31 and 37: synthetic test, demo on 13 Wolne Lektury books, spelling rules, lemmas and 5-seed stability (top-30 overlap 0.50 to 0.61, only the top 3 to 5 reproducible); bootstrap, more slices and genre control open |
+| Static checks (ruff, ty, pyrefly) | verified live | 2026-12-14 | .venv.ai313 | night run 33: ruff 17 to 0, ty 39 to 0, pyrefly 1 to 0 on ai_algorithms; Optional attributes are ignored, not yet narrowed |
 | Anomaly detection, time series, computer vision, data mining, reinforcement, generative, evolutionary, unsupervised | unknown | - | .venv.ai313 | test_ai_algorithms_extensions.py exists; not checked module by module for this document |
 
 ## NLP providers
@@ -163,6 +164,7 @@ Rows: verified live 42, fakes only 7, not verified / not working 7, unknown 13.
 |---|---|---|---|---|
 | ai_algorithms CLI | verified live | 2026-12-13 | .venv.ai313 | night run 02, one integration test per command |
 | MCP server | verified live | 2026-12-13 | .venv.ai313 | night runs 03 and 16: stdio handshake, in-memory client, all tools with real models; NOT registered in a real kiro-cli session |
+| CLI, MCP, REST wiring of algorithms, perceptron, RNN, CLIP, SimCLR, PII, documents; REST X-API-Key; LiteLLM provider | fakes only | 2026-12-14 | .venv.ai313 | night run 34: tests with fakes or tiny real inputs; no real kiro-cli session, CLIP model, PDF or HTTP client; LiteLLM against a stand-in completion only |
 | REST API | verified live | 2026-12-13 | .venv.ai313 | night run 19: TestClient plus a live test per endpoint |
 | Streamlit app | verified live | 2026-12-13 | .venv.ai313 | night run 14: AppTest offline; the OCR upload page was not driven with a real image |
 | Browser chat with algorithm tools | fakes only | 2026-12-13 | .venv.ai313 | night run 02: wiring and path confinement tested; no run with a real model-driven agent |

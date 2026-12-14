@@ -16,7 +16,7 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
    install on Python 3.13 (see `PYTHON_VERSIONS.md`); their `automl.py` backends (`pycaret`,
    `autosklearn`) are unverified: try a Python 3.10/3.11 venv. `doc/AUTOML.md` mentioned in
    the old docstring does not exist.
-2. **Static-check findings in ai_algorithms**: done in night run 33 (ruff 0, ty 0, pyrefly 0; see
+2. [x] **Static-check findings in ai_algorithms**: done in night run 33 (ruff 0, ty 0, pyrefly 0; see
    `scripts/night_run/results/33_static_checks.md`).
 3. **Diachrony** (z22), in this order:
    - done in night run 37: spelling rules (`diachrony_prep.py`), lemmas, 5-seed stability
@@ -62,14 +62,15 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
 ### LLM, agents, RAG
 - `instructor` was installed with `--no-deps` (needs `jiter<0.19`, the Back-End pins 0.19.0);
   `pip check` complains. Recorded in `PYTHON_VERSIONS.md` (task 34).
-- Agent adapters still verified only with stand-in objects: AutoGen, Haystack (framework),
-  Semantic Kernel, Griptape, Langroid, Outlines, AutoGPT. GradientJ, LangDock, Akka: not
-  mentioned in any run.
+- Agent adapters: AutoGen, Haystack (framework), Semantic Kernel, Griptape, Langroid and Outlines
+  were verified live against Ollama in task 36 (done). Still not verifiable: AutoGPT (deliberate
+  `NotImplementedError`), Canopy, Verba (no installable version), Embedchain (needs its own venv,
+  about 42 MB; decision needed). GradientJ, LangDock, Akka: not mentioned in any run.
 - Tool-calling: harder cases done (task 35, `doc/report/benchmarks/2026-12-14/tool_calling_hard.*`,
   `scripts/benchmarks/tool_calling_hard.py`). Open: a `tool_error` variant where the framework's
   own error handler is switched on (LangChain `handle_tool_error`, PydanticAI `ModelRetry`), more
   than one run per cell, and a tool-calling model larger than 4B that is not Llama.
-- RAG: Canopy, Embedchain, RAGFlow, Verba never run.
+- RAG: Canopy, Embedchain, Verba could not be run (task 36); RAGFlow never run.
 - Anthropic default live model `claude-3-5-haiku-latest` and the xAI, Together and DashScope
   defaults in `api_keys_cli --live` are unverified guesses (override with `AIP_LIVE_MODEL_*`).
 - `.env.example`: every placeholder is now commented out (`# NAME=`), fixed in task 34.
@@ -89,8 +90,8 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
 - Optional great-expectations backend for the data quality checker; `fetch_text` was never
   run against a real site.
 - Tests regenerate the tracked `catboost_info/` files: git-ignore them or redirect `train_dir`.
-- An orphan H2O JVM (pid 154323, from the killed task 13) may still be running: check and
-  kill it by PID yourself.
+- An orphan H2O JVM (pid 154323, from the killed task 13) was still running on 2026-12-14
+  (task 38 checked, did not kill it): kill it by PID yourself.
 
 ### Charts, LaTeX
 - Plotly PNG/SVG needs kaleido (needs Chrome); ggplot2 needs R; Asymptote and MetaPost are not

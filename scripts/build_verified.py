@@ -150,7 +150,9 @@ ROWS = [
     ("ai_algorithms", "Ontology (owlready2, HermiT), SHACL, Oxigraph, LinkML, Wikimedia", "live", "2026-12-14", VENV,
      "night runs 11 and 30; Pellet, remote IRIs and persistent Oxigraph not tested"),
     ("ai_algorithms", "Diachrony (Procrustes, G2)", "live", "2026-12-14", VENV,
-     "night run 31: synthetic test plus a demo on 13 Wolne Lektury books; stability and spelling not handled"),
+     "night runs 31 and 37: synthetic test, demo on 13 Wolne Lektury books, spelling rules, lemmas and 5-seed stability (top-30 overlap 0.50 to 0.61, only the top 3 to 5 reproducible); bootstrap, more slices and genre control open"),
+    ("ai_algorithms", "Static checks (ruff, ty, pyrefly)", "live", "2026-12-14", VENV,
+     "night run 33: ruff 17 to 0, ty 39 to 0, pyrefly 1 to 0 on ai_algorithms; Optional attributes are ignored, not yet narrowed"),
     ("ai_algorithms", "Anomaly detection, time series, computer vision, data mining, reinforcement, generative, "
      "evolutionary, unsupervised", "unknown", "-", VENV,
      "test_ai_algorithms_extensions.py exists; not checked module by module for this document"),
@@ -164,6 +166,8 @@ ROWS = [
     ("Interfaces", "MCP server", "live", "2026-12-13", VENV,
      "night runs 03 and 16: stdio handshake, in-memory client, all tools with real models; "
      "NOT registered in a real kiro-cli session"),
+    ("Interfaces", "CLI, MCP, REST wiring of algorithms, perceptron, RNN, CLIP, SimCLR, PII, documents; REST X-API-Key; LiteLLM provider", "fakes", "2026-12-14", VENV,
+     "night run 34: tests with fakes or tiny real inputs; no real kiro-cli session, CLIP model, PDF or HTTP client; LiteLLM against a stand-in completion only"),
     ("Interfaces", "REST API", "live", "2026-12-13", VENV, "night run 19: TestClient plus a live test per endpoint"),
     ("Interfaces", "Streamlit app", "live", "2026-12-13", VENV,
      "night run 14: AppTest offline; the OCR upload page was not driven with a real image"),
