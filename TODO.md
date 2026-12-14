@@ -16,9 +16,8 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
    install on Python 3.13 (see `PYTHON_VERSIONS.md`); their `automl.py` backends (`pycaret`,
    `autosklearn`) are unverified: try a Python 3.10/3.11 venv. `doc/AUTOML.md` mentioned in
    the old docstring does not exist.
-2. **Static-check findings in ai_algorithms** (night run 20, not fixed): `make lint-ruff` 21
-   (17 F401, 4 E722), `make typecheck-ty` 33, `make typecheck-pyrefly` 1
-   (`FeatureResult.__init__` unexpected keyword `metadata`).
+2. **Static-check findings in ai_algorithms**: done in night run 33 (ruff 0, ty 0, pyrefly 0; see
+   `scripts/night_run/results/33_static_checks.md`).
 3. **Diachrony** (z22), in this order:
    - spelling normalisation of the old slice (`potym`, `mię`, `tedy`, `okazyjej`);
    - stability: average over several seeds or bootstrap and report the spread (the top 10

@@ -3,7 +3,7 @@ Time Series Forecasting Algorithms - Minimal API wrappers
 """
 import numpy as np
 import pandas as pd
-from typing import Dict, Any, Optional, Tuple
+from typing import Dict, Optional, Tuple
 from dataclasses import dataclass
 
 from .._optional import installed, require

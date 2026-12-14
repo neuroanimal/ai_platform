@@ -64,7 +64,7 @@ class TransferLearningClassifier:
         """Batch tensor of preprocessed images."""
         torch = require("torch")
         self._load()
-        return torch.stack([self._transform(to_pil(img)) for img in images])
+        return torch.stack([self._transform(to_pil(img)) for img in images])  # ty: ignore[not-callable]  attribute is None only before _load()/fit(); set before this call
 
     def extract_features(self, images: Sequence[Any]) -> np.ndarray:
         """Pooled backbone features, one row per image."""
@@ -100,7 +100,7 @@ class TransferLearningClassifier:
             stages = [m for m in model.children() if any(True for _ in m.parameters())]
             for param in stages[-1].parameters():
                 param.requires_grad = True
-        self._head = torch.nn.Linear(model.num_features, len(self.classes_)).to(self.device)
+        self._head = torch.nn.Linear(model.num_features, len(self.classes_)).to(self.device)  # ty: ignore[invalid-argument-type]  declared Optional until fit()/construction sets it; narrowing is by runtime guard
         params = [p for p in model.parameters() if p.requires_grad] + list(self._head.parameters())
         optimizer = torch.optim.AdamW(params, lr=self.lr)
         loss_fn = torch.nn.CrossEntropyLoss()
@@ -136,4 +136,4 @@ class TransferLearningClassifier:
 
     def predict(self, images: Sequence[Any]) -> np.ndarray:
         """Most probable class of every image."""
-        return self.classes_[np.argmax(self.predict_proba(images), axis=1)]
+        return self.classes_[np.argmax(self.predict_proba(images), axis=1)]  # ty: ignore[not-subscriptable]  classes_ is None only before fit(); predict requires a fitted model

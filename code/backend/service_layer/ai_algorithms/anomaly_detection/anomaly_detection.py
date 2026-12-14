@@ -187,7 +187,7 @@ class AnomalyDetection:
             anomaly_scores=anomaly_scores, anomalies=anomalies, threshold=threshold
         )
 
-    def ensemble_anomaly(self, data: np.ndarray, methods: list = None) -> AnomalyResult:
+    def ensemble_anomaly(self, data: np.ndarray, methods: Optional[list] = None) -> AnomalyResult:
         """Ensemble anomaly detection combining multiple methods"""
 
         if methods is None:

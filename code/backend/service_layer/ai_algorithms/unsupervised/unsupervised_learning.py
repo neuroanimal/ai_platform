@@ -2,7 +2,7 @@
 Unsupervised Learning Algorithms - Minimal API wrappers
 """
 import numpy as np
-from typing import Dict, Any, Optional, Tuple
+from typing import Optional
 from dataclasses import dataclass
 
 from .._optional import installed, require

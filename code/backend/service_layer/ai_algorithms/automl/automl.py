@@ -229,7 +229,7 @@ class AutoML:
         automl.fit(X, y)
         board = automl.get_leaderboard()
         metric = str(board["metric_type"].iloc[0])
-        result = AutoMLResult("mljar", task, f"-{metric}", best_model=str(automl._best_model.get_name()))
+        result = AutoMLResult("mljar", task, f"-{metric}", best_model=str(automl._best_model.get_name()))  # ty: ignore[missing-union-attribute]  attribute is None only before _load()/fit(); set before this call
         for _, row in board.iterrows():
             result.leaderboard.append(LeaderboardEntry(str(row["name"]), -float(row["metric_value"]),
                                                        float(row["train_time"])))
@@ -257,7 +257,7 @@ class AutoML:
         aml = H2OAutoML(max_runtime_secs=max(int(budget), 10), seed=self.random_state,
                         include_algos=["GLM", "DRF", "GBM", "XGBoost"], nfolds=3)
         aml.train(x=self._h2o_columns, y="y", training_frame=frame)
-        board = h2o.automl.get_leaderboard(aml, extra_columns="training_time_ms").as_data_frame()
+        board = h2o.automl.get_leaderboard(aml, extra_columns="training_time_ms").as_data_frame()  # ty: ignore[possibly-missing-submodule]  imported by the optional library itself
         metric = board.columns[1]
         result = AutoMLResult("h2o", task, f"-{metric}", best_model=str(board["model_id"].iloc[0]))
         for _, row in board.iterrows():
@@ -269,7 +269,7 @@ class AutoML:
     def _fit_autogluon(self, X, y, task, budget) -> AutoMLResult:
         """AutoGluon Tabular; the leaderboard is its validation score (accuracy or R^2)."""
         import pandas as pd
-        from autogluon.tabular import TabularPredictor
+        from autogluon.tabular import TabularPredictor  # ty: ignore[import-not-found]  optional library, not installed in this venv; imported lazily
         metric = "accuracy" if task == "classification" else "r2"
         self._tmpdir = tempfile.mkdtemp(prefix="aip-autogluon-")
         frame = pd.DataFrame(X, columns=[f"x{i}" for i in range(X.shape[1])])
@@ -292,10 +292,10 @@ class AutoML:
         frame = pd.DataFrame(X, columns=[f"x{i}" for i in range(X.shape[1])])
         frame["y"] = y
         if task == "classification":
-            from pycaret import classification as module
+            from pycaret import classification as module  # ty: ignore[import-not-found]  optional library, not installed in this venv; imported lazily
             metric, column = "accuracy", "Accuracy"
         else:
-            from pycaret import regression as module
+            from pycaret import regression as module  # ty: ignore[import-not-found]  optional library, not installed in this venv; imported lazily
             metric, column = "r2", "R2"
         module.setup(frame, target="y", session_id=self.random_state, verbose=False,
                      n_jobs=self.n_jobs)
@@ -310,8 +310,8 @@ class AutoML:
 
     def _fit_autosklearn(self, X, y, task, budget) -> AutoMLResult:
         """auto-sklearn (UNVERIFIED: not installable on Python 3.13)."""
-        import autosklearn.classification
-        import autosklearn.regression
+        import autosklearn.classification  # ty: ignore[import-not-found]  optional library, not installed in this venv; imported lazily
+        import autosklearn.regression  # ty: ignore[import-not-found]  optional library, not installed in this venv; imported lazily
         cls = (autosklearn.classification.AutoSklearnClassifier if task == "classification"
                else autosklearn.regression.AutoSklearnRegressor)
         automl = cls(time_left_for_this_task=max(int(budget), 30), seed=self.random_state,

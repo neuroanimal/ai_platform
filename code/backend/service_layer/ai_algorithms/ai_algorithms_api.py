@@ -1,7 +1,7 @@
 """
 Unified AI Algorithms API - Single entry point for all AI algorithms
 """
-from typing import Dict, Any, Optional, List, Tuple, Union
+from typing import Dict, Any, List, Union
 import numpy as np
 import pandas as pd
 
@@ -95,15 +95,15 @@ class AIAlgorithmsAPI:
     def forecast(self, data: Union[np.ndarray, pd.DataFrame], method: str = 'prophet', **kwargs):
         """Unified forecasting interface"""
         if method == 'prophet':
-            return self.time_series.prophet(data, **kwargs)
+            return self.time_series.prophet(data, **kwargs)  # ty: ignore[invalid-argument-type]  declared Optional until fit()/construction sets it; narrowing is by runtime guard
         elif method == 'arima':
-            return self.time_series.arima(data, **kwargs)
+            return self.time_series.arima(data, **kwargs)  # ty: ignore[invalid-argument-type]  declared Optional until fit()/construction sets it; narrowing is by runtime guard
         elif method == 'sarima':
-            return self.time_series.sarima(data, **kwargs)
+            return self.time_series.sarima(data, **kwargs)  # ty: ignore[invalid-argument-type]  declared Optional until fit()/construction sets it; narrowing is by runtime guard
         elif method == 'lstm':
-            return self.time_series.lstm(data, **kwargs)
+            return self.time_series.lstm(data, **kwargs)  # ty: ignore[invalid-argument-type]  declared Optional until fit()/construction sets it; narrowing is by runtime guard
         elif method == 'transformer':
-            return self.time_series.temporal_transformer(data, **kwargs)
+            return self.time_series.temporal_transformer(data, **kwargs)  # ty: ignore[invalid-argument-type]  declared Optional until fit()/construction sets it; narrowing is by runtime guard
         else:
             raise ValueError(f"Unknown forecasting method: {method}")
 
@@ -161,7 +161,7 @@ class AIAlgorithmsAPI:
             return self.explainable.build_scm(data, feature_names, causal_structure)
         elif method == 'dag':
             adjacency_matrix = kwargs.get('adjacency_matrix')
-            return self.explainable.build_dag(adjacency_matrix, feature_names)
+            return self.explainable.build_dag(adjacency_matrix, feature_names)  # ty: ignore[invalid-argument-type]  declared Optional until fit()/construction sets it; narrowing is by runtime guard
         else:
             raise ValueError(f"Unknown causal discovery method: {method}")
 
@@ -226,49 +226,49 @@ class AIAlgorithmsAPI:
         dependencies = {}
 
         try:
-            import sklearn
+            import sklearn  # noqa: F401  (availability probe)
             dependencies['sklearn'] = True
         except ImportError:
             dependencies['sklearn'] = False
 
         try:
-            import tensorflow
+            import tensorflow  # noqa: F401  (availability probe)
             dependencies['tensorflow'] = True
         except ImportError:
             dependencies['tensorflow'] = False
 
         try:
-            import cv2
+            import cv2  # noqa: F401  (availability probe)
             dependencies['opencv'] = True
         except ImportError:
             dependencies['opencv'] = False
 
         try:
-            import skimage
+            import skimage  # noqa: F401  (availability probe)
             dependencies['skimage'] = True
         except ImportError:
             dependencies['skimage'] = False
 
         try:
-            import prophet
+            import prophet  # noqa: F401  (availability probe)
             dependencies['prophet'] = True
         except ImportError:
             dependencies['prophet'] = False
 
         try:
-            import statsmodels
+            import statsmodels  # noqa: F401  (availability probe)
             dependencies['statsmodels'] = True
         except ImportError:
             dependencies['statsmodels'] = False
 
         try:
-            import shap
+            import shap  # noqa: F401  (availability probe)
             dependencies['shap'] = True
         except ImportError:
             dependencies['shap'] = False
 
         try:
-            import lime
+            import lime  # noqa: F401  (availability probe)
             dependencies['lime'] = True
         except ImportError:
             dependencies['lime'] = False

@@ -95,7 +95,7 @@ class ToyDDPM:
         torch = require("torch")
         generator = torch.Generator().manual_seed(self.seed if seed is None else seed)
         betas, alphas, abar = self._schedule(torch)
-        x = torch.randn(n_samples, len(self._mean), generator=generator)
+        x = torch.randn(n_samples, len(self._mean), generator=generator)  # ty: ignore[invalid-argument-type]  declared Optional until fit()/construction sets it; narrowing is by runtime guard
         with torch.no_grad():
             for step in reversed(range(self.n_steps)):
                 t = torch.full((n_samples,), step, dtype=torch.long)

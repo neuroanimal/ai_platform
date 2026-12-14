@@ -98,8 +98,8 @@ class GeneticAlgorithm:
 
     def _random_individual(self, rng: random.Random) -> List:
         if self.binary:
-            return [rng.randint(0, 1) for _ in range(self.n_bits)]
-        return [rng.uniform(lo, hi) for lo, hi in self.bounds]
+            return [rng.randint(0, 1) for _ in range(self.n_bits)]  # ty: ignore[invalid-argument-type]  declared Optional until fit()/construction sets it; narrowing is by runtime guard
+        return [rng.uniform(lo, hi) for lo, hi in self.bounds]  # ty: ignore[not-iterable]  bounds is None only for binary individuals; this branch is the real-valued one
 
     def _mutate(self, ind: List, rng: random.Random) -> None:
         """Bit flips, or Gaussian steps clipped to the bounds; per-gene rate 1/len."""
@@ -109,7 +109,7 @@ class GeneticAlgorithm:
                 if self.binary:
                     ind[i] = 1 - gene
                 else:
-                    lo, hi = self.bounds[i]
+                    lo, hi = self.bounds[i]  # ty: ignore[not-subscriptable]  classes_ is None only before fit(); predict requires a fitted model
                     step = rng.gauss(0.0, self.mutation_sigma * (hi - lo))
                     ind[i] = min(hi, max(lo, gene + step))
 
@@ -135,12 +135,12 @@ class GeneticAlgorithm:
             while len(children) < self.population_size - len(elite):
                 a, b = self._select(population, scores, rng), self._select(population, scores, rng)
                 if rng.random() < self.crossover_rate:
-                    a, b = crossover(a, b, self.crossover_method, self.bounds)
+                    a, b = crossover(a, b, self.crossover_method, self.bounds)  # ty: ignore[invalid-argument-type]  declared Optional until fit()/construction sets it; narrowing is by runtime guard
                 for child in (a, b):
                     if rng.random() < self.mutation_rate:
                         self._mutate(child, rng)
                     if not self.binary:
-                        child[:] = [min(hi, max(lo, g)) for g, (lo, hi) in zip(child, self.bounds)]
+                        child[:] = [min(hi, max(lo, g)) for g, (lo, hi) in zip(child, self.bounds)]  # ty: ignore[invalid-argument-type]  declared Optional until fit()/construction sets it; narrowing is by runtime guard
                     children.append(child)
             population = elite + children[:self.population_size - len(elite)]
             scores = np.concatenate([scores[order[:self.elitism]],

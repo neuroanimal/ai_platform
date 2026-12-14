@@ -64,8 +64,9 @@ class OxigraphKnowledgeGraph(KnowledgeGraph):
 
     def _pattern(self, subject: Any, predicate: Any, obj: Any) -> Tuple[Any, Any, Any]:
         """pyoxigraph match pattern for names or ``None`` wildcards."""
-        return tuple(None if v is None else self._to_ox(self._node(v))
-                     for v in (subject, predicate, obj))
+        s, p, o = (None if v is None else self._to_ox(self._node(v))
+                   for v in (subject, predicate, obj))
+        return s, p, o
 
     def _rows(self, subject: Any = None, predicate: Any = None, obj: Any = None):
         """(s, p, o) as rdflib terms for the matching quads of the default graph."""

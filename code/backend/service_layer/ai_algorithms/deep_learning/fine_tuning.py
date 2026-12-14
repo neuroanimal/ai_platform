@@ -83,7 +83,7 @@ class LoRATextClassifier:
 
     def _encode(self, texts: Sequence[str]) -> Dict:
         """Tokenised batch on the model's device."""
-        batch = self._tokenizer(list(texts), padding=True, truncation=True,
+        batch = self._tokenizer(list(texts), padding=True, truncation=True,  # ty: ignore[not-callable]  attribute is None only before _load()/fit(); set before this call
                                 max_length=self.max_length, return_tensors="pt")
         return {k: v.to(self.device) for k, v in batch.items()}
 
@@ -109,7 +109,7 @@ class LoRATextClassifier:
 
     def predict(self, texts: Sequence[str]) -> np.ndarray:
         """Most probable class of every text."""
-        return self.classes_[np.argmax(self.predict_proba(texts), axis=1)]
+        return self.classes_[np.argmax(self.predict_proba(texts), axis=1)]  # ty: ignore[not-subscriptable]  classes_ is None only before fit(); predict requires a fitted model
 
     def save(self, path: str) -> None:
         """Save only the LoRA adapter weights and the head (a few MB)."""

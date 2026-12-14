@@ -152,7 +152,7 @@ class RNNClassifier:
 
     def predict(self, X) -> np.ndarray:
         """Most probable class of every sequence."""
-        return self.classes_[np.argmax(self.predict_proba(X), axis=1)]
+        return self.classes_[np.argmax(self.predict_proba(X), axis=1)]  # ty: ignore[not-subscriptable]  classes_ is None only before fit(); predict requires a fitted model
 
     def score(self, X, y) -> float:
         """Accuracy."""

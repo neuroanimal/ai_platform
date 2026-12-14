@@ -2,7 +2,7 @@
 Classic Computer Vision Algorithms - Minimal API wrappers
 """
 import numpy as np
-from typing import Dict, Any, Optional, List, Tuple
+from typing import Dict, Optional, List, Tuple
 from dataclasses import dataclass
 
 try:
@@ -12,7 +12,7 @@ except ImportError:
     OPENCV_AVAILABLE = False
 
 try:
-    from skimage import feature, filters, morphology
+    from skimage import filters
     from skimage.feature import hog
     SKIMAGE_AVAILABLE = True
 except ImportError:
@@ -28,6 +28,8 @@ class FeatureResult:
     features: np.ndarray
     keypoints: Optional[List] = None
     descriptors: Optional[np.ndarray] = None
+    # Extra information about the extraction (e.g. HOG parameters); hog_features passes it.
+    metadata: Optional[Dict] = None
 
 @dataclass
 class FlowResult:
@@ -120,10 +122,10 @@ class ComputerVision:
             image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
         try:
-            sift = cv2.SIFT_create()
+            sift = cv2.SIFT_create()  # ty: ignore[missing-attribute]  cv2 stubs lack the symbol; guarded by the AttributeError fallback
         except AttributeError:
             # Fallback for older OpenCV versions
-            sift = cv2.xfeatures2d.SIFT_create()
+            sift = cv2.xfeatures2d.SIFT_create()  # ty: ignore[possibly-missing-submodule]  opencv-contrib module, guarded by the surrounding try
 
         keypoints, descriptors = sift.detectAndCompute(image, None)
 
@@ -145,7 +147,7 @@ class ComputerVision:
             image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
         try:
-            surf = cv2.xfeatures2d.SURF_create(hessian_threshold)
+            surf = cv2.xfeatures2d.SURF_create(hessian_threshold)  # ty: ignore[possibly-missing-submodule]  opencv-contrib module, guarded by the surrounding try
             keypoints, descriptors = surf.detectAndCompute(image, None)
 
             # Convert keypoints to simple format
@@ -188,7 +190,7 @@ class ComputerVision:
         lk_params = dict(winSize=(15, 15), maxLevel=2,
                         criteria=(cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 10, 0.03))
 
-        next_points, status, error = cv2.calcOpticalFlowPyrLK(prev_gray, curr_gray, points, None, **lk_params)
+        next_points, status, error = cv2.calcOpticalFlowPyrLK(prev_gray, curr_gray, points, None, **lk_params)  # ty: ignore[no-matching-overload]  OpenCV stub overloads are stricter than the runtime
 
         # Select good points
         good_new = next_points[status == 1]

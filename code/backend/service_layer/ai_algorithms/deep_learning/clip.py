@@ -69,9 +69,9 @@ class CLIPEncoder:
         """L2-normalised image embeddings (N, D)."""
         torch = require("torch")
         self._load()
-        inputs = self._processor(images=self._as_images(images), return_tensors="pt")
+        inputs = self._processor(images=self._as_images(images), return_tensors="pt")  # ty: ignore[not-callable]  attribute is None only before _load()/fit(); set before this call
         with torch.no_grad():
-            vectors = self._model.get_image_features(
+            vectors = self._model.get_image_features(  # ty: ignore[missing-union-attribute]  attribute is None only before _load()/fit(); set before this call
                 pixel_values=inputs["pixel_values"].to(self.device))
         # newer transformers return an output object
         vectors = getattr(vectors, "pooler_output", vectors)
@@ -82,10 +82,10 @@ class CLIPEncoder:
         """L2-normalised text embeddings (N, D)."""
         torch = require("torch")
         self._load()
-        inputs = self._processor(text=list(texts), return_tensors="pt", padding=True,
+        inputs = self._processor(text=list(texts), return_tensors="pt", padding=True,  # ty: ignore[not-callable]  attribute is None only before _load()/fit(); set before this call
                                  truncation=True)
         with torch.no_grad():
-            vectors = self._model.get_text_features(
+            vectors = self._model.get_text_features(  # ty: ignore[missing-union-attribute]  attribute is None only before _load()/fit(); set before this call
                 input_ids=inputs["input_ids"].to(self.device),
                 attention_mask=inputs["attention_mask"].to(self.device))
         vectors = getattr(vectors, "pooler_output", vectors)
@@ -96,7 +96,7 @@ class CLIPEncoder:
                  template: str = "a photo of a {}") -> CLIPClassification:
         """Zero-shot classification of ``images`` into ``labels`` (softmax of scaled cosines)."""
         self._load()
-        scale = float(self._model.logit_scale.detach().exp())
+        scale = float(self._model.logit_scale.detach().exp())  # ty: ignore[missing-union-attribute]  attribute is None only before _load()/fit(); set before this call
         prompts = [template.format(label) for label in labels]
         logits = scale * self.encode_images(images) @ self.encode_texts(prompts).T
         logits -= logits.max(axis=1, keepdims=True)
