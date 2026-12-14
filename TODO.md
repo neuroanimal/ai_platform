@@ -12,6 +12,9 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
 
 ## Next, in this order (agreed 2026-12-12)
 
+- **GitHub Pages demo** (Greg, 2026-12-14): a demo subpage for ai_platform on neuroanimal.github.io
+  (today only links to docs and repo), built from the README scenarios of night task 53.
+
 0. **Zero-shot follow-ups** (night run 47): ONNX int8 of mDeBERTa loses accuracy (19/20, flat scores); try
    static quantization with a calibration set or `optimum-onnx` (needs optimum 2.1, the Back-End pins 2.3.0).
    The test set is easy (embedding also 20/20): build a harder one before ranking the methods.

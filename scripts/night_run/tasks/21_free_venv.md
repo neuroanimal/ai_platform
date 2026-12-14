@@ -6,7 +6,7 @@ Second venv for packages that conflict with the CFG Back-End pins (approved by G
   `pycaret`, `auto-sklearn`, `datapane`. One `pip install` per package group, each with
   `timeout 600`; record each success/failure. Torch only if a package pulls it: then use the
   CPU index (`--index-url https://download.pytorch.org/whl/cpu`). Check `df -h /mnt/c` before and
-  after; stop installing if free space drops below 140 GB.
+  after; stop installing if free space drops below 100 GB.
 - Wire the backends: `automl/automl.py` gains `autogluon`, `pycaret`, `autosklearn` backends
   (only used when importable); the CrewAI adapter and a `langchain-openai` path in the LangChain
   adapter get live tests against Ollama. Tests for these run with the free venv's python and

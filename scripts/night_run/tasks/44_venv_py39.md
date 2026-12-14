@@ -5,7 +5,7 @@ Old-Python venv approved by Greg (2026-12-14): `/home/estagrz/repo/.venv.ai39`, 
 - Install, dry-run with `--report` first and record sizes: `auto-sklearn` (needs `swig`, `setuptools<58`
   for its sdist; scikit-learn 0.24.2 has cp39 wheels), `polyglot` (needs PyICU, pycld2, morfessor; PyICU
   needs ICU headers - if they are missing and there is no sudo, try a prebuilt PyICU wheel; record failure
-  otherwise), `allennlp` (pins old torch; use the CPU torch wheel index). Disk: stop under 145 GB free on
+  otherwise), `allennlp` (pins old torch; use the CPU torch wheel index). Disk: stop under 100 GB free on
   /mnt/c; this venv may take up to ~5 GB.
 - Wire: the `autosklearn` backend of `automl/automl.py` verified for real; `text/polyglot_nlp.py`
   (language detection, NER, transliteration, morphology where models download is small - Polyglot

@@ -38,7 +38,7 @@ Priority: 1) save transfer, 2) save disk space.
 - `df -h /` inside WSL shows the virtual disk (about 1 TB), NOT the real free space.
   The real limit is Windows drive C: - check `df -h /mnt/c`. Its free space was 162 GB on
   2026-12-13 and Windows must keep working. Do not add more than 5 GB per task, and stop
-  installing or pulling if `/mnt/c` drops below 140 GB.
+  installing or pulling if `/mnt/c` drops below 100 GB.
 - Deleting files inside WSL does not shrink the virtual disk on C:, so avoid downloading
   things "to try" - dry-run and check sizes first. Prefer pinned image tags already
   present (`docker images`) over pulling `latest`.
