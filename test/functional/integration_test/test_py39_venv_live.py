@@ -33,6 +33,33 @@ def test_polyglot_language_sentences_words():
     assert len(nlp.sentences()) == 2 and "stopy" in nlp.words()
 
 
+def _polyglot_model(package):
+    """Skip unless the polyglot model ``package`` (e.g. ``ner2/pl``) is in ~/polyglot_data."""
+    import os
+    path = os.path.expanduser(os.path.join("~/polyglot_data", package))
+    if not (os.path.isdir(path) and os.listdir(path)):
+        pytest.skip(f"polyglot model {package} absent (GCS bucket answers 403, billing disabled)")
+
+
+@pytest.mark.parametrize("lang,text", [("pl", "Adam Mickiewicz urodził się w Zaosiu."),
+                                       ("en", "Barack Obama visited Paris in May.")])
+def test_polyglot_ner_morphology(lang, text):
+    pytest.importorskip("polyglot")
+    _polyglot_model(f"ner2/{lang}")
+    _polyglot_model(f"morph2/{lang}")
+    from ai_platform.backend.service_layer.ai_algorithms.text.polyglot_nlp import PolyglotNLP
+    nlp = PolyglotNLP(text, language=lang)
+    assert nlp.entities()
+    assert nlp.morphemes()
+
+
+def test_polyglot_transliteration_pl():
+    pytest.importorskip("polyglot")
+    _polyglot_model("transliteration2/pl")
+    from ai_platform.backend.service_layer.ai_algorithms.text.polyglot_nlp import PolyglotNLP
+    assert PolyglotNLP("Warszawa Kraków", language="pl").transliterate("en")
+
+
 def test_allennlp_text_classifier_toy_set():
     pytest.importorskip("allennlp")
     from ai_platform.backend.service_layer.ai_algorithms.text.allennlp_wrapper import AllenNLPTextClassifier

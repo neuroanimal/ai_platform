@@ -9,6 +9,17 @@ transliteration and morphology need per-language model packages from
 (checked 2026-12-14, the Wayback Machine holds only the index), so those three methods raise a
 clear ``RuntimeError`` when the model is not in ``~/polyglot_data`` and are unverified.
 Polyglot is imported on first use.
+
+Google source (checked 2026-12-14): the official bucket ``polyglot-models`` is *listed* by the GCS
+JSON API (``https://www.googleapis.com/storage/v1/b/polyglot-models/o?prefix=ner2/pl``) and
+polyglot's downloader reads that index natively when configured as
+``Downloader(server_index_url="polyglot-models", source="google")`` (the URL must be the bucket
+NAME, not an https address; see ``download_models``). The **download** itself fails: every object
+answers HTTP 403 with "The billing account for the owning project is disabled", so no model could
+be fetched and NER, morphology, transliteration, sentiment and POS stay unverified. Listed sizes:
+ner2 pl 268 kB / en 264 kB, morph2 pl 121 kB / en 109 kB, transliteration2 pl 213 kB,
+sentiment2 pl 21 kB / en 24 kB, pos2 en 170 kB, embeddings2 pl 59 MB / en 25 MB. The call works
+unchanged once the bucket is billable again, or when the files are placed in ``~/polyglot_data``.
 """
 # pylint: disable=import-outside-toplevel
 from dataclasses import dataclass
@@ -24,6 +35,16 @@ class DetectedLanguage:
     name: str
     confidence: float
     reliable: bool
+
+
+def download_models(packages, download_dir: str = None) -> dict:
+    """Download polyglot packages (e.g. ``"ner2.pl"``) from the Google bucket; id -> success.
+
+    Needs the polyglot venv. Fails with False per package while the bucket answers 403.
+    """
+    downloader = require("polyglot.downloader", "polyglot").Downloader(
+        server_index_url="polyglot-models", source="google", download_dir=download_dir)
+    return {p: bool(downloader.download(p, quiet=True)) for p in packages}
 
 
 class PolyglotNLP:
@@ -67,5 +88,5 @@ class PolyglotNLP:
         try:
             return func(self._text())
         except (LookupError, OSError, ValueError) as exc:
-            raise RuntimeError(f"Polyglot model missing ({exc}); the model server returned 403 on "
+            raise RuntimeError(f"Polyglot model missing ({exc}); the model server and Google bucket returned 403 on "
                                "2026-12-14, see PYTHON_VERSIONS.md") from exc
