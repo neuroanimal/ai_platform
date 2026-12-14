@@ -19,11 +19,10 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
 2. **Static-check findings in ai_algorithms**: done in night run 33 (ruff 0, ty 0, pyrefly 0; see
    `scripts/night_run/results/33_static_checks.md`).
 3. **Diachrony** (z22), in this order:
-   - spelling normalisation of the old slice (`potym`, `mię`, `tedy`, `okazyjej`);
-   - stability: average over several seeds or bootstrap and report the spread (the top 10
-     overlaps only partly between seeds);
+   - done in night run 37: spelling rules (`diachrony_prep.py`), lemmas, 5-seed stability
+     (`diachrony_stability.py`); top-30 overlap 0.50 to 0.61, so only the top 3 to 5 are reproducible;
+     open: bootstrap over documents, lemma vote picks `tenże` for `ten`, `tedy`-type archaisms;
    - more than two slices on a real corpus (17th, 18th, 19th c.) and a per-genre control;
-   - lemmatised counts (Morfeusz 2), so `państwo` and `państwa` count together;
    - a provider with `supports_diachronic=True` once stable (it stays `False` today);
    - plug `Corpus` into `TextMining` and the diachrony work.
 

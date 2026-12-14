@@ -89,3 +89,33 @@
 | litwy | 685 | 0 | -8.61 | 248 | 8.2e-56 |
 | człowiek | 375 | 1828 | +2.28 | 246 | 1.8e-55 |
 | byli | 1614 | 309 | -2.38 | 245 | 2.7e-55 |
+
+## Update (night run 37): spelling, lemmas, 5 seeds
+
+Full tables: `scripts/demos/results/diachrony_stability_wolnelektury.md` (and `.html`).
+Same corpus, same settings, seeds 0 to 4, top list of 30. One run per variant, so the
+difference between the two variants is itself not tested for noise.
+
+| | before (raw text) | after (spelling rules) |
+|---|---|---|
+| mean Jaccard overlap of the per-seed top 30 lists | 0.50 | 0.61 |
+| stable words (in the top 30 in all 5 seeds) | 13 | 16 |
+| spelling variants in the frequency top 30 (tedy, potym, mię) | tedy, potym, mię | tedy |
+
+- 1069 paragraphs of the old slice and 689 of the new one were changed by the rules. The new
+  slice needed them too: `czem`, `przytem`, `takiem`, `jednem` (-em for -ym) are 1880-1925 spelling.
+- Stable under both: państwo, wielką, skoro, pisał, przyszło, pisze, także, naprzód, wolno,
+  państwa, rzekł, coś. `państwo` has mean rank 1.2 to 1.4 and a distance spread of 0.015 to 0.034, so
+  the earlier reading holds. Most of the others are common words (`skoro`, `także`, `coś`): a
+  change in how they are used (style, genre, direct speech in the novels) is as likely as a change of
+  meaning, and no genre control exists yet.
+- Lemmatised counts merge `państwo` and `państwa`. Morfeusz gives several readings per
+  form and the lemma is picked by a corpus vote, which is a heuristic: it picks `tenże`
+  for forms of `ten` and it is among the top old-slice words (8563 per million against 968). A lemma list is for ranking
+  candidates, not for reading as a final answer.
+- `tedy` stays at the top of the frequency list after normalisation: it is a lexical archaism
+  (a word that went out of use), not a spelling, so the rule for it is off by default.
+
+Verdict: the top 3 to 5 words are reproducible, the rest of the top 30 is not (overlap 0.61).
+`supports_diachronic` stays `False`: it is a capability of an NLP provider, no provider wraps
+this, and the result is not yet shown to be language change rather than genre or topic.

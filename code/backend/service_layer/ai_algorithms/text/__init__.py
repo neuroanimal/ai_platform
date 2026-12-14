@@ -12,11 +12,19 @@ from .pii import PIIDetector, PIIFinding
 from .web import WebText, extract_text, fetch_text
 from .english_sentiment import SentimentResult, sentiment, noun_phrases
 from .diachrony import Diachrony, split_by_period, WordChange, FrequencyChange
+from .diachrony_prep import normalise_spelling, lemmatise_texts, Lemmatizer
+from .diachrony_stability import stable_semantic_change, StabilityReport, StableWordChange
 from .corpora import (Corpus, Document, from_huggingface, from_wikipedia, from_folder,
                       from_sjp, SJP_SOURCES)
 
 __all__ = [
     'Diachrony',
+    'normalise_spelling',
+    'lemmatise_texts',
+    'Lemmatizer',
+    'stable_semantic_change',
+    'StabilityReport',
+    'StableWordChange',
     'split_by_period',
     'WordChange',
     'FrequencyChange',

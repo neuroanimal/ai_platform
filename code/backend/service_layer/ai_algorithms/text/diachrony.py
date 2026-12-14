@@ -11,7 +11,8 @@ Diachronic analysis, a first slice: how the use of words changes between time sl
   ``consecutive_change()`` does it for every pair of neighbouring slices. An optional
   trimmed refit (``trim_rounds``) drops badly fitting anchors; it is off by default.
 - ``Diachrony.frequency_change(a, b)``: relative frequency per million tokens in both
-  slices, log2 ratio (add-0.5 smoothed) and the log-likelihood (G2) test of a 2x2 table, with p-value.
+  slices, log2 ratio (add-0.5 smoothed) and the log-likelihood (G2) test of a 2x2 table,
+  with p-value.
 
 Limits, stated honestly: word2vec on small slices is noisy (a different seed moves
 distances), so the ranking is evidence to inspect, not a verdict; rare words are
@@ -110,13 +111,17 @@ class Diachrony:
         self.models: Dict[str, Any] = {}
         self.counts: Dict[str, Counter] = {}
 
-    def fit(self, slices: Dict[str, Sequence[str]]) -> "Diachrony":
-        """Train one word2vec model and one word count per slice (dict order = time order)."""
+    def fit(self, slices: Dict[str, Sequence[str]], train: bool = True) -> "Diachrony":
+        """Train one word2vec model and one word count per slice (dict order = time order).
+
+        ``train=False`` only counts (for frequency work on lemmatised texts, which is fast).
+        """
         self.labels = list(slices)
         for label, texts in slices.items():
-            self.models[label] = self._mining.train_word2vec(
-                texts, vector_size=self.vector_size, window=self.window,
-                min_count=self.min_count, epochs=self.epochs, seed=self.seed)
+            if train:
+                self.models[label] = self._mining.train_word2vec(
+                    texts, vector_size=self.vector_size, window=self.window,
+                    min_count=self.min_count, epochs=self.epochs, seed=self.seed)
             counter: Counter = Counter()
             for text in texts:
                 counter.update(self._mining._tokens([text])[0])  # pylint: disable=protected-access
