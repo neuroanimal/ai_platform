@@ -43,7 +43,7 @@ class ComputerVision:
     def sobel_filter(self, image: np.ndarray, direction: str = 'both') -> FilterResult:
         """Sobel edge detection filter"""
         if not OPENCV_AVAILABLE and not SKIMAGE_AVAILABLE:
-            raise ImportError("opencv-python or scikit-image required")
+            raise ImportError("opencv-python or scikit-image required (pip install opencv-python scikit-image)")
 
         if len(image.shape) == 3:
             image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY) if OPENCV_AVAILABLE else np.mean(image, axis=2)
@@ -74,7 +74,7 @@ class ComputerVision:
                    high_threshold: int = 150) -> FilterResult:
         """Canny edge detection"""
         if not OPENCV_AVAILABLE:
-            raise ImportError("opencv-python required")
+            raise ImportError("opencv-python required (pip install opencv-python)")
 
         if len(image.shape) == 3:
             image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
@@ -91,7 +91,7 @@ class ComputerVision:
                      cells_per_block: Tuple[int, int] = (2, 2)) -> FeatureResult:
         """Histogram of Oriented Gradients (HOG) features"""
         if not SKIMAGE_AVAILABLE:
-            raise ImportError("scikit-image required")
+            raise ImportError("scikit-image required (pip install scikit-image)")
 
         if len(image.shape) == 3:
             image = np.mean(image, axis=2)
@@ -116,7 +116,7 @@ class ComputerVision:
     def sift_features(self, image: np.ndarray) -> FeatureResult:
         """SIFT (Scale-Invariant Feature Transform) features"""
         if not OPENCV_AVAILABLE:
-            raise ImportError("opencv-python required")
+            raise ImportError("opencv-python required (pip install opencv-python)")
 
         if len(image.shape) == 3:
             image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
@@ -141,7 +141,7 @@ class ComputerVision:
     def surf_features(self, image: np.ndarray, hessian_threshold: int = 400) -> FeatureResult:
         """SURF (Speeded-Up Robust Features) features"""
         if not OPENCV_AVAILABLE:
-            raise ImportError("opencv-python required")
+            raise ImportError("opencv-python required (pip install opencv-python)")
 
         if len(image.shape) == 3:
             image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
@@ -166,7 +166,7 @@ class ComputerVision:
                          points: Optional[np.ndarray] = None) -> FlowResult:
         """Lucas-Kanade optical flow"""
         if not OPENCV_AVAILABLE:
-            raise ImportError("opencv-python required")
+            raise ImportError("opencv-python required (pip install opencv-python)")
 
         if len(prev_frame.shape) == 3:
             prev_gray = cv2.cvtColor(prev_frame, cv2.COLOR_BGR2GRAY)
@@ -213,7 +213,7 @@ class ComputerVision:
                                kernel_size: int = 5, kernel_shape: str = 'ellipse') -> FilterResult:
         """Morphological operations (opening, closing, erosion, dilation)"""
         if not OPENCV_AVAILABLE:
-            raise ImportError("opencv-python required")
+            raise ImportError("opencv-python required (pip install opencv-python)")
 
         # Create kernel
         if kernel_shape == 'ellipse':
@@ -253,7 +253,7 @@ class ComputerVision:
     def gaussian_blur(self, image: np.ndarray, kernel_size: int = 5, sigma: float = 1.0) -> FilterResult:
         """Gaussian blur filter"""
         if not OPENCV_AVAILABLE:
-            raise ImportError("opencv-python required")
+            raise ImportError("opencv-python required (pip install opencv-python)")
 
         blurred = cv2.GaussianBlur(image, (kernel_size, kernel_size), sigma)
 
@@ -265,7 +265,7 @@ class ComputerVision:
     def median_filter(self, image: np.ndarray, kernel_size: int = 5) -> FilterResult:
         """Median filter for noise reduction"""
         if not OPENCV_AVAILABLE:
-            raise ImportError("opencv-python required")
+            raise ImportError("opencv-python required (pip install opencv-python)")
 
         filtered = cv2.medianBlur(image, kernel_size)
 
@@ -277,7 +277,7 @@ class ComputerVision:
     def corner_detection(self, image: np.ndarray, method: str = 'harris', **kwargs) -> FeatureResult:
         """Corner detection (Harris, Shi-Tomasi)"""
         if not OPENCV_AVAILABLE:
-            raise ImportError("opencv-python required")
+            raise ImportError("opencv-python required (pip install opencv-python)")
 
         if len(image.shape) == 3:
             gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)

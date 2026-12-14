@@ -11,7 +11,7 @@ trains a minimal model on the texts it is given: ``WhitespaceTokenizer`` ->
 # pylint: disable=import-outside-toplevel,invalid-name,too-many-locals
 import tempfile
 from dataclasses import dataclass, field
-from typing import Dict, List, Sequence
+from typing import Dict, List, Optional, Sequence
 
 from .._optional import require
 
@@ -26,7 +26,11 @@ class AllenNLPPrediction:
 class AllenNLPTextClassifier:
     """Train and use a bag-of-embeddings text classifier built from AllenNLP components."""
 
-    def __init__(self, embedding_dim: int = 16, epochs: int = 30, seed: int = 0):
+    def __init__(self, embedding_dim: int = 16, epochs: int = 30, seed: int = 0,
+                 random_state: Optional[int] = None):
+        # ``random_state`` is the common name for ``seed`` and wins when given.
+        if random_state is not None:
+            seed = random_state
         self.embedding_dim = embedding_dim
         self.epochs = epochs
         self.seed = seed

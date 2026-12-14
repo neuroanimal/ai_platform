@@ -28,7 +28,11 @@ class ToyDDPM:
 
     def __init__(self, n_steps: int = 100, hidden: int = 128, beta_start: float = 1e-4,
                  beta_end: float = 0.02, lr: float = 1e-3, epochs: int = 2000,
-                 batch_size: int = 256, seed: int = 0):
+                 batch_size: int = 256, seed: int = 0,
+                 random_state: Optional[int] = None):
+        # ``random_state`` is the common name for ``seed`` and wins when given.
+        if random_state is not None:
+            seed = random_state
         self.n_steps = n_steps
         self.hidden = hidden
         self.beta_start = beta_start
@@ -88,8 +92,20 @@ class ToyDDPM:
             self.loss_history_.append(loss.item())
         return self
 
-    def sample(self, n_samples: int, seed: Optional[int] = None) -> np.ndarray:
-        """Draw samples by running the learned reverse process from Gaussian noise."""
+    def sample(self, n_samples: int, seed: Optional[int] = None,
+               random_state: Optional[int] = None) -> np.ndarray:
+        """Draw samples by running the learned reverse process from Gaussian noise.
+
+        Args:
+            n_samples: number of rows to draw.
+            seed: generator seed; defaults to the one given at construction.
+            random_state: same as ``seed`` (common name); wins when given.
+
+        Returns:
+            Array of shape (n_samples, n_features).
+        """
+        if random_state is not None:
+            seed = random_state
         if self._net is None:
             raise RuntimeError("Model not trained")
         torch = require("torch")

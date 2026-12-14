@@ -211,11 +211,22 @@ def clip(images: Sequence[str], labels: Optional[Sequence[str]] = None,
                                      for h in hits]}
 
 
-def simclr(X: Any, epochs: int = 10, embedding: int = 16, seed: int = 0) -> Dict[str, Any]:
+def simclr(X: Any, epochs: int = 10, embedding: int = 16, seed: int = 0,
+           random_state: Optional[int] = None) -> Dict[str, Any]:
     """Contrastive pre-training (SimCLR) on unlabelled images; returns loss and embeddings.
 
-    ``X`` is (N, H, W) or (N, C, H, W) as nested lists. Needs torch.
+    Args:
+        X: (N, H, W) or (N, C, H, W) as nested lists.
+        epochs: training epochs.
+        embedding: embedding size.
+        seed: random seed (older name).
+        random_state: same as ``seed``, the name used by the other modules; wins when given.
+
+    Returns:
+        ``{"loss_history": [...], "embeddings": [[...]]}``. Needs torch.
     """
+    if random_state is not None:
+        seed = random_state
     from .deep_learning import SimCLR  # pylint: disable=import-outside-toplevel
     import numpy as np  # pylint: disable=import-outside-toplevel
     data = np.asarray(load_json(X), dtype=np.float32)

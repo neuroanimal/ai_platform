@@ -47,7 +47,7 @@ class UnsupervisedLearning:
     def kmeans(self, data: np.ndarray, n_clusters: int = 3, **kwargs) -> ClusterResult:
         """K-means clustering"""
         if not SKLEARN_AVAILABLE:
-            raise ImportError("scikit-learn required")
+            raise ImportError("scikit-learn required (pip install scikit-learn)")
 
         model = KMeans(n_clusters=n_clusters, **kwargs)
         labels = model.fit_predict(data)
@@ -61,7 +61,7 @@ class UnsupervisedLearning:
     def dbscan(self, data: np.ndarray, eps: float = 0.5, min_samples: int = 5, **kwargs) -> ClusterResult:
         """DBSCAN clustering"""
         if not SKLEARN_AVAILABLE:
-            raise ImportError("scikit-learn required")
+            raise ImportError("scikit-learn required (pip install scikit-learn)")
 
         model = DBSCAN(eps=eps, min_samples=min_samples, **kwargs)
         labels = model.fit_predict(data)
@@ -74,7 +74,7 @@ class UnsupervisedLearning:
     def hierarchical(self, data: np.ndarray, n_clusters: int = 3, linkage: str = 'ward', **kwargs) -> ClusterResult:
         """Hierarchical clustering"""
         if not SKLEARN_AVAILABLE:
-            raise ImportError("scikit-learn required")
+            raise ImportError("scikit-learn required (pip install scikit-learn)")
 
         model = AgglomerativeClustering(n_clusters=n_clusters, linkage=linkage, **kwargs)
         labels = model.fit_predict(data)
@@ -87,7 +87,7 @@ class UnsupervisedLearning:
     def pca(self, data: np.ndarray, n_components: Optional[int] = None, **kwargs) -> DimensionReductionResult:
         """Principal Component Analysis"""
         if not SKLEARN_AVAILABLE:
-            raise ImportError("scikit-learn required")
+            raise ImportError("scikit-learn required (pip install scikit-learn)")
 
         model = PCA(n_components=n_components, **kwargs)
         transformed = model.fit_transform(data)
@@ -101,7 +101,7 @@ class UnsupervisedLearning:
     def ica(self, data: np.ndarray, n_components: Optional[int] = None, **kwargs) -> DimensionReductionResult:
         """Independent Component Analysis"""
         if not SKLEARN_AVAILABLE:
-            raise ImportError("scikit-learn required")
+            raise ImportError("scikit-learn required (pip install scikit-learn)")
 
         model = FastICA(n_components=n_components, **kwargs)
         transformed = model.fit_transform(data)
@@ -130,7 +130,7 @@ class UnsupervisedLearning:
                 singular_values=s[:k]
             )
         if not SKLEARN_AVAILABLE:
-            raise ImportError("scikit-learn required")
+            raise ImportError("scikit-learn required (pip install scikit-learn)")
 
         k = n_components if n_components is not None else max(1, min(data.shape) - 1)
         model = TruncatedSVD(n_components=k, **kwargs)
@@ -152,7 +152,7 @@ class UnsupervisedLearning:
         MiniBatchDictionaryLearning for larger datasets.
         """
         if not SKLEARN_AVAILABLE:
-            raise ImportError("scikit-learn required")
+            raise ImportError("scikit-learn required (pip install scikit-learn)")
 
         cls = MiniBatchDictionaryLearning if mini_batch else DictionaryLearning
         model = cls(n_components=n_components, alpha=alpha, **kwargs)
@@ -173,7 +173,7 @@ class UnsupervisedLearning:
         or ``ltsa``; ``hessian`` needs ``n_neighbors > n_components * (n_components + 3) / 2``.
         """
         if not SKLEARN_AVAILABLE:
-            raise ImportError("scikit-learn required")
+            raise ImportError("scikit-learn required (pip install scikit-learn)")
 
         model = LocallyLinearEmbedding(n_components=n_components, n_neighbors=n_neighbors,
                                        method=method, **kwargs)
@@ -192,7 +192,7 @@ class UnsupervisedLearning:
         ``transform`` for new points. ``perplexity`` must be below ``n_samples``.
         """
         if not SKLEARN_AVAILABLE:
-            raise ImportError("scikit-learn required")
+            raise ImportError("scikit-learn required (pip install scikit-learn)")
         from sklearn.manifold import TSNE  # pylint: disable=import-outside-toplevel
 
         model = TSNE(n_components=n_components, perplexity=min(perplexity, len(data) - 1),
@@ -228,7 +228,7 @@ class UnsupervisedLearning:
     def autoencoder(self, data: np.ndarray, encoding_dim: int = 32, epochs: int = 50) -> DimensionReductionResult:
         """Simple autoencoder for dimensionality reduction"""
         if not TF_AVAILABLE:
-            raise ImportError("tensorflow required")
+            raise ImportError("tensorflow required (pip install tensorflow)")
         tf = require("tensorflow")
 
         input_dim = data.shape[1]

@@ -44,7 +44,7 @@ def test_sklearn_methods_work_without_tensorflow():
             ae = str(exc)
         print(u.SKLEARN_AVAILABLE, u.TF_AVAILABLE, all(ok), ae)
     """)
-    assert out == "True False True tensorflow required"
+    assert out == "True False True tensorflow required (pip install tensorflow)"
 
 
 def test_build_dag_works_without_pgmpy():
@@ -61,7 +61,7 @@ def test_build_dag_works_without_pgmpy():
             scm = str(exc)
         print(e.NETWORKX_AVAILABLE, e.PGMPY_AVAILABLE, e.CAUSAL_AVAILABLE, dag.edges, scm)
     """)
-    assert out == "True False False [('a', 'b')] pgmpy required"
+    assert out == "True False False [('a', 'b')] pgmpy required (pip install pgmpy)"
 
 
 def test_import_ai_algorithms_is_lazy_and_silent():

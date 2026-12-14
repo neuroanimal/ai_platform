@@ -50,7 +50,7 @@ class ExplainableAI:
                         feature_names: Optional[List[str]] = None) -> ExplanationResult:
         """SHAP (SHapley Additive exPlanations) model explanation"""
         if not SHAP_AVAILABLE:
-            raise ImportError("shap required")
+            raise ImportError("shap required (pip install shap)")
         shap = require("shap")
 
         # Choose appropriate explainer
@@ -82,7 +82,7 @@ class ExplainableAI:
                         mode: str = 'classification') -> ExplanationResult:
         """LIME (Local Interpretable Model-agnostic Explanations)"""
         if not LIME_AVAILABLE:
-            raise ImportError("lime required")
+            raise ImportError("lime required (pip install lime)")
         lime_tabular_explainer = require("lime.lime_tabular").LimeTabularExplainer
 
         explainer = lime_tabular_explainer(
@@ -116,7 +116,7 @@ class ExplainableAI:
                           max_depth: int = 5) -> RuleResult:
         """Extract rules from decision tree"""
         if not SKLEARN_AVAILABLE:
-            raise ImportError("scikit-learn required")
+            raise ImportError("scikit-learn required (pip install scikit-learn)")
         sk_tree = require("sklearn.tree", "scikit-learn")
         decision_tree_classifier, export_text = sk_tree.DecisionTreeClassifier, sk_tree.export_text
 
@@ -147,7 +147,7 @@ class ExplainableAI:
                            n_estimators: int = 10) -> RuleResult:
         """Extract rules from random forest"""
         if not SKLEARN_AVAILABLE:
-            raise ImportError("scikit-learn required")
+            raise ImportError("scikit-learn required (pip install scikit-learn)")
         export_text = require("sklearn.tree", "scikit-learn").export_text
         sk_ensemble = require("sklearn.ensemble", "scikit-learn")
         random_forest_classifier = sk_ensemble.RandomForestClassifier
@@ -174,7 +174,7 @@ class ExplainableAI:
                            alpha: float = 0.05) -> CausalResult:
         """PC algorithm for causal discovery"""
         if not CAUSAL_AVAILABLE:
-            raise ImportError("pgmpy and networkx required")
+            raise ImportError("pgmpy and networkx required (pip install pgmpy networkx)")
         # pgmpy.estimators.PC is deprecated (FutureWarning, removal in pgmpy 1.3);
         # pgmpy.causal_discovery.PC is the current API: parameters go to the
         # constructor and the graph is read from causal_graph_ after fit().
@@ -200,7 +200,7 @@ class ExplainableAI:
                   causal_structure: List[Tuple[str, str]]) -> CausalResult:
         """Build Structural Causal Model (SCM)"""
         if not PGMPY_AVAILABLE:
-            raise ImportError("pgmpy required")
+            raise ImportError("pgmpy required (pip install pgmpy)")
         # BayesianNetwork was removed from pgmpy (it raises ImportError);
         # DiscreteBayesianNetwork is its replacement.
         bayesian_network = require("pgmpy.models").DiscreteBayesianNetwork
@@ -228,7 +228,7 @@ class ExplainableAI:
     def build_dag(self, adjacency_matrix: np.ndarray, feature_names: List[str]) -> CausalResult:
         """Build Directed Acyclic Graph (DAG)"""
         if not NETWORKX_AVAILABLE:
-            raise ImportError("networkx required")
+            raise ImportError("networkx required (pip install networkx)")
         nx = require("networkx")
 
         # Create directed graph

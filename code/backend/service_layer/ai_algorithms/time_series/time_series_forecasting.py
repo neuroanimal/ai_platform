@@ -38,7 +38,7 @@ class TimeSeriesForecasting:
     def prophet(self, data: pd.DataFrame, periods: int = 30, **kwargs) -> ForecastResult:
         """Facebook Prophet forecasting"""
         if not PROPHET_AVAILABLE:
-            raise ImportError("prophet required")
+            raise ImportError("prophet required (pip install prophet)")
 
         # Ensure proper column names
         if 'ds' not in data.columns or 'y' not in data.columns:
@@ -59,7 +59,7 @@ class TimeSeriesForecasting:
     def arima(self, data: np.ndarray, order: Tuple[int, int, int] = (1, 1, 1), steps: int = 30) -> ForecastResult:
         """ARIMA forecasting"""
         if not STATSMODELS_AVAILABLE:
-            raise ImportError("statsmodels required")
+            raise ImportError("statsmodels required (pip install statsmodels)")
 
         model = ARIMA(data, order=order)
         fitted = model.fit()
@@ -77,7 +77,7 @@ class TimeSeriesForecasting:
                seasonal_order: Tuple[int, int, int, int] = (1, 1, 1, 12), steps: int = 30) -> ForecastResult:
         """SARIMA forecasting"""
         if not STATSMODELS_AVAILABLE:
-            raise ImportError("statsmodels required")
+            raise ImportError("statsmodels required (pip install statsmodels)")
 
         model = SARIMAX(data, order=order, seasonal_order=seasonal_order)
         fitted = model.fit(disp=False)
@@ -94,7 +94,7 @@ class TimeSeriesForecasting:
     def lstm(self, data: np.ndarray, lookback: int = 60, steps: int = 30, epochs: int = 50) -> ForecastResult:
         """LSTM forecasting"""
         if not TF_AVAILABLE:
-            raise ImportError("tensorflow required")
+            raise ImportError("tensorflow required (pip install tensorflow)")
         tf = require("tensorflow")
 
         # Prepare data
@@ -128,7 +128,7 @@ class TimeSeriesForecasting:
                            d_model: int = 64, epochs: int = 50) -> ForecastResult:
         """Temporal Transformer forecasting"""
         if not TF_AVAILABLE:
-            raise ImportError("tensorflow required")
+            raise ImportError("tensorflow required (pip install tensorflow)")
         tf = require("tensorflow")
 
         # Prepare data

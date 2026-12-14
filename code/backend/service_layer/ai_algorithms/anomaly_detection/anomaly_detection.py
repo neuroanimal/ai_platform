@@ -63,7 +63,7 @@ class AnomalyDetection:
     ) -> AnomalyResult:
         """Isolation Forest anomaly detection"""
         if not SKLEARN_AVAILABLE:
-            raise ImportError("scikit-learn required")
+            raise ImportError("scikit-learn required (pip install scikit-learn)")
 
         model = IsolationForest(contamination=contamination, random_state=42, **kwargs)
         anomaly_labels = model.fit_predict(data)
@@ -82,7 +82,7 @@ class AnomalyDetection:
     ) -> AnomalyResult:
         """One-Class SVM anomaly detection"""
         if not SKLEARN_AVAILABLE:
-            raise ImportError("scikit-learn required")
+            raise ImportError("scikit-learn required (pip install scikit-learn)")
 
         model = OneClassSVM(nu=nu, kernel=kernel, **kwargs)
         anomaly_labels = model.fit_predict(data)
