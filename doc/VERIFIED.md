@@ -10,7 +10,7 @@ without the Back-End pins; see `PYTHON_VERSIONS.md`.
 - not verified / not working: not installed, no key, or known to fail
 - unknown: not established
 
-Rows: verified live 53, fakes only 8, not verified / not working 6, unknown 13.
+Rows: verified live 54, fakes only 8, not verified / not working 6, unknown 13.
 
 
 ## ML adapters
@@ -110,6 +110,7 @@ Rows: verified live 53, fakes only 8, not verified / not working 6, unknown 13.
 
 | Item | Status | Date | Venv | Evidence and limits |
 |---|---|---|---|---|
+| Ray adapter (map, grid sweep, Ray Tune sweep) | verified live | 2026-12-14 | .venv.ai313 | night run 46: local Ray 2.61.0 in a subprocess, 4 CPUs, no dashboard |
 | Data quality checker (pandas), text web (extract_text) | verified live | 2026-12-13 | .venv.ai313 | night run 18, offline tests; fetch_text was not run against a real site |
 
 ## Visualization

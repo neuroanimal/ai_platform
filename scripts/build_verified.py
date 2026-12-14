@@ -103,6 +103,8 @@ ROWS = [
     ("Supervised", "smac_search (SMAC3 2.4.1)", "live", "2026-12-14", FREE, "night run 45: SVM, 10 trials"),
     ("Serving", "BentoML 1.4.40 service (SVM classifier)", "live", "2026-12-14", FREE,
      "night run 45: served on 127.0.0.1, called over HTTP, stopped"),
+    ("Data engines", "Ray adapter (map, grid sweep, Ray Tune sweep)", "live", "2026-12-14", VENV,
+     "night run 46: local Ray 2.61.0 in a subprocess, 4 CPUs, no dashboard"),
     ("Data engines", "Data quality checker (pandas), text web (extract_text)", "live", "2026-12-13", VENV,
      "night run 18, offline tests; fetch_text was not run against a real site"),
     # ---- Visualization ---------------------------------------------------

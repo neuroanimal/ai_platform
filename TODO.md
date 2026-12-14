@@ -17,9 +17,7 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
    The test set is easy (embedding also 20/20): build a harder one before ranking the methods.
 
 1. **Free venv follow-ups** (night runs 21, 23, 39): done for `pycaret` and `datapane` in
-   `.venv.ai311` (night run 39). Open: `auto-sklearn` needs scikit-learn 0.24 and so Python 3.9
-   (`uv python install 3.9`, another venv, about 100 MB of interpreter); its `automl.py` backend stays
-   unverified until then. `.venv.ai311` has no seaborn: its Seaborn tests skip. Datapane pages load JS from `datapane-cdn.com`: check once that it is still served.
+   `.venv.ai311` (night run 39). Open: `.venv.ai311` has no seaborn: its Seaborn tests skip. [x] `auto-sklearn` done in night run 44 (`.venv.ai39`, Python 3.9.25); Polyglot NER/transliteration models and AllenNLP pretrained predictors stay unverified (model server returns 403). Datapane pages load JS from `datapane-cdn.com`: check once that it is still served.
 1b. Open after night run 45: `ty`/`pyrefly` were not re-run on the new `smac_search`, `_fit_tabpfn`, `bento/`; TabPFN v2.5+ is gated (browser licence) and not used; Bento service is not containerised (`bentoml build`/`containerize` not tried).
 2. [x] **Static-check findings in ai_algorithms**: done in night run 33 (ruff 0, ty 0, pyrefly 0; see
    `scripts/night_run/results/33_static_checks.md`).
@@ -37,20 +35,20 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
 
 ### Decisions needed (Greg)
 
-- **Prefect 3 and Soda Core** (night run 18): Prefect 3.x needs `fastapi>=0.139,<0.151` or
-  `>=0.165` (BE pins 0.136.3) and early 3.0 needs `click<8.2`; `soda-core` is
-  `ResolutionImpossible`. Prefect 1.4.1 is installed instead (works locally, legacy). Move
-  `PrefectFlowAdapter` to Prefect 3 in `.venv.ai-free`?
-- **BentoML and Ray** (night run 19): only BentoML 0.5.3 resolves under the pins (find which
-  pin blocks 1.x); `ray` 2.61.0 would install cleanly. Wanted at all?
-- **Paid LLM APIs** (night run 26): OpenAI, Anthropic, DeepSeek and Mistral keys are valid
-  but fail on billing (no credits or subscription); xAI key is not an xAI key; Qwen, Together
-  and Azure were skipped by Greg. LangSmith EU needs
-  `LANGSMITH_ENDPOINT=https://eu.api.smith.langchain.com`. Top up, or leave these adapters
-  verified with fakes only?
-- **Polish NLI default**: make `MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7`
-  the default (20/20 against 16/20, 26 s against 0.7 s per 20 sentences on CPU)?
-  `joeddav/xlm-roberta-large-xnli` (2.2 GB) was not downloaded (metered network).
+- **Decided 2026-12-14 (Greg):** paid LLM APIs (OpenAI, Anthropic, DeepSeek, Mistral, xAI, Qwen, Together,
+  Azure) stay verified with fakes only; no top-up. Keys are only checked through the free metadata endpoints
+  (`api_keys_cli`). LangSmith EU needs `LANGSMITH_ENDPOINT=https://eu.api.smith.langchain.com`.
+- **Done (night runs 45, 46, 47):** Prefect 3.9.8 in `.venv.ai-free` (the adapter handles 1.x and 3.x; `soda-core`
+  stays `ResolutionImpossible`); BentoML 1.4.40 in `.venv.ai-free`; Ray 2.61.0 in `.venv.ai313` (`RayAdapter`);
+  mDeBERTa is the default NLI model (ONNX fp32 recommended over int8).
+
+### Diachrony - continue later
+
+Kept for later (Greg, 2026-12-14); nothing of this is being done now.
+- Corpora used so far: Wolne Lektury, three epochs (17th, 18th, 19th century) used as a proxy for dates,
+  about 2.3 MB of text per slice, about 15 MB of texts in all; the 17th century has only 5 prose books.
+- Next options: (1) Polona OCR texts with real dates; (2) NKJP-based or Hugging Face Polish corpora that carry
+  dates; (3) Wikisource sorted by century; (4) contextual embeddings instead of word2vec.
 
 ## Open points by area
 
