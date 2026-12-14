@@ -1,9 +1,13 @@
 """
 Explainable AI & Governance Algorithms - Minimal API wrappers
 """
-import numpy as np
-from typing import Dict, Any, Optional, List, Tuple
+# X / G follow the scikit-learn and networkx naming conventions; the dataclasses
+# are plain result containers and the wrappers are deliberately thin.
+# pylint: disable=invalid-name,missing-class-docstring
 from dataclasses import dataclass
+from typing import Dict, Any, Optional, List, Tuple
+
+import numpy as np
 
 from .._optional import installed, require
 
@@ -52,10 +56,10 @@ class ExplainableAI:
         # Choose appropriate explainer
         try:
             explainer = shap.TreeExplainer(model)
-        except:
+        except Exception:  # pylint: disable=broad-exception-caught
             try:
                 explainer = shap.LinearExplainer(model, X_train)
-            except:
+            except Exception:  # pylint: disable=broad-exception-caught
                 explainer = shap.KernelExplainer(model.predict, X_train[:100])
 
         shap_values = explainer.shap_values(X_test)
@@ -78,9 +82,9 @@ class ExplainableAI:
         """LIME (Local Interpretable Model-agnostic Explanations)"""
         if not LIME_AVAILABLE:
             raise ImportError("lime required")
-        LimeTabularExplainer = require("lime.lime_tabular").LimeTabularExplainer
+        lime_tabular_explainer = require("lime.lime_tabular").LimeTabularExplainer
 
-        explainer = LimeTabularExplainer(
+        explainer = lime_tabular_explainer(
             X_train,
             feature_names=feature_names,
             mode=mode
@@ -93,11 +97,11 @@ class ExplainableAI:
             num_features=len(feature_names) if feature_names else X_test.shape[1]
         )
 
-        # Extract feature importance
+        # Extract feature importance. as_list() labels each weight with a
+        # condition such as "a > 0.68", not with a feature name, so the
+        # feature index is taken from as_map() (label -> [(index, weight)]).
         feature_importance = np.zeros(X_test.shape[1])
-        for idx, importance in explanation.as_list():
-            if isinstance(idx, str) and feature_names:
-                idx = feature_names.index(idx)
+        for idx, importance in next(iter(explanation.as_map().values())):
             feature_importance[idx] = importance
 
         return ExplanationResult(
@@ -112,10 +116,10 @@ class ExplainableAI:
         if not SKLEARN_AVAILABLE:
             raise ImportError("scikit-learn required")
         sk_tree = require("sklearn.tree", "scikit-learn")
-        DecisionTreeClassifier, export_text = sk_tree.DecisionTreeClassifier, sk_tree.export_text
+        decision_tree_classifier, export_text = sk_tree.DecisionTreeClassifier, sk_tree.export_text
 
         # Train decision tree
-        tree = DecisionTreeClassifier(max_depth=max_depth, random_state=42)
+        tree = decision_tree_classifier(max_depth=max_depth, random_state=42)
         tree.fit(X, y)
 
         # Extract rules as text
@@ -137,15 +141,17 @@ class ExplainableAI:
         )
 
     def extract_forest_rules(self, X: np.ndarray, y: np.ndarray,
-                           feature_names: Optional[List[str]] = None, n_estimators: int = 10) -> RuleResult:
+                           feature_names: Optional[List[str]] = None,
+                           n_estimators: int = 10) -> RuleResult:
         """Extract rules from random forest"""
         if not SKLEARN_AVAILABLE:
             raise ImportError("scikit-learn required")
         export_text = require("sklearn.tree", "scikit-learn").export_text
-        RandomForestClassifier = require("sklearn.ensemble", "scikit-learn").RandomForestClassifier
+        sk_ensemble = require("sklearn.ensemble", "scikit-learn")
+        random_forest_classifier = sk_ensemble.RandomForestClassifier
 
         # Train random forest
-        forest = RandomForestClassifier(n_estimators=n_estimators, max_depth=5, random_state=42)
+        forest = random_forest_classifier(n_estimators=n_estimators, max_depth=5, random_state=42)
         forest.fit(X, y)
 
         # Extract rules from each tree
@@ -167,16 +173,18 @@ class ExplainableAI:
         """PC algorithm for causal discovery"""
         if not CAUSAL_AVAILABLE:
             raise ImportError("pgmpy and networkx required")
-        PC = require("pgmpy.estimators").PC
-
-        import pandas as pd
+        # pgmpy.estimators.PC is deprecated (FutureWarning, removal in pgmpy 1.3);
+        # pgmpy.causal_discovery.PC is the current API: parameters go to the
+        # constructor and the graph is read from causal_graph_ after fit().
+        pc_algorithm = require("pgmpy.causal_discovery").PC
+        pd = require("pandas")
 
         # Convert to DataFrame
         df = pd.DataFrame(data, columns=feature_names)
 
         # Apply PC algorithm
-        pc = PC(data=df)
-        estimated_model = pc.estimate(significance_level=alpha)
+        pc = pc_algorithm(significance_level=alpha, show_progress=False)
+        estimated_model = pc.fit(df).causal_graph_
 
         # Extract edges
         edges = list(estimated_model.edges())
@@ -191,13 +199,15 @@ class ExplainableAI:
         """Build Structural Causal Model (SCM)"""
         if not PGMPY_AVAILABLE:
             raise ImportError("pgmpy required")
-        BayesianNetwork = require("pgmpy.models").BayesianNetwork
+        # BayesianNetwork was removed from pgmpy (it raises ImportError);
+        # DiscreteBayesianNetwork is its replacement.
+        bayesian_network = require("pgmpy.models").DiscreteBayesianNetwork
+        pd = require("pandas")
 
         # Create Bayesian Network with given structure
-        model = BayesianNetwork(causal_structure)
+        model = bayesian_network(causal_structure)
 
         # Estimate parameters (simplified)
-        import pandas as pd
         df = pd.DataFrame(data, columns=feature_names)
 
         # Calculate simple causal effects (correlation-based approximation)
@@ -248,12 +258,12 @@ class ExplainableAI:
 
         if method == 'integrated_gradients':
             return self._integrated_gradients(model, X, baseline)
-        elif method == 'gradient':
+        if method == 'gradient':
             return self._gradient_attribution(model, X)
-        else:
-            raise ValueError(f"Unknown attribution method: {method}")
+        raise ValueError(f"Unknown attribution method: {method}")
 
-    def _integrated_gradients(self, model, X: np.ndarray, baseline: Optional[np.ndarray] = None) -> ExplanationResult:
+    def _integrated_gradients(self, model, X: np.ndarray,
+                              baseline: Optional[np.ndarray] = None) -> ExplanationResult:
         """Integrated Gradients attribution (simplified)"""
         if baseline is None:
             baseline = np.zeros_like(X[0])
@@ -281,7 +291,7 @@ class ExplainableAI:
                         pred_plus = model.predict([x_plus])[0]
                         pred_minus = model.predict([x_minus])[0]
                         grad[i] = (pred_plus - pred_minus) / (2 * epsilon)
-                    except:
+                    except Exception:  # pylint: disable=broad-exception-caught
                         grad[i] = 0
 
                 path_attributions.append(grad)
@@ -313,7 +323,7 @@ class ExplainableAI:
                     pred_plus = model.predict([x_plus])[0]
                     pred_minus = model.predict([x_minus])[0]
                     grad[i] = (pred_plus - pred_minus) / (2 * epsilon)
-                except:
+                except Exception:  # pylint: disable=broad-exception-caught
                     grad[i] = 0
 
             attributions.append(grad)
