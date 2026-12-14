@@ -78,7 +78,8 @@ class ExplainableAI:
         )
 
     def lime_explanation(self, model, X_train: np.ndarray, X_test: np.ndarray,
-                        feature_names: Optional[List[str]] = None, mode: str = 'classification') -> ExplanationResult:
+                        feature_names: Optional[List[str]] = None,
+                        mode: str = 'classification') -> ExplanationResult:
         """LIME (Local Interpretable Model-agnostic Explanations)"""
         if not LIME_AVAILABLE:
             raise ImportError("lime required")
@@ -111,7 +112,8 @@ class ExplainableAI:
         )
 
     def extract_tree_rules(self, X: np.ndarray, y: np.ndarray,
-                          feature_names: Optional[List[str]] = None, max_depth: int = 5) -> RuleResult:
+                          feature_names: Optional[List[str]] = None,
+                          max_depth: int = 5) -> RuleResult:
         """Extract rules from decision tree"""
         if not SKLEARN_AVAILABLE:
             raise ImportError("scikit-learn required")
