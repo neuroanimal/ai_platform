@@ -218,3 +218,6 @@ config/test_env/configuration/
 
 # Benchmark working directory; curated results are copied to doc/report/benchmarks/.
 config/test_env/results/
+
+# Langroid chat logs written to the working directory by tests
+/logs/
