@@ -11,6 +11,11 @@ Usage::
 
     python -m ai_platform.backend.ui_layer.cli.api_keys_cli          # all set keys
     python -m ai_platform.backend.ui_layer.cli.api_keys_cli OPENAI_API_KEY XAI_API_KEY
+    python -m ai_platform.backend.ui_layer.cli.api_keys_cli --live GEMINI_API_KEY   # BILLED
+
+``--live`` (opt-in, never the default) makes exactly ONE minimal completion per
+provider (prompt "Say OK", at most 3 output tokens) and tells "no credits"
+(billing) apart from a bad key (auth) and a retired model id.
 """
 import argparse
 import base64
@@ -107,17 +112,117 @@ def _check_langfuse(timeout: float) -> Dict[str, object]:
     return {"name": "LANGFUSE", "status": status, "ok": 200 <= status < 300, "note": note}
 
 
+#: variable -> (completion url, style, default model). Models can be overridden with
+#: the environment variable ``AIP_LIVE_MODEL_<NAME>`` (e.g. AIP_LIVE_MODEL_OPENAI_API_KEY).
+LIVE: Dict[str, Tuple[str, str, str]] = {
+    "OPENAI_API_KEY": ("https://api.openai.com/v1/chat/completions", "openai", "gpt-4o-mini"),
+    "ANTHROPIC_API_KEY": ("https://api.anthropic.com/v1/messages", "anthropic",
+                          "claude-3-5-haiku-latest"),
+    "GEMINI_API_KEY": ("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+                       "openai", "gemini-3.5-flash-lite"),
+    "DEEPSEEK_API_KEY": ("https://api.deepseek.com/chat/completions", "openai", "deepseek-chat"),
+    "MISTRAL_API_KEY": ("https://api.mistral.ai/v1/chat/completions", "openai",
+                        "mistral-small-latest"),
+    "CO_API_KEY": ("https://api.cohere.com/v2/chat", "cohere", "command-r7b-12-2024"),
+    "XAI_API_KEY": ("https://api.x.ai/v1/chat/completions", "openai", "grok-3-mini"),
+    "TOGETHER_API_KEY": ("https://api.together.xyz/v1/chat/completions", "openai",
+                         "meta-llama/Llama-3.2-3B-Instruct-Turbo"),
+    "DASHSCOPE_API_KEY": ("https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions",
+                          "openai", "qwen-turbo"),
+}
+
+_BILLING_WORDS = ("credit", "balance", "billing", "quota", "insufficient", "subscription",
+                  "payment", "exceeded your current")
+
+
+def classify_live(status: int, note: str) -> str:
+    """Verdict of a completion: ok, no credits, auth, model not found, rate limit, error.
+
+    Billing is told apart from auth: 402 is always billing; 400/403/429 are billing when the
+    message talks about credit, balance, quota or a subscription (an OpenAI 429 "no credits"
+    is not a rate limit); 401 and the other 403 are auth; 404 is a retired or unknown model.
+    """
+    text = note.lower()
+    billing = any(word in text for word in _BILLING_WORDS)
+    if 200 <= status < 300:
+        return "ok"
+    if status == 402 or (status in (400, 403, 429) and billing):
+        return "no credits"
+    if status in (401, 403):
+        return "auth"
+    if status == 404:
+        return "model not found"
+    if status == 429:
+        return "rate limit"
+    return "connection error" if status == 0 else "error"
+
+
+def _post(url: str, headers: Dict[str, str], body: Dict[str, object],
+          timeout: float) -> Tuple[int, str]:
+    """POST a JSON body; HTTP status and a short error message (never the answer)."""
+    request = urllib.request.Request(
+        url, data=json.dumps(body).encode(), method="POST",
+        headers={**headers, "Content-Type": "application/json", "User-Agent": "ai-platform/0"})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            response.read(65536)
+            return response.status, ""
+    except urllib.error.HTTPError as exc:
+        raw = exc.read(2000).decode("utf-8", "replace")
+        try:
+            detail = json.loads(raw)
+            detail = detail.get("error", detail) if isinstance(detail, dict) else detail
+            detail = detail.get("message", detail) if isinstance(detail, dict) else detail
+        except ValueError:
+            detail = raw
+        return exc.code, str(detail)[:160]
+    except (urllib.error.URLError, OSError) as exc:
+        return 0, str(exc)[:160]
+
+
+def check_live(name: str, timeout: float = 30.0) -> Dict[str, object]:
+    """One billed completion ("Say OK", 3 tokens) of one provider; see ``classify_live``."""
+    key = os.environ.get(name, "").strip()
+    if name not in LIVE:
+        return {"name": name, "status": None, "ok": False, "note": "no live check defined",
+                "verdict": "skipped"}
+    if not key:
+        return {"name": name, "status": None, "ok": False, "note": "not set",
+                "verdict": "skipped"}
+    url, style, default_model = LIVE[name]
+    model = os.environ.get(f"AIP_LIVE_MODEL_{name}", default_model)
+    body: Dict[str, object] = {"model": model,
+                               "messages": [{"role": "user", "content": "Say OK"}],
+                               "max_tokens": 3}
+    headers = _headers("anthropic" if style == "anthropic" else "bearer", key)
+    status, note = _post(url, headers, body, timeout)
+    verdict = classify_live(status, note)
+    return {"name": name, "status": status, "ok": verdict == "ok", "verdict": verdict,
+            "note": note or model}
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     """Check the requested (or all set) keys; exit 1 if any set key fails."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n", maxsplit=1)[0])
     parser.add_argument("names", nargs="*", help="variables to check (default: all set)")
+    parser.add_argument("--live", action="store_true",
+                        help="BILLED: one minimal completion per provider (opt-in)")
     parser.add_argument("--json", action="store_true", help="machine-readable output")
     args = parser.parse_args(argv)
     load_env()
     names = args.names or [n for n in CHECKS if has_key(n)]
     if not args.names and has_key("LANGFUSE_SECRET_KEY"):
         names.append("LANGFUSE")
-    results = [check(n) for n in names]
+    if args.live:
+        results = [check_live(n) for n in names]
+        if not args.json:
+            for r in results:
+                mark = "OK  " if r["ok"] else "FAIL"
+                print(f"{mark} {r['name']:<22} {r['status'] or '-':<4} {r['verdict']:<16} "
+                      f"{r['note']}")
+            return 0 if all(r["ok"] for r in results if r["verdict"] != "skipped") else 1
+    else:
+        results = [check(n) for n in names]
     if args.json:
         print(json.dumps(results, indent=2))
     else:
