@@ -12,6 +12,10 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
 
 ## Next, in this order (agreed 2026-12-12)
 
+0. **Zero-shot follow-ups** (night run 47): ONNX int8 of mDeBERTa loses accuracy (19/20, flat scores); try
+   static quantization with a calibration set or `optimum-onnx` (needs optimum 2.1, the Back-End pins 2.3.0).
+   The test set is easy (embedding also 20/20): build a harder one before ranking the methods.
+
 1. **Free venv follow-ups** (night runs 21, 23, 39): done for `pycaret` and `datapane` in
    `.venv.ai311` (night run 39). Open: `auto-sklearn` needs scikit-learn 0.24 and so Python 3.9
    (`uv python install 3.9`, another venv, about 100 MB of interpreter); its `automl.py` backend stays

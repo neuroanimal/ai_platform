@@ -1,0 +1,95 @@
+[
+  {
+    "case": "embedding (default)",
+    "correct": 20,
+    "accuracy": 1.0,
+    "s_per_sentence": 0.007,
+    "classify_s": 0.1,
+    "load_s": 8.0,
+    "size_mb": 471,
+    "mean_top_score": 0.956,
+    "wrong": []
+  },
+  {
+    "case": "nli small MiniLMv2, torch",
+    "correct": 16,
+    "accuracy": 0.8,
+    "s_per_sentence": 0.035,
+    "classify_s": 0.7,
+    "load_s": 1.9,
+    "size_mb": 428,
+    "mean_top_score": 0.762,
+    "wrong": [
+      [
+        "Narodowy Bank Polski pozostawił stopy procentowe bez zmian.",
+        "ekonomia",
+        "polityka"
+      ],
+      [
+        "Ceny mieszkań w dużych miastach rosną szybciej niż pensje.",
+        "ekonomia",
+        "sport"
+      ],
+      [
+        "Aktualizacja systemu naprawia lukę bezpieczeństwa w przeglądarce.",
+        "technologia",
+        "polityka"
+      ],
+      [
+        "Programiści udostępnili otwartą bibliotekę do analizy obrazów.",
+        "technologia",
+        "polityka"
+      ]
+    ]
+  },
+  {
+    "case": "nli mDeBERTa, torch",
+    "correct": 20,
+    "accuracy": 1.0,
+    "s_per_sentence": 1.627,
+    "classify_s": 32.5,
+    "load_s": 1.9,
+    "size_mb": 558,
+    "mean_top_score": 0.954,
+    "wrong": []
+  },
+  {
+    "case": "nli mDeBERTa, onnx int8",
+    "correct": 19,
+    "accuracy": 0.95,
+    "s_per_sentence": 0.104,
+    "classify_s": 2.1,
+    "load_s": 17.1,
+    "size_mb": 338,
+    "mean_top_score": 0.413,
+    "wrong": [
+      [
+        "Opozycja zapowiedziała wotum nieufności wobec ministra.",
+        "polityka",
+        "ekonomia"
+      ]
+    ]
+  },
+  {
+    "case": "nli mDeBERTa, onnx fp32",
+    "correct": 20,
+    "accuracy": 1.0,
+    "s_per_sentence": 0.151,
+    "classify_s": 3.0,
+    "load_s": 11.2,
+    "size_mb": 1116,
+    "mean_top_score": 0.954,
+    "wrong": []
+  },
+  {
+    "case": "llm qwen3:4b-instruct (Ollama)",
+    "correct": 20,
+    "accuracy": 1.0,
+    "s_per_sentence": 0.915,
+    "classify_s": 18.3,
+    "load_s": 0.0,
+    "size_mb": 0,
+    "mean_top_score": 1.0,
+    "wrong": []
+  }
+]
