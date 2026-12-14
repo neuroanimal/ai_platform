@@ -42,7 +42,7 @@ def test_text_from_file(tmp_path):
 
 def test_dispatch_plain_and_json(monkeypatch, capsys):
     monkeypatch.setattr(operations, "translate",
-                        lambda texts, s, t, b="marian": {"translations": [f"{s}>{t}:{texts[0]}"]})
+                        lambda texts, s, t, b="marian", m=None: {"translations": [f"{s}>{t}:{texts[0]}"]})
     assert cli.main(["translate", "--source", "pl", "--target", "en", "x"]) == 0
     assert capsys.readouterr().out.strip() == "pl>en:x"
     assert cli.main(["--json", "translate", "--source", "pl", "--target", "en", "x"]) == 0

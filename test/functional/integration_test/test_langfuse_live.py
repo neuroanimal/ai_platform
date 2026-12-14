@@ -57,6 +57,10 @@ def _api(host, public, secret, path):
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
             return None
+        if exc.code == 410:
+            pytest.skip("Langfuse Cloud removed the v1 read API (traces, scores, "
+                        "observations) on 2026-11-16; the test must move to "
+                        "/api/public/v2/observations and /v3/scores")
         raise
 
 

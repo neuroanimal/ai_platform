@@ -240,7 +240,14 @@ class AutoML:
         """H2O AutoML; the leaderboard is sorted by H2O's own metric, reported negated."""
         import h2o
         from h2o.automl import H2OAutoML
-        h2o.init(nthreads=self.n_jobs, max_mem_size="2G", verbose=False)
+        # A free port of our own: the default 54321 attaches to any cluster that is
+        # already there (e.g. an orphan of a killed run), and a wedged one hangs fit.
+        import socket
+        with socket.socket() as probe:
+            probe.bind(("127.0.0.1", 0))
+            port = probe.getsockname()[1]
+        h2o.init(ip="127.0.0.1", port=port, nthreads=self.n_jobs, max_mem_size="2G",
+                 verbose=False)
         h2o.no_progress()
         self._h2o_columns = [f"x{i}" for i in range(X.shape[1])]
         frame = h2o.H2OFrame(X.tolist(), column_names=self._h2o_columns)
