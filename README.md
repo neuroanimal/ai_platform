@@ -20,6 +20,7 @@ disables only the code that needs it.
   all development and tests. `pip install` is constrained by the CFG Back-End's
   pins, so a conflicting package fails instead of changing the Back-End venv.
 - `~/repo/.venv.ai-free` (Python 3.13): no pins; CrewAI, langchain-openai, AutoGluon.
+- All four venvs at a glance, and `make test-all-venvs`: [doc/VENVS.md](doc/VENVS.md).
 - Details, failed installs and traps: [PYTHON_VERSIONS.md](PYTHON_VERSIONS.md),
   [INSTALL.md](INSTALL.md), [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
 

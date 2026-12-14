@@ -1,5 +1,7 @@
 # Python Version Strategy
 
+Overview of the four `.venv.ai*` venvs and the command that tests them all: [doc/VENVS.md](doc/VENVS.md).
+
 ## Virtual Environments
 
 This project uses two linked virtual environments to support both stable (3.13) and experimental (3.15) Python versions:

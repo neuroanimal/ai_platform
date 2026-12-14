@@ -20,7 +20,7 @@ req:
 	pip install -r config/requirements/r.txt
 	pip install -r config/requirements/julia.txt
 
-.PHONY: lint-ruff typecheck-ty typecheck-pyrefly install install-all install-llm install-ml install-rag install-viz install-speech install-dev install-js test clean system-deps
+.PHONY: lint-ruff typecheck-ty typecheck-pyrefly install install-all install-llm install-ml install-rag install-viz install-speech install-dev install-js test test-all-venvs clean system-deps
 
 # Static checks of ai_algorithms only (findings are reported, not fixed, 2026-12-13:
 # ruff 21, ty 33, pyrefly 1). VENV is the venv that has the tools installed.
@@ -85,6 +85,10 @@ install-dev: system-deps
 # Run tests
 test:
 	pytest test/
+
+# Run each venv's own tests with its python (see doc/VENVS.md)
+test-all-venvs:
+	scripts/test_all_venvs.sh
 
 # Clean build artifacts
 clean:
