@@ -32,6 +32,6 @@ Reasons recorded in the docstrings and VERIFIED rows.
 - C: free space 156 GB before and after; no Docker used.
 
 ## Follow-ups
-- Re-run test_free_venv_live.py fully in .venv.ai-free to confirm protobuf/rich downgrades broke nothing (CrewAI, AutoGluon); the only pip check complaint is textual vs rich.
+- Full test_free_venv_live.py re-run in .venv.ai-free after the downgrades: 14 passed (CrewAI, AutoGluon, langchain-openai still work). Only pip check complaint: textual vs rich.
 - Embedchain would need its own venv (needs a decision on disk, about 42 MB download plus install).
 - scripts/night_run/results/summary.md had uncommitted changes before this task; left untouched.
