@@ -52,6 +52,8 @@ def test_histogram_counts():
 @pytest.mark.parametrize("cls", [MatplotlibAdapter, SeabornAdapter])
 def test_raster_backends_write_real_images(cls, plot_type, tmp_path):
     from PIL import Image  # pylint: disable=import-outside-toplevel
+    if cls is SeabornAdapter:
+        pytest.importorskip("seaborn")  # the 3.11 venv has no seaborn
     adapter = cls()
     adapter.initialize({"width": 400, "height": 300})
     adapter.plot(SERIES, plot_type, title="Czas odpowiedzi", xlabel="run", ylabel="s")
