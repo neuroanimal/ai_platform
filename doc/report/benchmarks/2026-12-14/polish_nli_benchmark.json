@@ -1,0 +1,84 @@
+[
+  {
+    "model": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+    "template": "This text is about {}.",
+    "accuracy": 0.8,
+    "correct": 16,
+    "load_s": 8.3,
+    "classify_s": 0.7,
+    "size_mb": 428,
+    "wrong": [
+      [
+        "Narodowy Bank Polski pozostawił stopy procentowe bez zmian.",
+        "ekonomia",
+        "polityka"
+      ],
+      [
+        "Ceny mieszkań w dużych miastach rosną szybciej niż pensje.",
+        "ekonomia",
+        "sport"
+      ],
+      [
+        "Aktualizacja systemu naprawia lukę bezpieczeństwa w przeglądarce.",
+        "technologia",
+        "polityka"
+      ],
+      [
+        "Programiści udostępnili otwartą bibliotekę do analizy obrazów.",
+        "technologia",
+        "polityka"
+      ]
+    ]
+  },
+  {
+    "model": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+    "template": "Ten tekst dotyczy tematu: {}.",
+    "accuracy": 0.8,
+    "correct": 16,
+    "load_s": 1.5,
+    "classify_s": 0.8,
+    "size_mb": 428,
+    "wrong": [
+      [
+        "Narodowy Bank Polski pozostawił stopy procentowe bez zmian.",
+        "ekonomia",
+        "polityka"
+      ],
+      [
+        "Ceny mieszkań w dużych miastach rosną szybciej niż pensje.",
+        "ekonomia",
+        "polityka"
+      ],
+      [
+        "Aktualizacja systemu naprawia lukę bezpieczeństwa w przeglądarce.",
+        "technologia",
+        "polityka"
+      ],
+      [
+        "Programiści udostępnili otwartą bibliotekę do analizy obrazów.",
+        "technologia",
+        "polityka"
+      ]
+    ]
+  },
+  {
+    "model": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+    "template": "This text is about {}.",
+    "accuracy": 1.0,
+    "correct": 20,
+    "load_s": 1.7,
+    "classify_s": 25.4,
+    "size_mb": 558,
+    "wrong": []
+  },
+  {
+    "model": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+    "template": "Ten tekst dotyczy tematu: {}.",
+    "accuracy": 1.0,
+    "correct": 20,
+    "load_s": 1.3,
+    "classify_s": 26.1,
+    "size_mb": 558,
+    "wrong": []
+  }
+]

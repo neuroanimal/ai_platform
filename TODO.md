@@ -53,8 +53,8 @@
      open: plug `Corpus` into `TextMining` and the diachrony work, SJP odmiany parsing;
    - (z8) proprioception: only Gymnasium/MuJoCo body-state environments are close;
      probably out of scope.
-2. Larger tasks: (spaCy provider done 2026-12-14, see below); Polish TrOCR and a larger
-   Polish NLI model; diachrony (below).
+2. Larger tasks: (spaCy provider done 2026-12-14, see below); (Polish TrOCR and Polish NLI
+   done 2026-12-14, task 28); diachrony (below).
 
 ## Integration plan for the 2026-12-12 library list (night run)
 
@@ -119,10 +119,14 @@ provider reports `False`. Steps when it is taken up:
   (execution contract, timeouts) and shared pipelines via ResourceManager like Stanza; make
   `LinguisticAnalyzer` use the provider; English relations are ClearNLP, not UD (a UD converter would
   be needed for a common scheme).
-- A Polish handwriting model for TrOCR: the default `microsoft/trocr-small-handwritten`
-  is trained on English (IAM) and drops diacritics.
-- The Polish NLI zero-shot is weak with the small default model
-  (`MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli`); try a larger multilingual NLI model.
+- (done 2026-12-14, task 28) Polish TrOCR: `OCR(htr_model="polish")` = `PET3R12/trocr-base-polish-handwriting`
+  (the only Polish handwriting TrOCR on the Hub, no model card). Open: test on real Polish
+  handwriting scans (no handwriting font is installed here; printed lines read poorly with both models);
+  the LoRA adapter `slawa188/trocr-polish-latin-cursive-galicia-lora` (49 MB, historical cursive, needs
+  its 2.4 GB base `meldynamics/polish-metrical-htr-experimental`) was not tried.
+- (done 2026-12-14, task 28) Polish NLI: mDeBERTa-v3-base 20/20 vs default 16/20. Open:
+  `joeddav/xlm-roberta-large-xnli` (2.2 GB) was not downloaded (metered network, 5 GB task budget); make
+  mDeBERTa the default NLI model if 26 s per 20 sentences on CPU is acceptable.
 - `explainable_ai` imports shap / lime / pgmpy at module level, so every import of
   `ai_algorithms` loads torch and prints a pgmpy FutureWarning; make them lazy like
   TensorFlow (`_optional.installed` / `require`).

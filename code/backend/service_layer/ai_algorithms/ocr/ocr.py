@@ -27,6 +27,10 @@ from .._optional import require
 
 OCR_ENGINES = ("tesseract", "easyocr", "paddleocr")
 DEFAULT_HTR_MODEL = "microsoft/trocr-small-handwritten"
+#: Short names accepted by ``OCR(htr_model=...)``; any other value is a Hub id or a path.
+#: ``polish``: TrOCR-base fine-tuned on Polish handwriting (1.3 GB safetensors, MIT, no model
+#: card - the training data is not documented, so check results before relying on it).
+HTR_MODELS = {"english": DEFAULT_HTR_MODEL, "polish": "PET3R12/trocr-base-polish-handwriting"}
 #: Tesseract language codes -> EasyOCR codes
 EASYOCR_LANGS = {"pol": "pl", "eng": "en", "deu": "de", "fra": "fr", "ukr": "uk"}
 
@@ -67,7 +71,7 @@ class OCR:
             raise ValueError(f"Unknown OCR engine: {engine}; known: {', '.join(OCR_ENGINES)}")
         self.engine = engine
         self.lang = lang
-        self.htr_model = htr_model or DEFAULT_HTR_MODEL
+        self.htr_model = HTR_MODELS.get(htr_model, htr_model) if htr_model else DEFAULT_HTR_MODEL
         self.device = device
         self._reader = None
         self._htr = None

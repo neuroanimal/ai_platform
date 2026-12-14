@@ -12,6 +12,9 @@ Two methods:
   language inference model; slower but usually more accurate. The default model
   is multilingual (MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli); being small,
   it is weaker on Polish than on English - pass a larger NLI model for Polish.
+  Measured 2026-12-14 on 20 Polish sentences and 4 labels: the default 16/20 (0.8 s),
+  ``MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7`` 20/20 (26 s, 558 MB) -
+  recommended for Polish when accuracy matters (doc/report/benchmarks/2026-12-14/).
 
 Models are downloaded from the Hugging Face Hub on first use and cached.
 """
