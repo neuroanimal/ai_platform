@@ -1,353 +1,71 @@
 # AI Platform
 
-All-purpose general and broad AI Platform with Traditional and Modern AI, NLP, OCR, ML, DL, LLM, GenAI, AI Agents.
+All-purpose AI platform: traditional ML, deep learning, NLP, OCR, LLM adapters,
+RAG, vector databases, agent frameworks, evaluation, speech and charts, behind
+small adapter contracts.
 
-## Overview
+Principles: add-only evolution, strong layer boundaries
+([doc/arch/DEPENDENCY_RULES.md](doc/arch/DEPENDENCY_RULES.md)), plugin-based
+extensibility, technology agnosticism.
 
-Package ai-platform is a modular, extensible AI/DS/ML platform designed for:
+**What really works, and what was only tried with fakes, is in
+[doc/VERIFIED.md](doc/VERIFIED.md) ([HTML](doc/VERIFIED.html)).** A feature
+listed below is not a promise that it was run against the real service: check
+that matrix first. Optional libraries are imported lazily, so a missing one
+disables only the code that needs it.
 
-- Rapid development of AI solutions
-- Support for Traditional AI and Modern AI (including Generative AI)
-- Maximum architectural rigor with good skeleton prepared
-- Technology agnosticism
-- Long-term scalability
+## Environments
 
-## Principles
-
-- Add-only evolution
-- Strong layer boundaries
-- Plugin-based extensibility
-- Multi-language support
-
-## Quick Start
-
-```bash
-# Install core
-pip install -e .
-
-# Install ML frameworks
-make install-ml
-
-# Install LLM support
-pip install -e ".[llm]"
-
-# Run examples
-python -m ai_platform.common.example.ml_example
-```
-
-## Features
-
-### 🤖 Machine Learning (8 Frameworks)
-
-**Supported:** scikit-learn, XGBoost, LightGBM, CatBoost, PyTorch, TensorFlow, Keras, JAX
-
-```python
-from ai_platform.common.ml.pytorch_adapter import PyTorchAdapter
-import numpy as np
-
-# Generate data
-X = np.random.randn(100, 10)
-y = (X[:, 0] + X[:, 1] > 0).astype(float)
-
-# Train model
-adapter = PyTorchAdapter()
-adapter.initialize({"layers": [10, 16, 1]})
-result = adapter.train({"X": X, "y": y}, epochs=10)
-predictions = adapter.predict(X[:5])
-adapter.shutdown()
-```
-
-**Examples:** `python -m ai_platform.common.example.ml_example`
-
-### 🧠 Large Language Models (17 Adapters)
-
-**Supported:** local OpenAI-compatible servers (LocalAI, Ollama, vLLM, llama.cpp), OpenAI, Azure OpenAI, Anthropic, Google Gemini, Cohere, Mistral, DeepSeek, xAI Grok, Together AI, Qwen (DashScope), Hugging Face, Replicate, AWS Bedrock, Phi.
-Every adapter sends real requests; details and verification status: `code/common/llm/README.md`.
-
-```python
-from ai_platform.common.llm.localai_adapter import LocalAIAdapter
-
-llm = LocalAIAdapter()
-llm.initialize({"base_url": "http://127.0.0.1:8081", "model": "bielik-15b-localai",
-                "temperature": 0, "max_tokens": 256})
-result = llm.chat_completion([{"role": "user", "content": "Ile wynosi 17 razy 23?"}])
-print(result.text, result.finish_reason)
-llm.shutdown()
-```
-
-**Examples:** `python -m ai_platform.common.example.llm_example`
-
-### 📏 LLM Benchmark
-
-Task sets (`backend/domain_layer/business_logic/llm_benchmark/`), runner and
-answer screening (`backend/service_layer/macro/llm_benchmark/`,
-`common/evaluation/answer_screening.py`), command line:
+- `~/repo/.venv.ai313` (Python 3.13): isolated venv with the ML stack, used for
+  all development and tests. `pip install` is constrained by the CFG Back-End's
+  pins, so a conflicting package fails instead of changing the Back-End venv.
+- `~/repo/.venv.ai-free` (Python 3.13): no pins; CrewAI, langchain-openai, AutoGluon.
+- Details, failed installs and traps: [PYTHON_VERSIONS.md](PYTHON_VERSIONS.md),
+  [INSTALL.md](INSTALL.md), [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
 
 ```bash
-python -m ai_platform.backend.ui_layer.cli.llm_benchmark_cli list
-python -m ai_platform.backend.ui_layer.cli.llm_benchmark_cli run --provider localai \
-    --base-url http://127.0.0.1:8081 --models qwen25-05b-localai bielik-15b-localai --screen
-python -m ai_platform.backend.ui_layer.cli.llm_benchmark_cli screen results/<report>.json
+pip install -e .                 # core
+pip install -e ".[llm]"          # extras: llm, ml, vectordb, rag, viz, all
+make install-ml                  # other targets: see the Makefile
 ```
 
-Screening is a rule-based pre-assessment (`is_final_judgement: false`), not a verdict.
-`report` writes HTML and Markdown comparison tables; `merge` combines runs made
-with identical settings. Task sets: `bilingual_reasoning` (v3, 16 tasks, default)
-and `bilingual_reasoning@2` (4 tasks).
-
-### 🔎 Retrieval Benchmark
-
-Compares embedders on a small bilingual corpus (hit@k, MRR, recall, per query
-direction such as pl->en):
-
-```bash
-python -m ai_platform.backend.ui_layer.cli.rag_benchmark_cli run \
-    --embedders hashing ollama:nomic-embed-text ollama:bge-m3 \
-    --output results/retrieval.json        # also writes .html and .md
-```
-
-For Polish or cross-lingual RAG use a multilingual embedder (e.g. `bge-m3`);
-English-centric embedders and the lexical `hashing` embedder fail across languages.
-
-### 📚 RAG (Retrieval-Augmented Generation) (8 Stacks)
-
-**Supported:** LlamaIndex, LangChain, Haystack, Verba, RAGFlow, Canopy, Embedchain, txtai
-
-```python
-from ai_platform.common.rag.llamaindex_adapter import LlamaIndexAdapter
-
-rag = LlamaIndexAdapter()
-rag.initialize({"index_type": "vector"})
-rag.ingest([{"text": "AI Platform documentation..."}])
-result = rag.query("What is AI Platform?")
-print(result["answer"])
-rag.shutdown()
-```
-
-**Examples:** `python -m ai_platform.common.example.rag_example`
-
-### 🗄️ Vector Databases (13 Databases)
-
-**Supported:** Pinecone, Weaviate, Qdrant, ChromaDB, Milvus, FAISS, LanceDB, Elasticsearch, OpenSearch, PGVector, SQLite-VSS, Lantern, txtai
-
-```python
-from ai_platform.common.vectordb.pinecone_adapter import PineconeAdapter
-
-db = PineconeAdapter()
-db.connect({"api_key": "your-key", "environment": "us-west1"})
-db.insert([[0.1, 0.2, 0.3]], [{"id": "doc1"}])
-results = db.search([0.1, 0.2, 0.3], top_k=5)
-db.disconnect()
-```
-
-**Examples:** `python -m ai_platform.common.example.vectordb_example`
-
-### 🎨 Visualization (10 Libraries)
-
-**Supported:** Matplotlib, Plotly, Seaborn, Bokeh, Altair, plotnine, pyecharts, folium, great_tables, D3.js, Chart.js, Vega-Lite, ggplot2 (R), Grafana, Tableau, Power BI, Superset, Metabase
-
-```python
-from ai_platform.common.visualization.plotly_adapter import PlotlyAdapter
-
-viz = PlotlyAdapter()
-viz.initialize({})
-viz.create_chart({"x": [1, 2, 3], "y": [4, 5, 6]}, chart_type="line")
-viz.shutdown()
-```
-
-**Examples:** `python -m ai_platform.common.example.visualization_example`
-
-### 🔧 AI Frameworks (13 Frameworks)
-
-**Supported:** LangChain, LangGraph, AutoGen, CrewAI, Haystack, Semantic Kernel, Griptape, AutoGPT, Langroid, Outlines, GradientJ, LangDock, Akka
-
-```python
-from ai_platform.common.framework.langchain_adapter import LangChainAdapter
-
-framework = LangChainAdapter()
-framework.initialize({"chain_type": "sequential"})
-result = framework.execute({"task": "analyze sentiment"})
-framework.shutdown()
-```
-
-**Examples:** `python -m ai_platform.common.example.framework_example`
-
-### 📝 Prompt Engineering (5 Tools)
-
-**Supported:** Guidance, LMQL, Priompt, LangChain Prompts, PromptLayer
-
-```python
-from ai_platform.common.prompt.guidance_adapter import GuidanceAdapter
-
-prompt = GuidanceAdapter()
-prompt.initialize({})
-result = prompt.render("Hello {{name}}", {"name": "World"})
-prompt.shutdown()
-```
-
-**Examples:** `python -m ai_platform.common.example.prompt_example`
-
-### 🔌 AI Protocols (3 Protocols)
-
-**Supported:** MCP (Model Context Protocol), ACP, A2A
-
-```python
-from ai_platform.common.protocol.mcp_adapter import MCPAdapter
-
-protocol = MCPAdapter()
-protocol.connect({"endpoint": "localhost:8080"})
-response = protocol.send({"action": "query", "data": "..."})
-protocol.disconnect()
-```
-
-**Examples:** `python -m ai_platform.common.example.protocol_example`
-
-### 📊 Evaluation Tools (10 Tools)
-
-**Supported:** DeepEval, MLflow, LangSmith, Trulens, HumanLoop, HF Evaluate, TensorBoard, RAGAS, WandB, MiraScope
-
-```python
-from ai_platform.common.evaluation.deepeval_adapter import DeepEvalAdapter
-
-evaluator = DeepEvalAdapter()
-evaluator.initialize({})
-metrics = evaluator.evaluate(predictions, references)
-print(metrics)
-evaluator.shutdown()
-```
-
-**Examples:** `python -m ai_platform.common.example.evaluation_example`
-
-### 🎯 Low-Code/No-Code (6 Platforms)
-
-**Supported:** Flowise, Langflow, n8n, AgentGPT, Rivet, SuperAGI
-
-```python
-from ai_platform.common.lowcode.flowise_adapter import FlowiseAdapter
-
-platform = FlowiseAdapter()
-platform.connect({"url": "http://localhost:3000"})
-workflow_id = platform.deploy_workflow({"name": "my_flow"})
-result = platform.execute_workflow(workflow_id, {"input": "data"})
-platform.disconnect()
-```
-
-**Examples:** `python -m ai_platform.common.example.lowcode_example`
-
-### 📄 Document Processing
-
-#### YAML Processing Tool
-
-Integrated YAML uncommenting functionality for DevOps and configuration management:
-
-```python
-from ai_platform.common.tool.yaml_uncommenter import YAMLUncommenter
-
-uncommenter = YAMLUncommenter()
-success = uncommenter.process(
-    input_path="template.yaml",
-    output_path="result.yaml",
-    system_size="standard-system"
-)
-```
-
-#### Engine Interface
-
-```python
-from ai_platform.common.engine.yaml_processing_engine import YAMLProcessingEngine
-
-engine = YAMLProcessingEngine()
-result = engine.process_template(
-    input_path="template.yaml",
-    output_path="result.yaml",
-    mrcf_path="config.json",
-    helm_path="charts/",
-    system_size="large-system"
-)
-```
-
-#### CLI Usage
-
-```bash
-python code/common/tool/yaml_cli.py input.yaml output.yaml --flavor standard-system --helm charts/
-```
-
-#### JSON Schema Processing
-
-```python
-from ai_platform.common.engine.jsonschema_processing_engine import JSONSchemaProcessingEngine
-
-engine = JSONSchemaProcessingEngine()
-result = engine.process_schema("schema.json", "output.json")
-```
-
-**Examples:**
-
-- `python -m ai_platform.common.example.yaml_processing_example`
-- `python -m ai_platform.common.example.jsonschema_processing_example`
-
-### 🗣️ Speech (TTS, STT, STS)
-
-Several stacks behind one contract, so the engine can be swapped.
-Offline baseline (no extra packages): formant `reference-tts`, closed-set
-`template-stt`, and `cascade` (STT, then a text function, then TTS).
-The text function can be an LLM adapter via `llm_reply_transform` without
-the speech package importing `common.llm`. Cloud and neural stacks
-(eSpeak, Piper, Festival, pyttsx3, Kokoro, Coqui, Silero, Edge, gTTS,
-OpenAI-compatible audio, Whisper, faster-whisper, whisper.cpp, Vosk,
-Wav2Vec2, NeMo, SpeechRecognition, OpenAI Realtime, Gemini Live, Moshi)
-raise a clear error until their tool, weights or transport is configured.
-They do not invent a waveform or a transcript. Details:
-[code/common/speech/README.md](code/common/speech/README.md),
-[doc/arch/SPEECH.md](doc/arch/SPEECH.md).
-
-```bash
-python -m ai_platform.common.example.speech_example
-python -m ai_platform.backend.ui_layer.cli.speech_cli list
-python -m ai_platform.backend.ui_layer.cli.speech_cli tts --text "cześć" --output out.wav
-python -m ai_platform.backend.ui_layer.cli.speech_cli compare --text "aaa" --bootstrap-template
-```
-
-### 🖼️ Image Tools (4 Tools)
-
-**Supported:** ImageMagick, GIMP, Inkscape, Dia
-
-### 🎬 Video Tools (3 Tools)
-
-**Supported:** FFmpeg, VLC, VirtualDub
-
-### 📐 Scientific Tools (5 Tools)
-
-**Supported:** MATLAB, Octave, Mathematica, SageMath, Mathcad
-
-### 📊 LaTeX Graphics (6 Libraries)
-
-**Supported:** TikZ, PGF, PGFPlots, CircuiTikZ, Asymptote, MetaPost (adapters in `code/common/latex/`;
-compiling needs TeX on PATH, and only the TeX-free parts work without it).
-Matplotlib charts as `.pgf`/`.pdf` and PGFPlots `.tex`: `code/common/visualization/pgf_matplotlib_adapter.py`;
-tables as LaTeX: `great_tables_adapter.py`. TeX was installed in user space (TinyTeX, `~/.TinyTeX`);
-add `~/.TinyTeX/bin/x86_64-linux` to PATH for the `latex` adapters (the pgf adapter finds it itself).
-Asymptote and MetaPost are not installed here, so those two adapters are untested end to end.
-
-### 🎨 SVG Tools (5 Libraries)
-
-**Supported:** Inkscape, SVG.js, Snap.svg, Raphaël, svgwrite
-
-### 🧮 AI algorithms
-
-Modules under `code/backend/service_layer/ai_algorithms/`. Heavy libraries
-(torch, TensorFlow, transformers, pgmpy, shap, ...) are imported on first use,
-so `import ai_platform.backend.service_layer.ai_algorithms` stays cheap and a
-missing library disables only the methods that need it.
-
-- `supervised` - SVM, kNN, naive Bayes, SGD, RVM, plus model selection (cross-validation, grid and Optuna search)
-- `unsupervised` - clustering, PCA, ICA, SVD, autoencoder (DL), LLE, t-SNE, UMAP
-- `text` - zero-shot, few-shot, translation, text mining, linguistic analysis
-- `ocr`, `generative` (diffusion), `evolutionary` (genetic algorithm)
-- `deep_learning` - CNN, transfer learning, LoRA fine-tuning
-- `knowledge` - knowledge base and graph, `reinforcement`, `data_mining`
-- `anomaly_detection` - scikit-learn detectors, change points and PyOD
-- also `time_series`, `computer_vision`, `explainable_ai`
+## What exists
+
+Commands are run from the repository root with the package importable
+(`pip install -e .`). Module READMEs hold the details.
+
+| Area | Where | One command | Details |
+|---|---|---|---|
+| ML adapters (scikit-learn, XGBoost, LightGBM, CatBoost, PyTorch, TensorFlow, Keras, JAX, MXNet) | `code/common/ml/` | `python -m ai_platform.common.example.ml_example` | [ml](code/common/ml/README.md) |
+| LLM adapters (local servers, OpenAI-compatible, hosted APIs, LiteLLM, typed answers) | `code/common/llm/` | `python -m ai_platform.common.example.llm_example` | [llm](code/common/llm/README.md) |
+| LLM benchmark | `backend/.../llm_benchmark/` | `python -m ai_platform.backend.ui_layer.cli.llm_benchmark_cli list` | [cli](code/backend/ui_layer/cli/README.md) |
+| RAG stacks (native, Haystack, LlamaIndex, LangChain, DSPy, LightRAG, txtai, ...) and retrieval benchmark | `code/common/rag/` | `python -m ai_platform.backend.ui_layer.cli.rag_benchmark_cli run --embedders hashing --output /tmp/r.json` | [rag](code/common/rag/README.md) |
+| Vector databases | `code/common/vectordb/` | `python -m ai_platform.common.example.vectordb_example` | [vectordb](code/common/vectordb/README.md) |
+| Agent frameworks | `code/common/framework/` | `python -m ai_platform.common.example.framework_example` | [framework](code/common/framework/README.md) |
+| Evaluation and observability | `code/common/evaluation/` | `python -m ai_platform.common.example.evaluation_example` | [evaluation](code/common/evaluation/README.md) |
+| Prompt tools, protocol adapters (MCP, ACP, A2A) | `code/common/prompt/`, `code/common/protocol/` | `python -m ai_platform.common.example.prompt_example` | module READMEs |
+| Low-code platforms (n8n, Flowise, ...) | `code/common/lowcode/` | `python -m ai_platform.common.example.lowcode_example` | [lowcode](code/common/lowcode/README.md) |
+| Data frame engines (pandas, Polars, Dask, DuckDB, Ibis, PySpark) and pipelines | `code/common/engine/` | `pytest --import-mode=importlib test/functional/integration_test/test_df_engines.py` | [df](code/common/engine/df/README.md) |
+| Charts (Altair, Bokeh, Matplotlib, Plotly, Seaborn, plotnine, pyecharts, folium, great_tables, PGF/PGFPlots) | `code/common/visualization/` | `python -m ai_platform.common.example.visualization_example` | [visualization](code/common/visualization/README.md) |
+| Speech (TTS, STT, speech-to-speech) | `code/common/speech/` | `python -m ai_platform.backend.ui_layer.cli.speech_cli list` | [speech](code/common/speech/README.md), [SPEECH.md](doc/arch/SPEECH.md) |
+| NLP providers (Stanza, spaCy) | `code/common/nlp/` | `pytest --import-mode=importlib test/config/test_env/test_nlp_spacy_provider.py` | - |
+| Image, video, scientific and SVG tool adapters (ImageMagick, FFmpeg, MATLAB, Octave, Inkscape, ...) | `code/common/image_tool/`, `video_tool/`, `scientific_tool/`, `svg/` | `python -m ai_platform.common.example.image_tool_example` | wrappers around programs that must be installed; see the matrix |
+| LaTeX graphics (TikZ, PGF, PGFPlots, CircuiTikZ, Asymptote, MetaPost) | `code/common/latex/`, `code/common/visualization/pgf_matplotlib_adapter.py` | `python -m ai_platform.common.example.latex_example` | needs TeX on PATH (TinyTeX in `~/.TinyTeX/bin/x86_64-linux`); Asymptote and MetaPost are not installed here |
+| YAML and JSON Schema tools | `code/common/engine/`, `code/common/tool/` | `python code/common/tool/yaml_cli.py in.yaml out.yaml --flavor standard-system` | [FORMAT_PROCESSING.md](doc/FORMAT_PROCESSING.md) |
+
+### AI algorithms (`code/backend/service_layer/ai_algorithms/`)
+
+Heavy libraries are imported on first use, so importing the package stays cheap.
+
+| Module | Content |
+|---|---|
+| `supervised`, `unsupervised` | SVM, kNN, naive Bayes, perceptron, model selection; clustering, PCA, ICA, t-SNE, UMAP, autoencoder |
+| `deep_learning` | CNN (torch or Lightning), RNN/GRU/LSTM, SimCLR, CLIP, LoRA, transfer learning, fastai tabular |
+| `text` | zero-shot, translation, keywords, linguistic analysis, documents, PII (Polish recognizers), corpora, sentiment, diachrony (first slice), web text |
+| `ocr` | Tesseract, TrOCR (`htr_model="polish"` for Polish handwriting) |
+| `knowledge` | knowledge graph (rdflib, Oxigraph), ontology with reasoning, SHACL, LinkML, Wikimedia |
+| `automl` | FLAML, MLJAR, H2O, AutoGluon (free venv), sklearn fallback |
+| `explainable_ai`, `anomaly_detection`, `time_series`, `computer_vision`, `data_mining`, `reinforcement`, `generative`, `evolutionary`, `algorithms` | see the module docstrings |
 
 ```python
 from ai_platform.backend.service_layer.ai_algorithms import SupervisedLearning
@@ -356,218 +74,97 @@ X = np.random.randn(100, 4); y = (X[:, 0] > 0).astype(int)
 print(SupervisedLearning().svm(X, y).train_score)
 ```
 
-**Tests:**
+### Ways to reach ai_algorithms
 
-```bash
-pytest --import-mode=importlib -q test/basic-structural/static/basic_unit_test/backend/test_ai_algorithms_extensions.py \
-    test/basic-structural/static/basic_unit_test/backend/test_ai_algorithms_optional_imports.py \
-    test/basic-structural/static/basic_unit_test/backend/test_supervised_and_model_selection.py
-# model-dependent, skipped when the model is not cached
-pytest --import-mode=importlib -q test/functional/integration_test/test_ai_algorithms_models.py
-```
+All use the same functions (`ai_algorithms/operations.py`). None has authentication:
+they are for local use and bind to 127.0.0.1.
 
-## MCP server (ai_algorithms)
+| Interface | Command |
+|---|---|
+| CLI (`ocr`, `translate`, `zero-shot`, `keywords`, `analyze`, `kg-query`) | `python -m ai_platform.backend.ui_layer.cli.ai_algorithms_cli keywords "Bank centralny podniósł stopy." --language pl` |
+| MCP server (FastMCP, stdio) | `python -m ai_platform.backend.ui_layer.mcp.ai_algorithms_mcp_server` (always with `-m`; not yet registered in a real kiro-cli session) |
+| REST API (FastAPI, `/docs`) | `python -m ai_platform.backend.ui_layer.rest.ai_algorithms_api_server --port 8800` |
+| Streamlit app | `streamlit run code/backend/ui_layer/web/streamlit_app/ai_algorithms_app.py` |
+| Browser chat (streaming, documents, tools; algorithm tools with `--allow-algorithms`) | `python3 -m ai_platform.backend.ui_layer.web.chat_server`, see [chat README](code/frontend/channel/web/chat/README.md) |
 
-`ai_algorithms_mcp_server` exposes `ocr`, `translate`, `zero_shot`, `keywords`,
-`analyze`, `kg_query` and `available_methods` as MCP tools over stdio (FastMCP,
-`pip install fastmcp`). It uses the same functions as the CLI. A missing model
-or library comes back as a tool error, not a crash.
-
-```bash
-python -m ai_platform.backend.ui_layer.mcp.ai_algorithms_mcp_server
-```
-
-Register it in kiro-cli (`~/.kiro/settings/mcp.json`) or Claude Desktop
-(`claude_desktop_config.json`), with the venv's Python:
+MCP registration example (`~/.kiro/settings/mcp.json`):
 
 ```json
-{
-  "mcpServers": {
-    "ai-algorithms": {
-      "command": "/home/estagrz/repo/.venv.ai313/bin/python",
-      "args": ["-m", "ai_platform.backend.ui_layer.mcp.ai_algorithms_mcp_server"],
-      "env": {"OMP_NUM_THREADS": "2", "TF_CPP_MIN_LOG_LEVEL": "3"}
-    }
-  }
-}
+{"mcpServers": {"ai-algorithms": {
+  "command": "/home/estagrz/repo/.venv.ai313/bin/python",
+  "args": ["-m", "ai_platform.backend.ui_layer.mcp.ai_algorithms_mcp_server"],
+  "env": {"OMP_NUM_THREADS": "2", "TF_CPP_MIN_LOG_LEVEL": "3"}}}}
 ```
 
-Test (in-memory client, no network):
-`pytest --import-mode=importlib test/basic-structural/static/basic_unit_test/backend/test_ai_algorithms_mcp_server.py`
+### Other CLIs
 
-## REST API (ai_algorithms)
-
-`ai_algorithms_api_server` serves the same operations as the CLI over HTTP
-(FastAPI): `POST /ocr` (image upload), `/translate`, `/zero-shot`, `/keywords`,
-`/analyze`, `POST /kg-query` (Turtle upload), `GET /methods`; OpenAPI docs at `/docs`.
-**There is no authentication**: it binds to 127.0.0.1 by default, do not expose it.
-
-```bash
-python -m ai_platform.backend.ui_layer.rest.ai_algorithms_api_server --port 8800
-curl -s localhost:8800/keywords -H 'content-type: application/json' \
-     -d '{"text": "Bank centralny podniósł stopy.", "language": "pl", "top_n": 3}'
-```
-
-Tests: `test_ai_algorithms_api_server.py` (TestClient, offline) and
-`test/functional/integration_test/test_ai_algorithms_api_server_live.py`
-(skipped when the model is not cached).
-
-## Streamlit app
-
-Pages for OCR (image upload), translation, zero-shot, keywords, linguistic
-analysis and charts, on the same functions as the CLI:
-
-```bash
-streamlit run code/backend/ui_layer/web/streamlit_app/ai_algorithms_app.py
-```
-
-Local use only, no authentication: do not expose it beyond localhost.
-It lives under `backend/ui_layer/web` (not `frontend`) because the frontend may
-not import the backend. Test: `test_streamlit_app.py` (streamlit.testing, offline).
-
-## Browser chat
-
-Local chat with streaming, documents (RAG) and tools:
-`python3 -m ai_platform.backend.ui_layer.web.chat_server`, then open
-http://127.0.0.1:8765/ - see
-[code/frontend/channel/web/chat/README.md](code/frontend/channel/web/chat/README.md).
-Local only, no authentication.
-
-## Format processing tools
-
-YAML template uncommenting, JSON Schema reordering and validation, YANG
-conversion, Excel extraction and JSON/YAML conversion, with their CLIs and
-orchestrators: see [doc/FORMAT_PROCESSING.md](doc/FORMAT_PROCESSING.md)
-(merged from the former `README_*integration*.md` files).
+- `api_keys_cli`: checks provider keys through free metadata endpoints; `--live`
+  sends one tiny completion per provider (costs money, opt-in).
+- `llm_benchmark_cli`, `rag_benchmark_cli`, `agent_benchmark_cli`,
+  `benchmark_overview_cli`: benchmarks with HTML and Markdown reports
+  (reports under `doc/report/benchmarks/`).
+- `scripts/night_run/`: the unattended night runs; one result file per task in
+  `scripts/night_run/results/`.
 
 ## Architecture
 
 ```text
 ai_platform/
 ├── code/
-│   ├── common/          # Shared components
-│   │   ├── ml/          # ML adapters
-│   │   ├── llm/         # LLM adapters
-│   │   ├── rag/         # RAG adapters
-│   │   ├── vectordb/    # Vector DB adapters
-│   │   ├── framework/   # AI framework adapters
-│   │   ├── evaluation/  # Evaluation tools
-│   │   ├── engine/      # Processing engines
-│   │   └── example/     # Usage examples
-│   ├── backend/         # Backend services
-│   └── frontend/        # Frontend channels
-├── test/                # Test suites
-├── doc/                 # Documentation
-└── data/                # Data files
+│   ├── common/      # adapters and shared components (ml, llm, rag, vectordb, framework, ...)
+│   ├── backend/     # service_layer (ai_algorithms, macro) and ui_layer (cli, mcp, rest, web)
+│   └── frontend/    # frontend channels (may not import backend)
+├── test/            # test suites
+├── doc/             # architecture, reports, VERIFIED.md
+└── scripts/         # benchmarks, demos, night run
 ```
 
-See [Architecture](doc/arch/ARCHITECTURE.md) and [Dependency Rules](doc/arch/DEPENDENCY_RULES.md) for details.
-
-## Installation
-
-```bash
-# Core installation
-pip install -e .
-
-# Install all ML frameworks
-make install-ml
-
-# Install LLM support
-pip install -e ".[llm]"
-
-# Install RAG components
-pip install -e ".[rag,vectordb]"
-
-# Install visualization
-pip install -e ".[viz]"
-
-# Install everything
-make install-all
-```
-
-## Running Examples
-
-```bash
-# ML examples
-python -m ai_platform.common.example.ml_example
-
-# LLM examples
-python -m ai_platform.common.example.llm_example
-
-# RAG examples
-python -m ai_platform.common.example.rag_example
-
-# Framework examples
-python -m ai_platform.common.example.framework_example
-
-# All examples are in code/common/example/
-```
+See [ARCHITECTURE.md](doc/arch/ARCHITECTURE.md) and
+[DEPENDENCY_RULES.md](doc/arch/DEPENDENCY_RULES.md). The adapter registries
+(`ml_registry`, `llm_registry`, ...) start empty: adapters are not registered
+automatically, import the adapter class or register it yourself, e.g.
+`get_registry().register("pytorch", PyTorchAdapter)` from `ai_platform.common.ml.ml_registry`.
 
 ## Testing
 
 ```bash
-# Run all tests (--import-mode=importlib: test directories have hyphens)
-pytest --import-mode=importlib test/
+# all of it (hyphens in test directory names need --import-mode=importlib)
+OMP_NUM_THREADS=2 TF_CPP_MIN_LOG_LEVEL=3 pytest --import-mode=importlib -q -n 8 test/
 
-# Unit tests of adapters, screening and benchmark (no servers needed)
+# unit tests of adapters, no servers needed
 pytest --import-mode=importlib test/basic-structural/
 
-# Speech adapters and the text-vs-speech cascade (no servers, no weights)
-pytest --import-mode=importlib \
-    test/basic-structural/static/basic_unit_test/common/test_speech_adapters.py \
-    test/functional/integration_test/test_speech_sts.py
-
-# Live tests: skipped automatically when LocalAI/Ollama are not running
-pytest --import-mode=importlib test/functional/integration_test/test_llm_local_live.py \
-    test/non-functional/performance_test/test_llm_benchmark_live.py
-
-# Architecture rule (layer imports, doc/arch/DEPENDENCY_RULES.md)
+# architecture rule (layer imports)
 pytest --import-mode=importlib test/basic-structural/white-box/architecture_rule/
 
-# Environment checks (standalone scripts, one process each)
+# live tests: skip by themselves when the model, library or server is missing
+pytest --import-mode=importlib test/functional/integration_test/
+
+# environment checks (standalone scripts, one process each)
 python test/non-functional/compatibility_test/environment/run_env_checks.py
+
+# static checks of ai_algorithms (findings are listed in TODO.md)
+make lint-ruff typecheck-ty typecheck-pyrefly
 ```
 
-## Registry Pattern
+Servers used by the live tests (Qdrant, Weaviate, Milvus, pgvector, Chroma, n8n,
+Langfuse) run in Docker as `aip-<name>` and are removed after each run; the
+`docker run` commands are in the night-run result files. Ollama must be running
+for the LLM live tests.
 
-All adapters use a registry pattern for easy management:
+## Regenerating the verification matrix
 
-```python
-from ai_platform.common.ml.ml_registry import get_registry
-
-registry = get_registry()
-registry.register("pytorch", PyTorchAdapter)
-registry.register("tensorflow", TensorFlowAdapter)
-
-# List all registered
-print(registry.list())
-
-# Get adapter
-ml = registry.get("pytorch")
-```
+`python scripts/build_verified.py` rewrites `doc/VERIFIED.md` and
+`doc/VERIFIED.html` from the rows in that script. Edit the rows when a night run
+or a test changes what is known.
 
 ## Contributing
 
-1. Follow add-only evolution principle
-2. Respect layer boundaries
-3. Add tests for new features
-4. Update documentation
+1. Follow add-only evolution and respect layer boundaries.
+2. Add tests for new features; a live test must skip when its dependency is absent.
+3. Pylint 10.00/10 for new Python files, docstrings on every function.
+4. Update the module README and the rows of `scripts/build_verified.py`.
 
 ## License
 
-See [LICENSE](LICENSE) file.
-
-## Documentation
-
-- [Architecture](doc/arch/ARCHITECTURE.md)
-- [Dependency Rules](doc/arch/DEPENDENCY_RULES.md)
-- [Known Issues](KNOWN_ISSUES.md)
-- [Installation Guide](INSTALL.md)
-
-## Support
-
-For issues and questions, please check:
-
-- [Known Issues](KNOWN_ISSUES.md)
-- [Examples](code/common/example/)
-- [Tests](test/)
+See [LICENSE](LICENSE).
