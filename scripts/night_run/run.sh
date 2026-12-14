@@ -72,6 +72,16 @@ ensure_net() {
   return 1
 }
 
+# Keep Windows awake for the duration of this script only (SetThreadExecutionState in a
+# PowerShell child; killed by the EXIT trap). A separate watcher using pgrep matched its own
+# command line on 2026-12-14 and kept the laptop awake after the run had ended.
+PS=/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe
+if [ -x "$PS" ]; then
+  "$PS" -NoProfile -ExecutionPolicy Bypass -File "$(wslpath -w "$HERE/keepawake.ps1")" >>"$LOGS/run.log" 2>&1 &
+  KEEPAWAKE_PID=$!
+  trap 'kill "$KEEPAWAKE_PID" 2>/dev/null' EXIT
+fi
+
 [ -f "$SUMMARY" ] || printf '| task | status | start | end | minutes | exit | commit |\n|---|---|---|---|---|---|---|\n' > "$SUMMARY"
 
 ids=("$@")
