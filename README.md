@@ -83,7 +83,7 @@ needs the header `X-API-Key`.
 | Interface | Command |
 |---|---|
 | CLI (`ocr`, `translate`, `zero-shot`, `keywords`, `analyze`, `kg-query`, `greedy`, `knapsack`, `lcs`, `viterbi`, `perceptron`, `rnn`, `clip`, `simclr`, `pii`, `documents`) | `python -m ai_platform.backend.ui_layer.cli.ai_algorithms_cli keywords "Bank centralny podniósł stopy." --language pl` |
-| MCP server (FastMCP, stdio) | `python -m ai_platform.backend.ui_layer.mcp.ai_algorithms_mcp_server` (always with `-m`; not yet registered in a real kiro-cli session) |
+| MCP server (FastMCP, stdio) | `python -m ai_platform.backend.ui_layer.mcp.ai_algorithms_mcp_server` (always with `-m`; verified over stdio with the official `mcp` client by `test/functional/integration_test/test_interfaces_live.py`; not registered in a real kiro-cli session, whose non-interactive mode disables MCP here) |
 | REST API (FastAPI, `/docs`) | `python -m ai_platform.backend.ui_layer.rest.ai_algorithms_api_server --port 8800` |
 | Streamlit app | `streamlit run code/backend/ui_layer/web/streamlit_app/ai_algorithms_app.py` |
 | Browser chat (streaming, documents, tools; algorithm tools with `--allow-algorithms`) | `python3 -m ai_platform.backend.ui_layer.web.chat_server`, see [chat README](code/frontend/channel/web/chat/README.md) |

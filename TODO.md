@@ -50,8 +50,8 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
 ## Open points by area
 
 ### Interfaces and access
-- MCP server: registration in a real kiro-cli session was never done.
-- Chat tools: no test with a real model-driven agent run calling the algorithm tools.
+- MCP server: spawned over stdio and called (list tools, keywords, available_methods) with the official `mcp` 2.3 client (task 42). Registration in a real kiro-cli session was still never done (non-interactive mode disables MCP).
+- Chat tools: `qwen3:4b-instruct` drove the agent to `extract_keywords` (task 42); only keywords tried, not translate/classify/analyze/ocr.
 - REST API: the optional `AIP_REST_API_KEY` / `X-API-Key` check exists (task 34) but is a bare
   shared secret: no TLS, no rate limit, no per-user keys. Not yet tried by a real client over HTTP.
 - Wired in task 34 (CLI, MCP, REST; Streamlit: PII and documents) and tested with fakes or tiny
@@ -61,7 +61,7 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
 - `LiteLLMAdapter` is in the chat_service providers and the llm_benchmark provider maps (task 34),
   but only against a stand-in `completion`: not run through the chat UI or a benchmark against
   a real Ollama / hosted model via LiteLLM (set `AIP_LITELLM_MODELS`).
-- Streamlit: the OCR upload page is not covered by AppTest and was not run on a real image.
+- Streamlit: OCR page run with AppTest on a generated PNG with real Tesseract (task 42). Not driven: the other upload pages (documents), real browser rendering, the engine options easyocr/paddleocr/TrOCR.
 
 ### LLM, agents, RAG
 - `instructor` was installed with `--no-deps` (needs `jiter<0.19`, the Back-End pins 0.19.0);
