@@ -4,7 +4,7 @@ You are one step of an unattended night run. Nobody answers questions: decide,
 and record every decision in your result file. Work only on YOUR task below.
 
 ## Environment
-- Repository: `/home/estagrz/repo/github/ai_platform` (branch master). Work there.
+- Repository: `/home/estagrz/repo/github/ai_platform` (branch main). Work there.
 - Python: `/home/estagrz/repo/.venv.ai313/bin/python` (3.13). Use it for everything.
 - The venv links 1279 packages from the CFG Back-End venv
   `/home/estagrz/repo/gerrit/ciqh.pc/backend/.venv`. Read `PYTHON_VERSIONS.md`
