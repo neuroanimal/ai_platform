@@ -13,6 +13,7 @@ import warnings
 import numpy as np
 import pytest
 
+from ai_platform.common.framework.tool_probe import CASES, INSTRUCTIONS, ToolProbe, run_case
 from ai_platform.common.llm.ollama_adapter import OllamaAdapter
 
 warnings.filterwarnings("ignore")
@@ -20,17 +21,19 @@ warnings.filterwarnings("ignore")
 URL = os.environ.get("AI_PLATFORM_OLLAMA_URL", "http://127.0.0.1:11434")
 MODEL = os.environ.get("AI_PLATFORM_OLLAMA_MODEL", "qwen2.5:0.5b")
 QUESTION = "What is 2+3? Answer with the number only."
+TOOL_MODELS = os.environ.get("AI_PLATFORM_TOOL_MODELS",
+                             "llama3.1:8b,qwen3:4b-instruct,qwen2.5:3b").split(",")
 
 
-def need_ollama() -> None:
-    """Skip unless Ollama is reachable and serves MODEL."""
+def need_ollama(model: str = MODEL) -> None:
+    """Skip unless Ollama is reachable and serves ``model`` (default MODEL)."""
     probe = OllamaAdapter()
-    probe.initialize({"base_url": URL, "model": MODEL})
+    probe.initialize({"base_url": URL, "model": model})
     health = probe.health()
     if not health["reachable"]:
         pytest.skip(f"Ollama not running at {URL}")
-    if MODEL not in health["models"]:
-        pytest.skip(f"model {MODEL!r} not installed in Ollama")
+    if model not in health["models"]:
+        pytest.skip(f"model {model!r} not installed in Ollama")
 
 
 def test_automl_autogluon_backend():
@@ -80,3 +83,66 @@ def test_langchain_openai_chat_against_ollama():
     adapter = LangChainAdapter()
     adapter.initialize({"prompt": "{q}", "chat_openai": {"base_url": f"{URL}/v1", "model": MODEL}})
     assert "5" in adapter.execute({"input": QUESTION})["output"]
+
+
+def check_tool_calling(framework: str, model: str, probe: ToolProbe, ask) -> None:
+    """Run both tool cases through ``ask``; the tool must be called and the answer right."""
+    for case in CASES:
+        row = run_case(probe, ask, framework, model, case)
+        assert row["tool_called"], f"{framework}/{model}: {row['tool']} tool was not called ({row})"
+        assert row["correct"], f"{framework}/{model}: wrong answer after the tool call ({row})"
+
+
+@pytest.mark.parametrize("model", TOOL_MODELS)
+def test_tool_calling_langchain_openai(model):
+    """langchain-openai ``ChatOpenAI`` against Ollama ``/v1`` inside a ``create_agent`` agent."""
+    pytest.importorskip("langchain_openai")
+    need_ollama(model)
+    from langchain.agents import create_agent
+    from langchain_core.tools import StructuredTool
+    from langchain_openai import ChatOpenAI
+    from ai_platform.common.framework.langchain_adapter import LangChainAdapter
+    probe = ToolProbe()
+    tools = [StructuredTool.from_function(probe.calculator, name="calculator"),
+             StructuredTool.from_function(probe.lookup, name="lookup")]
+    agent = create_agent(ChatOpenAI(base_url=f"{URL}/v1", model=model, api_key="x", temperature=0),
+                         tools, system_prompt=INSTRUCTIONS)
+    adapter = LangChainAdapter()
+    adapter.initialize({"runnable": agent})
+
+    def ask(question):
+        result = adapter.execute({"input": {"messages": [("user", question)]}})
+        return str(result["output"]["messages"][-1].content)
+    check_tool_calling("LangChain-openai", model, probe, ask)
+
+
+@pytest.mark.parametrize("model", TOOL_MODELS)
+def test_tool_calling_crewai(model):
+    """A CrewAI agent with two ``@tool`` functions, through CrewAIAdapter."""
+    pytest.importorskip("crewai")
+    need_ollama(model)
+    from crewai import LLM, Agent, Crew, Task
+    from crewai.tools import tool
+    from ai_platform.common.framework.crewai_adapter import CrewAIAdapter
+    probe = ToolProbe()
+
+    @tool("calculator")
+    def calculator(expression: str) -> str:
+        """Evaluate an arithmetic expression such as 1234 * 5678."""
+        return probe.calculator(expression)
+
+    @tool("lookup")
+    def lookup(name: str) -> str:
+        """Look up the access code of a project by its name, for example Zephyr."""
+        return probe.lookup(name)
+
+    llm = LLM(model=f"ollama/{model}", base_url=URL, temperature=0)
+
+    def ask(question):
+        agent = Agent(role="Assistant", goal="Answer using the tools", backstory=INSTRUCTIONS,
+                      llm=llm, tools=[calculator, lookup], allow_delegation=False)
+        task = Task(description="{q}", expected_output="The answer only", agent=agent)
+        adapter = CrewAIAdapter()
+        adapter.initialize({"crew": Crew(agents=[agent], tasks=[task])})
+        return str(adapter.execute({"input": {"q": question}})["output"])
+    check_tool_calling("CrewAI", model, probe, ask)
