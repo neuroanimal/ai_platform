@@ -49,3 +49,8 @@
 | 46_ray | done | 12:46 | 12:49 | 3 | 0 | 8311813 |
 | 47_zero_shot_nli | done | 12:49 | 13:05 | 16 | 0 | b9f5016 |
 | 48_bentoml_ray_todo | done | 13:05 | 13:13 | 8 | 0 | 3acfb9e |
+| 49_polyglot_models | done | 21:11 | 21:13 | 2 | 0 | 36e7398 |
+| 50_zero_shot_followups | done | 21:13 | 21:27 | 15 | 0 | 3a6109d |
+| 51_venv_guide | done | 21:27 | 21:38 | 11 | 0 | 653ec2b |
+| 52_api_consistency | done | 21:38 | 21:51 | 14 | 0 | 6f9c83f |
+| 53_readme_scenarios | done | 21:51 | 22:09 | 18 | 0 | ea80c9c |
