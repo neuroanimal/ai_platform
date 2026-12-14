@@ -12,6 +12,10 @@ functionality that does work:
   Pinecone index, with this platform's chunking, retrieval and LLM adapters.
 
 The class name is kept so that registries and imports do not break.
+
+Checked 2026-12-14: ``pip install canopy-sdk`` does not resolve in .venv.ai313 (conflicting
+dependencies) and fails to build in .venv.ai-free (its sdist needs
+``pkg_resources``), so it stays unimplemented and unverified.
 """
 
 from typing import Any, Dict, List

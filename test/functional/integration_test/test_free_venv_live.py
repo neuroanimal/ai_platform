@@ -146,3 +146,61 @@ def test_tool_calling_crewai(model):
         adapter.initialize({"crew": Crew(agents=[agent], tasks=[task])})
         return str(adapter.execute({"input": {"q": question}})["output"])
     check_tool_calling("CrewAI", model, probe, ask)
+
+
+# ---- adapters verified on 2026-12-14 (task 36_unverified_adapters) against qwen2.5:3b
+VERIFY_MODEL = os.environ.get("AI_PLATFORM_VERIFY_MODEL", "qwen2.5:3b")
+PONG = "Reply with the single word: pong"
+
+
+def test_autogen_agent_against_ollama():
+    pytest.importorskip("autogen_agentchat")
+    pytest.importorskip("autogen_ext.models.openai")
+    need_ollama(VERIFY_MODEL)
+    from autogen_agentchat.agents import AssistantAgent
+    from autogen_ext.models.openai import OpenAIChatCompletionClient
+    from ai_platform.common.framework.autogen_adapter import AutoGenAdapter
+    client = OpenAIChatCompletionClient(
+        model=VERIFY_MODEL, base_url=URL + "/v1", api_key="x", temperature=0, max_tokens=20,
+        model_info={"vision": False, "function_calling": False, "json_output": False,
+                    "family": "unknown", "structured_output": False})
+    adapter = AutoGenAdapter()
+    adapter.initialize({"agent": AssistantAgent("a", model_client=client)})
+    assert "pong" in adapter.execute({"input": PONG})["output"].lower()
+
+
+@pytest.mark.parametrize("by_name", [False, True])
+def test_semantic_kernel_function_against_ollama(by_name):
+    pytest.importorskip("semantic_kernel")
+    need_ollama(VERIFY_MODEL)
+    from openai import AsyncOpenAI
+    from semantic_kernel import Kernel
+    from semantic_kernel.connectors.ai.open_ai import OpenAIChatCompletion
+    from semantic_kernel.connectors.ai.open_ai import OpenAIChatPromptExecutionSettings
+    from ai_platform.common.framework.semantic_kernel_adapter import SemanticKernelAdapter
+    kernel = Kernel()
+    kernel.add_service(OpenAIChatCompletion(
+        ai_model_id=VERIFY_MODEL, service_id="d",
+        async_client=AsyncOpenAI(base_url=URL + "/v1", api_key="x")))
+    function = kernel.add_function(
+        "p", function_name="say", prompt="{{$input}}",
+        prompt_execution_settings=OpenAIChatPromptExecutionSettings(
+            service_id="d", max_tokens=20, temperature=0))
+    adapter = SemanticKernelAdapter()
+    adapter.initialize({"kernel": kernel, "function": ("p", "say") if by_name else function})
+    result = adapter.execute({"input": {"input": PONG}})
+    assert "pong" in result["output"].lower()
+
+
+def test_langroid_task_against_ollama():
+    pytest.importorskip("langroid")
+    need_ollama(VERIFY_MODEL)
+    import langroid as lr
+    import langroid.language_models as lm
+    from ai_platform.common.framework.langroid_adapter import LangroidAdapter
+    llm = lm.OpenAIGPTConfig(chat_model="ollama/" + VERIFY_MODEL, api_base=URL + "/v1",
+                             chat_context_length=4096, max_output_tokens=20, temperature=0)
+    agent = lr.ChatAgent(lr.ChatAgentConfig(llm=llm, system_message="Answer briefly."))
+    adapter = LangroidAdapter()
+    adapter.initialize({"task": lr.Task(agent, interactive=False, single_round=True)})
+    assert "pong" in adapter.execute({"input": PONG, "turns": 2})["output"].lower()

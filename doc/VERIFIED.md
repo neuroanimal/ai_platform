@@ -10,7 +10,7 @@ without the Back-End pins; see `PYTHON_VERSIONS.md`.
 - not verified / not working: not installed, no key, or known to fail
 - unknown: not established
 
-Rows: verified live 40, fakes only 8, not verified / not working 7, unknown 10.
+Rows: verified live 42, fakes only 7, not verified / not working 7, unknown 13.
 
 
 ## ML adapters
@@ -40,7 +40,9 @@ Rows: verified live 40, fakes only 8, not verified / not working 7, unknown 10.
 |---|---|---|---|---|
 | LangChain, LangGraph, OpenAI Agents SDK, Google ADK, PydanticAI | verified live | 2026-12-14 | .venv.ai313 | night runs 06 and 29, Ollama; tool calling with llama3.1:8b, qwen3:4b-instruct, qwen2.5:3b: tool called and answer correct in every run (two simple tools) |
 | CrewAI, langchain-openai (ChatOpenAI) | verified live | 2026-12-14 | .venv.ai-free | night runs 21 and 29; they do not install in .venv.ai313 (Back-End pins) |
-| AutoGen, Haystack (framework adapter), Semantic Kernel, Griptape, Langroid, Outlines, AutoGPT | fakes only | 2026-12-13 | .venv.ai313 | night run 06: stand-in objects only |
+| Haystack (framework adapter) 3.2.0, Griptape 1.14.0, Outlines 1.3.3 | verified live | 2026-12-14 | .venv.ai313 | night run 36, Ollama qwen2.5:3b through the OpenAI-compatible endpoint (Outlines through the ollama client) |
+| AutoGen 0.7.5, Semantic Kernel 1.48.0, Langroid 0.71.1 | verified live | 2026-12-14 | .venv.ai-free | night run 36, Ollama qwen2.5:3b; they do not install in .venv.ai313 (Back-End pins: protobuf, mcp, faker) |
+| AutoGPT | unknown | - | - | adapter is a deliberate NotImplementedError; PyPI autogpt is an unrelated 0.0.1 placeholder |
 | GradientJ, LangDock, Akka | unknown | - | - | no night-run result mentions them |
 
 ## RAG
@@ -49,7 +51,9 @@ Rows: verified live 40, fakes only 8, not verified / not working 7, unknown 10.
 |---|---|---|---|---|
 | native, Haystack, LlamaIndex, LangChain, DSPy, LightRAG | verified live | 2026-12-13 | .venv.ai313 | night run 08, Ollama bge-m3, 12 documents and 16 queries; reports in doc/report/benchmarks/2026-12-13/ |
 | txtai | verified live | 2026-12-13 | .venv.ai313 | night run 08, with its own MiniLM model (cannot call Ollama) |
-| Canopy, Embedchain, RAGFlow, Verba | unknown | - | - | no night-run result mentions them |
+| Embedchain | unknown | - | - | night run 36: 0.1.128 resolves only in .venv.ai-free and would downgrade langchain, openai, pydantic there; not installed |
+| Canopy, Verba | unknown | - | - | night run 36: canopy-sdk does not resolve or build, goldenverba has no release for Python 3.13; adapters are NotImplementedError |
+| RAGFlow | unknown | - | - | no night-run result mentions it |
 
 ## Vector databases
 

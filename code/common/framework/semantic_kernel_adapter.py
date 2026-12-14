@@ -5,9 +5,10 @@ Configuration: ``kernel`` (``semantic_kernel.Kernel``) and ``function``
 ``execute({"input": {...}})`` calls ``await kernel.invoke(function, **input)``;
 ``output`` is ``str(FunctionResult)``.
 
-Not verified against an installed Semantic Kernel here (the package was not
-installed when this was written); unit tests drive it with a stand-in
-object. Previously a stub echoing the task; the class name and the
+Verified against semantic-kernel 1.48.0 on 2026-12-14 (.venv.ai-free; not installable in .venv.ai313 - needs mcp<2 against the Back-End pin): a real agent on a local Ollama
+(qwen2.5:3b, OpenAI-compatible endpoint) answered through ``execute``; see
+``test/functional/integration_test/``. Both a ``KernelFunction`` and a ``(plugin, function)`` pair work. Unit tests also drive it with a
+stand-in object. Previously a stub echoing the task; the class name and the
 FrameworkAdapter methods are unchanged.
 """
 

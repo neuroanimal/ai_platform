@@ -9,6 +9,9 @@ raises ``NotImplementedError``. Working alternatives: ``LangGraphAdapter``,
 ``AutoGenAdapter``, ``CrewAIAdapter``.
 
 The class name is kept so that registries and imports do not break.
+
+Checked 2026-12-14: on PyPI the ``autogpt`` package resolves to 0.0.1 (an unrelated
+placeholder), so there is no library to verify an adapter against.
 """
 
 from typing import Any, Dict

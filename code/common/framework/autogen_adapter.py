@@ -5,9 +5,10 @@ Configuration: ``agent`` - an AutoGen AgentChat agent or team (e.g.
 ``await agent.run(task=input)`` to completion; ``output`` is the content of
 the last message of the ``TaskResult``.
 
-Not verified against an installed AutoGen here (the package was not
-installed when this was written); unit tests drive it with a stand-in
-object. Previously a stub echoing the task; the class name and the
+Verified against autogen-agentchat 0.7.5 (autogen-ext 0.7.5) on 2026-12-14 (.venv.ai-free; not installable in .venv.ai313 - autogen-core pins protobuf~=5.29): a real agent on a local Ollama
+(qwen2.5:3b, OpenAI-compatible endpoint) answered through ``execute``; see
+``test/functional/integration_test/``. Unit tests also drive it with a
+stand-in object. Previously a stub echoing the task; the class name and the
 FrameworkAdapter methods are unchanged.
 """
 

@@ -15,7 +15,11 @@ Configuration:
 
 Embedchain's development moved to the mem0 project; this adapter targets
 the last ``embedchain`` releases and is not verified against an installed
-package here. Previously a stub returning a fabricated answer; the class
+package here. Checked 2026-12-14: embedchain 0.1.128 resolves only in .venv.ai-free and
+would downgrade langchain 1.6 to 0.3, langchain-openai, openai 2.x to 1.x,
+huggingface-hub and pydantic there (58 packages, about 42 MB), breaking the
+CrewAI and langchain tests, so it was not installed; in .venv.ai313 pip
+resolves only the obsolete embedchain 0.0.18. Previously a stub returning a fabricated answer; the class
 name and the RAGAdapter methods are unchanged.
 """
 

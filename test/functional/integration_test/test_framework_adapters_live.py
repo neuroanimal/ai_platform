@@ -314,3 +314,77 @@ def test_tool_calling_pydantic_ai(model):
     adapter.initialize({"agent": agent})
     check_tool_calling("PydanticAI", model,
                        Ask(probe, lambda q: adapter.execute({"input": q})["output"]))
+
+
+# ---- adapters verified on 2026-12-14 (task 36_unverified_adapters) against qwen2.5:3b
+VERIFY_MODEL = os.environ.get("AI_PLATFORM_VERIFY_MODEL", "qwen2.5:3b")
+PONG = "Reply with the single word: pong"
+
+
+def need_verify_model(*modules):
+    """Skip unless the modules import and Ollama serves VERIFY_MODEL."""
+    for name in modules:
+        if not importlib.util.find_spec(name.split(".")[0]):
+            pytest.skip(f"{name} not installed")
+    probe = OllamaAdapter()
+    probe.initialize({"base_url": URL, "model": VERIFY_MODEL})
+    health = probe.health()
+    if not health["reachable"]:
+        pytest.skip(f"Ollama not running at {URL}")
+    if VERIFY_MODEL not in health["models"]:
+        pytest.skip(f"model {VERIFY_MODEL!r} not installed in Ollama")
+
+
+def test_haystack_pipeline_against_ollama():
+    need_verify_model("haystack")
+    from haystack import Pipeline
+    from haystack.components.builders import ChatPromptBuilder
+    from haystack.components.generators.chat import OpenAIChatGenerator
+    from haystack.dataclasses import ChatMessage
+    from haystack.utils import Secret
+    from ai_platform.common.framework.haystack_adapter import HaystackAdapter
+    generator = OpenAIChatGenerator(model=VERIFY_MODEL, api_key=Secret.from_token("x"),
+                                    api_base_url=URL + "/v1",
+                                    generation_kwargs={"max_tokens": 20, "temperature": 0})
+    pipeline = Pipeline()
+    pipeline.add_component("b", ChatPromptBuilder(template=[ChatMessage.from_user("{{q}}")],
+                                                  required_variables=["q"]))
+    pipeline.add_component("g", generator)
+    pipeline.connect("b.prompt", "g.messages")
+    adapter = HaystackAdapter()
+    adapter.initialize({"pipeline": pipeline})
+    result = adapter.execute({"input": {"b": {"q": PONG}}})
+    assert "pong" in result["output"]["g"]["replies"][0].text.lower()
+
+
+def test_griptape_agent_against_ollama():
+    need_verify_model("griptape")
+    from griptape.drivers.prompt.openai import OpenAiChatPromptDriver
+    from griptape.structures import Agent
+    from ai_platform.common.framework.griptape_adapter import GriptapeAdapter
+    agent = Agent(prompt_driver=OpenAiChatPromptDriver(
+        model=VERIFY_MODEL, base_url=URL + "/v1", api_key="x", max_tokens=20, temperature=0),
+        tools=[])
+    adapter = GriptapeAdapter()
+    adapter.initialize({"structure": agent})
+    assert "pong" in adapter.execute({"input": PONG})["output"].lower()
+
+
+def test_outlines_generator_against_ollama():
+    need_verify_model("outlines", "ollama")
+    import json
+    import ollama
+    import outlines
+    from pydantic import BaseModel
+    from ai_platform.common.framework.outlines_adapter import OutlinesAdapter
+
+    class Answer(BaseModel):
+        city: str
+
+    model = outlines.from_ollama(ollama.Client(host=URL), VERIFY_MODEL)
+    adapter = OutlinesAdapter()
+    adapter.initialize({"generator": outlines.Generator(model, Answer)})
+    result = adapter.execute({"input": "Capital of France? Answer as JSON.",
+                              "kwargs": {"options": {"temperature": 0, "num_predict": 40}}})
+    # Outlines 1.x returns the constrained output as a JSON string, not a parsed object
+    assert json.loads(result["output"])["city"] == "Paris"

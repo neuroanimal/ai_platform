@@ -12,6 +12,9 @@ functionality that does work:
   Weaviate backend, driven through this platform's ports.
 
 The class name is kept so that registries and imports do not break.
+
+Checked 2026-12-14: ``goldenverba`` has no installable release for Python 3.13 (pip
+finds no matching version in either venv), so it stays unimplemented.
 """
 
 from typing import Any, Dict, List

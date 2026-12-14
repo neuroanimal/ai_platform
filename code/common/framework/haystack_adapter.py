@@ -5,9 +5,10 @@ connected with Haystack's API). ``execute({"input": {component: {param: value}}}
 calls ``pipeline.run(input)``; ``output`` is the result dict.
 (For retrieval-augmented QA see ``common/rag/haystack_rag_adapter.py``.)
 
-Not verified against an installed Haystack here (the package was not
-installed when this was written); unit tests drive it with a stand-in
-object. Previously a stub echoing the task; the class name and the
+Verified against haystack-ai 3.2.0 on 2026-12-14 (.venv.ai313): a real agent on a local Ollama
+(qwen2.5:3b, OpenAI-compatible endpoint) answered through ``execute``; see
+``test/functional/integration_test/``. The result dict is returned as is (replies are ``ChatMessage`` objects). Unit tests also drive it with a
+stand-in object. Previously a stub echoing the task; the class name and the
 FrameworkAdapter methods are unchanged.
 """
 
