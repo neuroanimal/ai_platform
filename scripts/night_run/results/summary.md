@@ -33,3 +33,9 @@
 | 30_ontology_open_items | done | 02:11 | 02:25 | 15 | 0 | 6d59331 |
 | 31_diachrony_first_slice | done | 02:25 | 02:34 | 9 | 0 | 80ccadf |
 | 32_docs_consolidation | done | 02:34 | 02:38 | 4 | 0 | 99a3507 |
+| 33_static_checks | done | 02:39 | 02:48 | 10 | 0 | 1d0a518 |
+| 34_wire_access | done | 02:48 | 03:03 | 15 | 0 | 78c9301 |
+| 35_tool_calling_harder | done | 03:03 | 03:14 | 11 | 0 | 368f54c |
+| 36_unverified_adapters | done | 03:14 | 03:26 | 13 | 0 | b794004 |
+| 37_diachrony_stability | done | 03:26 | 03:34 | 8 | 0 | de85d55 |
+| 38_todo_refresh | done | 03:34 | 03:49 | 16 | 0 | e15e8d3 |
