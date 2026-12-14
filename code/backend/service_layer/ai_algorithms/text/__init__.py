@@ -14,6 +14,8 @@ from .english_sentiment import SentimentResult, sentiment, noun_phrases
 from .diachrony import Diachrony, split_by_period, WordChange, FrequencyChange
 from .diachrony_prep import normalise_spelling, lemmatise_texts, Lemmatizer
 from .diachrony_stability import stable_semantic_change, StabilityReport, StableWordChange
+from .diachrony_bootstrap import (bootstrap_semantic_change, beyond_baseline, BootstrapReport,
+                                  BootstrapWord)
 from .corpora import (Corpus, Document, from_huggingface, from_wikipedia, from_folder,
                       from_sjp, SJP_SOURCES)
 
@@ -23,6 +25,10 @@ __all__ = [
     'lemmatise_texts',
     'Lemmatizer',
     'stable_semantic_change',
+    'bootstrap_semantic_change',
+    'beyond_baseline',
+    'BootstrapReport',
+    'BootstrapWord',
     'StabilityReport',
     'StableWordChange',
     'split_by_period',

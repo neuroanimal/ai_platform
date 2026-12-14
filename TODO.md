@@ -22,7 +22,11 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
    - done in night run 37: spelling rules (`diachrony_prep.py`), lemmas, 5-seed stability
      (`diachrony_stability.py`); top-30 overlap 0.50 to 0.61, so only the top 3 to 5 are reproducible;
      open: bootstrap over documents, lemma vote picks `tenże` for `ten`, `tedy`-type archaisms;
-   - more than two slices on a real corpus (17th, 18th, 19th c.) and a per-genre control;
+   - DONE 2026-12-14 (task 41): three slices (17th, 18th, 19th c., Wolne Lektury, epoch as date proxy),
+     bootstrap over paragraphs and over books (`diachrony_bootstrap.py`), genre baseline in the 19th c.;
+     result `doc/report/diachrony_slices.html`: top-30 overlap 0.05 to 0.11, equal to the genre baseline,
+     so no change is stable beyond genre; open: bigger slices (the 17th c. has only 5 prose books),
+     real dates instead of epochs, more than 20 replicates, a lemma or frequency based control;
    - a provider with `supports_diachronic=True` once stable (it stays `False` today);
    - DONE 2026-12-14 (task 40): `Corpus` plugged into `TextMining`, `Diachrony.fit(corpus, edges=...)` and `lemmatise_texts`; lemma vote prefers the form itself.
 
