@@ -44,3 +44,8 @@
 | 41_diachrony_slices | done | 08:02 | 08:30 | 28 | 0 | a89add8 |
 | 42_interfaces_tests | done | 08:30 | 08:33 | 4 | 0 | e410ea9 |
 | 43_refresh | done | 08:33 | 08:38 | 5 | 0 | 2954906 |
+| 44_venv_py39 | done | 11:47 | 12:25 | 39 | 0 | 000a702 |
+| 45_free_venv_extras | done | 12:25 | 12:46 | 21 | 0 | 2b67475 |
+| 46_ray | done | 12:46 | 12:49 | 3 | 0 | 8311813 |
+| 47_zero_shot_nli | done | 12:49 | 13:05 | 16 | 0 | b9f5016 |
+| 48_bentoml_ray_todo | done | 13:05 | 13:13 | 8 | 0 | 3acfb9e |
