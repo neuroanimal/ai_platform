@@ -21,9 +21,9 @@ independent venvs (see ``PYTHON_VERSIONS.md``):
 - ``autogluon``: ``~/repo/.venv.ai-free`` (Python 3.13), run 2026-12-13;
 - ``pycaret``: ``~/repo/.venv.ai311`` (Python 3.11, PyCaret 3.3.2), run for classification
   and regression on 2026-12-14 (``test_py311_venv_live.py``);
-- ``autosklearn``: NOT verified. auto-sklearn 0.15 needs scikit-learn < 0.25, which has no
-  wheel for Python 3.11 and does not build there, so the backend is written against the
-  library's documented API only.
+- ``autosklearn``: ``~/repo/.venv.ai39`` (Python 3.9, auto-sklearn 0.15.0, scikit-learn 0.24.2).
+  It does not install on 3.11 (no scikit-learn 0.24 wheel); the calling script needs an
+  ``if __name__ == "__main__"`` guard.
 
 Scores are comparable inside one leaderboard only: higher is better, accuracy
 for ``classification`` and R^2 for ``regression`` where the backend reports it
@@ -313,13 +313,13 @@ class AutoML:
         return result
 
     def _fit_autosklearn(self, X, y, task, budget) -> AutoMLResult:
-        """auto-sklearn (UNVERIFIED: no installable Python for it, see the module docstring)."""
+        """auto-sklearn 0.15 (verified in ``~/repo/.venv.ai39``, Python 3.9; call it under ``if __name__ == \"__main__\"``, dask spawns processes)."""
         import autosklearn.classification  # ty: ignore[import-not-found]  optional library, installed only in .venv.ai311; imported lazily
         import autosklearn.regression  # ty: ignore[import-not-found]  optional library, installed only in .venv.ai311; imported lazily
         cls = (autosklearn.classification.AutoSklearnClassifier if task == "classification"
                else autosklearn.regression.AutoSklearnRegressor)
         automl = cls(time_left_for_this_task=max(int(budget), 30), seed=self.random_state,
-                     n_jobs=self.n_jobs, memory_limit=None)
+                     n_jobs=self.n_jobs, memory_limit=3072)  # None fails in auto-sklearn 0.15 (assert memory_limit > 0)
         automl.fit(X, y)
         board = automl.leaderboard()
         metric = "accuracy" if task == "classification" else "r2"

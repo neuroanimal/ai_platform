@@ -152,7 +152,7 @@ about 1.1 GB.
 | `pytest`, `ai_platform` | installed. `pip install -e` is refused (`requires-python >= 3.13`), so the editable finder and the two `.pth` files were copied from `.venv.ai313` (the finder maps `ai_platform` to `code/`) |
 | `pycaret` 3.3.2 | installed (numpy 1.26.4, scikit-learn 1.4.2); needed `six` added by hand; `automl.py` backend `pycaret` verified for classification and regression |
 | `datapane` 0.17.0 | installed; needed `pyarrow<15` (pyarrow 26 requires numpy 2, pycaret needs numpy 1); `DatapaneAdapter` writes a report page. The page loads its JS and CSS from `datapane-cdn.com`, so rendering was not checked |
-| `auto-sklearn` 0.15.0 | FAILED: needs `swig` (pip `swig` fixes that) and `setuptools<58` for the metadata, then `scikit-learn` 0.24.2, which has no Python 3.11 wheel and does not build (Cython error). Would need Python 3.9. The `autosklearn` backend stays unverified |
+| `auto-sklearn` 0.15.0 | FAILED: needs `swig` (pip `swig` fixes that) and `setuptools<58` for the metadata, then `scikit-learn` 0.24.2, which has no Python 3.11 wheel and does not build (Cython error). Needs Python 3.9: done in `.venv.ai39` below, backend verified there |
 
 Run its tests (they `importorskip`, so they skip in the other venvs):
 
@@ -161,4 +161,31 @@ cd ~/repo/github/ai_platform
 OMP_NUM_THREADS=2 ~/repo/.venv.ai311/bin/python -m pytest --import-mode=importlib -q -p no:cacheprovider \
   test/functional/integration_test/test_py311_venv_live.py \
   test/basic-structural/static/basic_unit_test/common/test_visualization_adapters.py
+```
+
+## `.venv.ai39` (Python 3.9.25, independent, added 2026-12-14)
+
+`~/repo/.venv.ai39` is a plain `uv` venv with **no symlinks to the Back-End venv and no constraints
+file**, for the packages that need Python 3.9. Do not use it for Back-End work. The interpreter came
+from `uv python install 3.9` (86 MB on disk, one download); the venv is about 1.4 GB (torch 161 MB,
+torchvision 14 MB, the rest under 15 MB each). `/mnt/c` stayed at 152 GB free.
+
+`ai_platform` is wired as in `.venv.ai311` (`-e` is refused by `requires-python >= 3.13`): the editable
+finder and the two `.pth` files were copied from that venv. Pins kept in `/tmp/c39.txt` while installing:
+`numpy==1.23.5 scipy==1.9.3 pandas==1.5.3 scikit-learn==0.24.2` (without them auto-sklearn's resolve
+picked numpy 2.0.2, which scikit-learn 0.24 cannot use).
+
+| package | result |
+|---|---|
+| `pytest`, `pytest-xdist`, `swig`, `setuptools<58` | installed |
+| `auto-sklearn` 0.15.0 | installed (pyrfr built with the pip `swig`); `automl.py` backend `autosklearn` verified for classification and regression. Two fixes: `memory_limit=None` fails an assert in 0.15 (now 3072), and a script that calls it needs an `if __name__ == "__main__"` guard because dask spawns processes |
+| `polyglot` 16.7.4, `PyICU` 2.17, `pycld2`, `morfessor` | installed; PyICU built against the system ICU 74.2 headers (no sudo needed). Language detection, sentence and word splitting work. **The model server `polyglot.cs.stonybrook.edu` answers 403 on every path** (and `index.json` only survives in the Wayback Machine), so NER, transliteration and morphology models for pl and en could not be fetched (they are small: ner2 about 265 kB, morph2 about 115 kB, transliteration2 pl 212 kB) and `polyglot_nlp.py` leaves those three unverified |
+| `allennlp` 2.10.1 | installed with the CPU index `https://download.pytorch.org/whl/cpu` (torch 1.11.0+cpu). Needed `pydantic<1.9` and `typing-extensions==4.5.0` by hand (spacy 3.2 fails to import otherwise). `allennlp-models` (pretrained predictors) was not installed; `text/allennlp_wrapper.py` trains a bag-of-embeddings classifier on a toy set instead, nothing downloaded |
+
+Run its tests (they `importorskip`, so they skip in the other venvs):
+
+```bash
+cd ~/repo/github/ai_platform
+OMP_NUM_THREADS=2 ~/repo/.venv.ai39/bin/python -m pytest --import-mode=importlib -q -p no:cacheprovider \
+  test/functional/integration_test/test_py39_venv_live.py
 ```

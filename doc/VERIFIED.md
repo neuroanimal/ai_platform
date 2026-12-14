@@ -10,7 +10,7 @@ without the Back-End pins; see `PYTHON_VERSIONS.md`.
 - not verified / not working: not installed, no key, or known to fail
 - unknown: not established
 
-Rows: verified live 45, fakes only 8, not verified / not working 7, unknown 13.
+Rows: verified live 48, fakes only 8, not verified / not working 6, unknown 13.
 
 
 ## ML adapters
@@ -145,7 +145,9 @@ Rows: verified live 45, fakes only 8, not verified / not working 7, unknown 13.
 | AutoML: FLAML, MLJAR, H2O, sklearn fallback | verified live | 2026-12-14 | .venv.ai313 | night runs 13 and 24; H2O in its own subprocess |
 | AutoML: AutoGluon | verified live | 2026-12-13 | .venv.ai-free | night run 21 |
 | AutoML: PyCaret | verified live | 2026-12-14 | .venv.ai311 | night run 39, Python 3.11, classification and regression in test_py311_venv_live.py |
-| AutoML: auto-sklearn | not verified / not working | 2026-12-14 | - | needs scikit-learn 0.24 (no wheel for Python 3.11, build fails); would need Python 3.9 |
+| AutoML: auto-sklearn | verified live | 2026-12-14 | .venv.ai39 | night run 44, Python 3.9, classification and regression in test_py39_venv_live.py |
+| Polyglot: language detection, sentences, words | verified live | 2026-12-14 | .venv.ai39 | night run 44; NER, transliteration and morphology unverified: model server returns 403 |
+| AllenNLP text classifier (toy training) | verified live | 2026-12-14 | .venv.ai39 | night run 44, allennlp 2.10 core, no pretrained models |
 | explainable_ai (SHAP, LIME, PC, SCM) | verified live | 2026-12-14 | .venv.ai313 | night run 25, three defects fixed with tests |
 | Documents (MarkItDown), PII (Presidio, Polish recognizers), corpora, English sentiment | verified live | 2026-12-13 | .venv.ai313 | night runs 05 and 12; SJP odmiany are raw lines; clarin-pl polemo2-official not run |
 | Ontology (owlready2, HermiT), SHACL, Oxigraph, LinkML, Wikimedia | verified live | 2026-12-14 | .venv.ai313 | night runs 11 and 30; Pellet, remote IRIs and persistent Oxigraph not tested |
