@@ -39,3 +39,8 @@
 | 36_unverified_adapters | done | 03:14 | 03:26 | 13 | 0 | b794004 |
 | 37_diachrony_stability | done | 03:26 | 03:34 | 8 | 0 | de85d55 |
 | 38_todo_refresh | done | 03:34 | 03:49 | 16 | 0 | e15e8d3 |
+| 39_py311_venv | done | 07:47 | 07:59 | 13 | 0 | 7d0141b |
+| 40_corpus_textmining | done | 07:59 | 08:02 | 3 | 0 | 0cf53fc |
+| 41_diachrony_slices | done | 08:02 | 08:30 | 28 | 0 | a89add8 |
+| 42_interfaces_tests | done | 08:30 | 08:33 | 4 | 0 | e410ea9 |
+| 43_refresh | done | 08:33 | 08:38 | 5 | 0 | 2954906 |
