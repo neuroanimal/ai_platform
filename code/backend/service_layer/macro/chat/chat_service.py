@@ -31,9 +31,13 @@ token count, and stopped when the model loops (the same phrase repeated
 (``generation_guard``). The UI layer turns them into Server-Sent Events.
 
 Models come from local, OpenAI-compatible servers (``PROVIDERS``: Ollama and
-LocalAI); a model id is ``<provider>:<model>``, e.g. ``ollama:qwen2.5:3b``.
+LocalAI) and from the LiteLLM gateway (models named in ``AIP_LITELLM_MODELS``,
+e.g. ``litellm:ollama/qwen2.5:0.5b``); a model id is ``<provider>:<model>``,
+e.g. ``ollama:qwen2.5:3b``.
 Only models the servers report are accepted, and embedding models are not
-offered. No hosted (remote) provider is configured: nothing leaves the machine.
+offered. No hosted (remote) provider is configured: nothing leaves the machine
+unless the user names a hosted model in ``AIP_LITELLM_MODELS`` (LiteLLM routes
+it, with the key from the environment).
 
 Documents: a fixed corpus chosen when the service is created - the files of a
 directory (``.txt`` / ``.md``) or the fictional bilingual QA corpus
@@ -65,6 +69,7 @@ from ai_platform.common.llm.context_window import (
     fit_messages,
 )
 from ai_platform.common.llm.generation_guard import LOOP_REPEATS, guarded_chat, guarded_stream
+from ai_platform.common.llm.litellm_adapter import LiteLLMAdapter
 from ai_platform.common.llm.llm_exception import LLMError
 from ai_platform.common.llm.localai_adapter import LocalAIAdapter
 from ai_platform.common.llm.ollama_adapter import OllamaAdapter
@@ -83,6 +88,10 @@ class Provider:
 PROVIDERS = (
     Provider("ollama", OllamaAdapter, "http://127.0.0.1:11434"),
     Provider("localai", LocalAIAdapter, "http://127.0.0.1:8081"),
+    # LiteLLM gateway: no server address (empty base_url); the models are the
+    # comma-separated names in AIP_LITELLM_MODELS, e.g. "ollama/qwen2.5:0.5b"
+    # gives the model id "litellm:ollama/qwen2.5:0.5b".
+    Provider("litellm", LiteLLMAdapter, ""),
 )
 #: Substrings of model names that are embedding models, not chat models.
 EMBEDDING_MARKERS = ("embed", "bge-")

@@ -76,12 +76,13 @@ print(SupervisedLearning().svm(X, y).train_score)
 
 ### Ways to reach ai_algorithms
 
-All use the same functions (`ai_algorithms/operations.py`). None has authentication:
-they are for local use and bind to 127.0.0.1.
+All use the same functions (`ai_algorithms/operations.py`). They are for local use and bind
+to 127.0.0.1. Only the REST API has an optional key: with `AIP_REST_API_KEY` set, every request
+needs the header `X-API-Key`.
 
 | Interface | Command |
 |---|---|
-| CLI (`ocr`, `translate`, `zero-shot`, `keywords`, `analyze`, `kg-query`) | `python -m ai_platform.backend.ui_layer.cli.ai_algorithms_cli keywords "Bank centralny podniósł stopy." --language pl` |
+| CLI (`ocr`, `translate`, `zero-shot`, `keywords`, `analyze`, `kg-query`, `greedy`, `knapsack`, `lcs`, `viterbi`, `perceptron`, `rnn`, `clip`, `simclr`, `pii`, `documents`) | `python -m ai_platform.backend.ui_layer.cli.ai_algorithms_cli keywords "Bank centralny podniósł stopy." --language pl` |
 | MCP server (FastMCP, stdio) | `python -m ai_platform.backend.ui_layer.mcp.ai_algorithms_mcp_server` (always with `-m`; not yet registered in a real kiro-cli session) |
 | REST API (FastAPI, `/docs`) | `python -m ai_platform.backend.ui_layer.rest.ai_algorithms_api_server --port 8800` |
 | Streamlit app | `streamlit run code/backend/ui_layer/web/streamlit_app/ai_algorithms_app.py` |

@@ -49,15 +49,20 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
 ### Interfaces and access
 - MCP server: registration in a real kiro-cli session was never done.
 - Chat tools: no test with a real model-driven agent run calling the algorithm tools.
-- REST API has no authentication: add an API key header before any non-local use.
-- Not wired into the CLI / MCP server / Streamlit: `algorithms/`, perceptron, RNN, CLIP,
-  SimCLR, PII, documents.
-- `LiteLLMAdapter` is not in the chat_service providers nor in the llm_benchmark provider maps.
+- REST API: the optional `AIP_REST_API_KEY` / `X-API-Key` check exists (task 34) but is a bare
+  shared secret: no TLS, no rate limit, no per-user keys. Not yet tried by a real client over HTTP.
+- Wired in task 34 (CLI, MCP, REST; Streamlit: PII and documents) and tested with fakes or tiny
+  real inputs only: `algorithms/`, perceptron, RNN, CLIP, SimCLR, PII, documents. Never run
+  through a real kiro-cli session, a real CLIP model or a real PDF; the Streamlit documents
+  upload and the REST `/clip` upload with a real image are untested end to end.
+- `LiteLLMAdapter` is in the chat_service providers and the llm_benchmark provider maps (task 34),
+  but only against a stand-in `completion`: not run through the chat UI or a benchmark against
+  a real Ollama / hosted model via LiteLLM (set `AIP_LITELLM_MODELS`).
 - Streamlit: the OCR upload page is not covered by AppTest and was not run on a real image.
 
 ### LLM, agents, RAG
 - `instructor` was installed with `--no-deps` (needs `jiter<0.19`, the Back-End pins 0.19.0);
-  `pip check` complains. Record the exception in `PYTHON_VERSIONS.md`.
+  `pip check` complains. Recorded in `PYTHON_VERSIONS.md` (task 34).
 - Agent adapters still verified only with stand-in objects: AutoGen, Haystack (framework),
   Semantic Kernel, Griptape, Langroid, Outlines, AutoGPT. GradientJ, LangDock, Akka: not
   mentioned in any run.
@@ -67,7 +72,7 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
 - RAG: Canopy, Embedchain, RAGFlow, Verba never run.
 - Anthropic default live model `claude-3-5-haiku-latest` and the xAI, Together and DashScope
   defaults in `api_keys_cli --live` are unverified guesses (override with `AIP_LIVE_MODEL_*`).
-- `.env.example`: the empty `AZURE_OPENAI_ENDPOINT=` breaks DeepEval when copied verbatim to `.env`.
+- `.env.example`: every placeholder is now commented out (`# NAME=`), fixed in task 34.
 
 ### Vector databases, evaluation, low-code, data
 - Lantern and Pinecone not run live; Elasticsearch, OpenSearch, LanceDB, SQLite and txtai have

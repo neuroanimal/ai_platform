@@ -3,37 +3,58 @@
     python -m ai_platform.backend.ui_layer.rest.ai_algorithms_api_server
     python -m ai_platform.backend.ui_layer.rest.ai_algorithms_api_server --port 8800
 
-SECURITY: THERE IS NO AUTHENTICATION. Anyone who can reach the port can run
-OCR, translation and the other operations on this machine and use its CPU and
-models. The server therefore binds to 127.0.0.1 by default; do not bind it to
-another address or put it behind a public proxy without adding authentication.
+SECURITY: by default THERE IS NO AUTHENTICATION. Anyone who can reach the port
+can run OCR, translation and the other operations on this machine and use its
+CPU and models. The server therefore binds to 127.0.0.1 by default.
+Optional API key: when the environment variable ``AIP_REST_API_KEY`` is set,
+EVERY request (including ``/docs``) must carry the header ``X-API-Key`` with that
+value, otherwise it is answered with HTTP 401. The variable is read on each request.
+A key is a minimal protection (no TLS, no rate limit): still do not expose the
+port on a public address without a reverse proxy that terminates TLS.
 Uploaded files are written to a temporary file that is removed after the call;
 ``/kg-query`` takes the Turtle graph as an upload and never reads a path of the
 server's filesystem.
 
 Endpoints (the same operations as ``ai_algorithms_cli``, logic in
 ``ai_algorithms.operations``): POST /ocr (multipart upload), /translate,
-/zero-shot, /keywords, /analyze, POST /kg-query (multipart upload), GET /methods.
+/zero-shot, /keywords, /analyze, POST /kg-query (multipart upload), /greedy,
+/knapsack, /lcs, /viterbi, /perceptron, /rnn, /simclr, /pii, POST /clip (multipart
+upload of images), POST /documents (multipart upload), GET /methods.
 Interactive OpenAPI documentation: ``/docs``. A failing operation (missing model
 or library, bad file) is answered with HTTP 422 and a message, not a crash.
 """
 
 import argparse
+import hmac
 import os
 import tempfile
 from typing import Any, Callable, Dict, List, Optional
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from ai_platform.backend.service_layer.ai_algorithms import operations
 
 app = FastAPI(
     title="ai_algorithms API",
-    description="OCR, translation, zero-shot, keywords, linguistic analysis and "
-                "knowledge-graph queries. NO AUTHENTICATION: local use only.")
+    description="OCR, translation, zero-shot, keywords, linguistic analysis, "
+                "knowledge-graph queries and more. No authentication unless "
+                "AIP_REST_API_KEY is set (then X-API-Key is required): local use.")
 
 _EXPECTED_ERRORS = (ValueError, ImportError, OSError, RuntimeError)
+API_KEY_ENV = "AIP_REST_API_KEY"
+
+
+@app.middleware("http")
+async def require_api_key(request: Request, call_next):
+    """With ``AIP_REST_API_KEY`` set, reject every request without the matching ``X-API-Key``."""
+    expected = os.environ.get(API_KEY_ENV)
+    if expected:
+        given = request.headers.get("x-api-key", "")
+        if not hmac.compare_digest(given.encode("utf-8"), expected.encode("utf-8")):
+            return JSONResponse({"detail": "missing or wrong X-API-Key"}, status_code=401)
+    return await call_next(request)
 
 
 def _run(name: str, func: Callable[..., Dict[str, Any]], *args) -> Dict[str, Any]:
@@ -91,6 +112,74 @@ class AnalyzeRequest(BaseModel):
     language: str = "pl"
 
 
+class GreedyRequest(BaseModel):
+    """Body of POST /greedy."""
+    X: List[List[float]]
+    y: List[Any]
+    n_features: Optional[int] = Field(default=None, ge=1)
+    cv: int = Field(default=3, ge=2)
+    min_gain: float = 0.0
+
+
+class KnapsackRequest(BaseModel):
+    """Body of POST /knapsack."""
+    values: List[float] = Field(min_length=1)
+    weights: List[float] = Field(min_length=1)
+    capacity: float
+    method: str = "dp"
+
+
+class LcsRequest(BaseModel):
+    """Body of POST /lcs."""
+    a: str
+    b: str
+
+
+class ViterbiRequest(BaseModel):
+    """Body of POST /viterbi."""
+    observations: List[int] = Field(min_length=1)
+    start_prob: List[float]
+    trans_prob: List[List[float]]
+    emit_prob: List[List[float]]
+
+
+class PerceptronRequest(BaseModel):
+    """Body of POST /perceptron."""
+    X: List[List[float]]
+    y: List[Any]
+    predict: Optional[List[List[float]]] = None
+    lr: float = 1.0
+    max_epochs: int = Field(default=100, ge=1)
+
+
+class RnnRequest(BaseModel):
+    """Body of POST /rnn (X = list of sequences, each a list of feature vectors)."""
+    X: List[Any]
+    y: List[Any]
+    predict: Optional[List[Any]] = None
+    cell: str = "gru"
+    hidden: int = Field(default=32, ge=1)
+    epochs: int = Field(default=30, ge=1)
+    seed: int = 0
+
+
+class SimclrRequest(BaseModel):
+    """Body of POST /simclr (X = images as nested lists)."""
+    X: List[Any]
+    epochs: int = Field(default=10, ge=1)
+    embedding: int = Field(default=16, ge=1)
+    seed: int = 0
+
+
+class PiiRequest(BaseModel):
+    """Body of POST /pii."""
+    text: str
+    language: str = "pl"
+    anonymize: bool = False
+    operator: str = "replace"
+    entities: Optional[List[str]] = None
+
+
 @app.post("/ocr")
 def ocr(image: UploadFile = File(...), engine: str = Form("tesseract"),
         lang: str = Form("pol+eng"), handwriting: bool = Form(False),
@@ -133,6 +222,84 @@ def kg_query(ttl: UploadFile = File(...), sparql: str = Form(...)) -> Dict[str, 
     return _run_on_upload("kg-query", ttl, ".ttl", operations.kg_query, sparql)
 
 
+@app.post("/greedy")
+def greedy(req: GreedyRequest) -> Dict[str, Any]:
+    """Greedy forward feature selection (logistic regression, cross-validated accuracy)."""
+    return _run("greedy", operations.greedy_select, req.X, req.y, req.n_features, req.cv,
+                req.min_gain)
+
+
+@app.post("/knapsack")
+def knapsack(req: KnapsackRequest) -> Dict[str, Any]:
+    """0/1 knapsack. method: dp (exact, integer weights) or greedy."""
+    return _run("knapsack", operations.knapsack, req.values, req.weights, req.capacity,
+                req.method)
+
+
+@app.post("/lcs")
+def lcs(req: LcsRequest) -> Dict[str, Any]:
+    """Longest common subsequence of two strings."""
+    return _run("lcs", operations.lcs, req.a, req.b)
+
+
+@app.post("/viterbi")
+def viterbi(req: ViterbiRequest) -> Dict[str, Any]:
+    """Most probable hidden-state path of an HMM."""
+    return _run("viterbi", operations.viterbi, req.observations, req.start_prob,
+                req.trans_prob, req.emit_prob)
+
+
+@app.post("/perceptron")
+def perceptron(req: PerceptronRequest) -> Dict[str, Any]:
+    """Train a Rosenblatt perceptron; optionally classify the rows of ``predict``."""
+    return _run("perceptron", operations.perceptron, req.X, req.y, req.predict, req.lr,
+                req.max_epochs)
+
+
+@app.post("/rnn")
+def rnn(req: RnnRequest) -> Dict[str, Any]:
+    """Train an RNN / GRU / LSTM sequence classifier (needs torch)."""
+    return _run("rnn", operations.rnn, req.X, req.y, req.predict, req.cell, req.hidden,
+                req.epochs, req.seed)
+
+
+@app.post("/simclr")
+def simclr(req: SimclrRequest) -> Dict[str, Any]:
+    """SimCLR pre-training on unlabelled images; returns the loss history and embeddings."""
+    return _run("simclr", operations.simclr, req.X, req.epochs, req.embedding, req.seed)
+
+
+@app.post("/pii")
+def pii(req: PiiRequest) -> Dict[str, Any]:
+    """Detect personal data in a text, or anonymise it (``anonymize`` true)."""
+    return _run("pii", operations.pii, req.text, req.language, req.anonymize, req.operator,
+                req.entities)
+
+
+@app.post("/clip")
+def clip(images: List[UploadFile] = File(...), labels: str = Form(""), query: str = Form(""),
+         top_k: int = Form(5), model: str = Form("")) -> Dict[str, Any]:
+    """CLIP on uploaded images: ``labels`` (comma-separated) classifies, ``query`` searches."""
+    paths: List[str] = []
+    try:
+        for upload in images:
+            ext = os.path.splitext(upload.filename or "")[1].lower() or ".png"
+            with tempfile.NamedTemporaryFile(suffix=ext, delete=False) as tmp:
+                tmp.write(upload.file.read())
+                paths.append(tmp.name)
+        wanted = [x.strip() for x in labels.split(",") if x.strip()] or None
+        return _run("clip", operations.clip, paths, wanted, query or None, top_k, model or None)
+    finally:
+        for path in paths:
+            os.unlink(path)
+
+
+@app.post("/documents")
+def documents(document: UploadFile = File(...)) -> Dict[str, Any]:
+    """Convert an uploaded document (PDF, DOCX, XLSX, PPTX, HTML) to Markdown."""
+    return _run_on_upload("documents", document, ".pdf", operations.documents)
+
+
 @app.get("/methods")
 def methods() -> Dict[str, List[str]]:
     """All methods of the ai_algorithms API, grouped by category."""
@@ -146,7 +313,8 @@ def main(argv: Optional[list] = None) -> None:
     import uvicorn  # pylint: disable=import-outside-toplevel
     parser = argparse.ArgumentParser(description=__doc__.split("\n", maxsplit=1)[0])
     parser.add_argument("--host", default="127.0.0.1",
-                        help="bind address (default 127.0.0.1; there is NO authentication)")
+                        help="bind address (default 127.0.0.1; set AIP_REST_API_KEY "
+                             "to require an X-API-Key header, otherwise NO authentication)")
     parser.add_argument("--port", type=int, default=8800)
     args = parser.parse_args(argv)
     uvicorn.run(app, host=args.host, port=args.port)

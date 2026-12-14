@@ -80,6 +80,7 @@ from ai_platform.backend.service_layer.macro.llm_benchmark.screening_service imp
     screen_benchmark_report,
 )
 from ai_platform.common.llm.anthropic_adapter import AnthropicAdapter
+from ai_platform.common.llm.litellm_adapter import LiteLLMAdapter
 from ai_platform.common.llm.localai_adapter import LocalAIAdapter
 from ai_platform.common.llm.ollama_adapter import OllamaAdapter
 from ai_platform.common.llm.openai_adapter import OpenAIAdapter
@@ -91,11 +92,13 @@ PROVIDERS = {
     "openai-compatible": OpenAICompatibleAdapter,
     "openai": OpenAIAdapter,
     "anthropic": AnthropicAdapter,
+    "litellm": LiteLLMAdapter,
 }
 #: Judges: remote providers recommended (a strong model), local ones work too.
 JUDGE_PROVIDERS = {"anthropic": AnthropicAdapter, "openai": OpenAIAdapter,
                    "google": GoogleAdapter, "bedrock": BedrockAdapter,
-                   "openai-compatible": OpenAICompatibleAdapter, "ollama": OllamaAdapter}
+                   "openai-compatible": OpenAICompatibleAdapter, "ollama": OllamaAdapter,
+                   "litellm": LiteLLMAdapter}
 DEFAULT_MODELS = ["qwen25-05b-localai", "qwen25-15b-localai", "bielik-15b-localai"]
 
 

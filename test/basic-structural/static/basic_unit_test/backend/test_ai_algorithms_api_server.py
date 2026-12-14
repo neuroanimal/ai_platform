@@ -18,7 +18,8 @@ def test_openapi_lists_all_endpoints(client):
     assert client.get("/docs").status_code == 200
     paths = set(client.get("/openapi.json").json()["paths"])
     assert paths == {"/ocr", "/translate", "/zero-shot", "/keywords", "/analyze",
-                     "/kg-query", "/methods"}
+                     "/kg-query", "/methods", "/greedy", "/knapsack", "/lcs", "/viterbi",
+                     "/perceptron", "/rnn", "/clip", "/simclr", "/pii", "/documents"}
 
 
 def test_translate(client, monkeypatch):

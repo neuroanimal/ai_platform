@@ -7,7 +7,8 @@ LOCAL ONLY, NO AUTHENTICATION: it binds to the address Streamlit is given
 and the other models on this machine and upload files to it. Do not expose it.
 
 Pages: OCR (upload an image), translation, zero-shot, keywords, linguistic
-analysis and charts. The first five call the same functions as the command
+analysis, PII (detect or anonymise personal data), documents (upload to
+Markdown) and charts. All but charts call the same functions as the command
 line (``service_layer.ai_algorithms.operations``); the chart page draws with
 the adapters of ``common.visualization``. A missing model or library is shown
 as an error on the page, not as a crash. The app lives in the backend UI layer
@@ -24,7 +25,8 @@ import streamlit as st
 
 from ai_platform.backend.service_layer.ai_algorithms import operations
 
-PAGES = ("OCR", "Translation", "Zero-shot", "Keywords", "Linguistic analysis", "Charts")
+PAGES = ("OCR", "Translation", "Zero-shot", "Keywords", "Linguistic analysis", "PII",
+         "Documents", "Charts")
 CHART_LIBRARIES = {
     "Altair (png)": ("altair_adapter", "AltairAdapter", ".png"),
     "Matplotlib (png)": ("matplotlib_adapter", "MatplotlibAdapter", ".png"),
@@ -130,6 +132,46 @@ def page_analysis() -> None:
             st.dataframe(result["morfeusz"])
 
 
+def page_pii() -> None:
+    """Detect or anonymise personal data."""
+    st.header("PII")
+    text = st.text_area("Text", "Jan Kowalski, PESEL 44051401359, jan@example.com")
+    col1, col2 = st.columns(2)
+    language = col1.selectbox("Language", ["pl", "en"])
+    mode = col2.selectbox("Mode", ["detect", "anonymize"])
+    operator = st.selectbox("Operator", ["replace", "mask", "hash"]) \
+        if mode == "anonymize" else "replace"
+    result = _run(lambda: operations.pii(text, language, mode == "anonymize", operator))
+    if result and "text" in result:
+        st.success(result["text"])
+    elif result:
+        st.table(result["findings"])
+
+
+def page_documents() -> None:
+    """Uploaded document converted to Markdown."""
+    st.header("Documents")
+    upload = st.file_uploader("Document", type=["pdf", "docx", "xlsx", "pptx", "html", "htm"])
+    if upload is None:
+        st.info("Upload a document to convert to Markdown.")
+        return
+
+    def action() -> Dict:
+        suffix = os.path.splitext(upload.name)[1] or ".pdf"
+        with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as handle:
+            handle.write(upload.getvalue())
+        try:
+            return operations.documents(handle.name)
+        finally:
+            os.unlink(handle.name)
+
+    result = _run(action, "Convert")
+    if result:
+        st.text_area("Markdown", result["markdown"], height=300)
+        st.download_button("Download", result["markdown"].encode("utf-8"),
+                           file_name="document.md")
+
+
 def _parse_numbers(raw: str) -> list:
     """Numbers from a comma or space separated string."""
     return [float(item) for item in raw.replace(",", " ").split()]
@@ -170,7 +212,7 @@ def page_charts() -> None:
 
 RENDERERS = {"OCR": page_ocr, "Translation": page_translation, "Zero-shot": page_zero_shot,
              "Keywords": page_keywords, "Linguistic analysis": page_analysis,
-             "Charts": page_charts}
+             "PII": page_pii, "Documents": page_documents, "Charts": page_charts}
 
 
 def main() -> None:

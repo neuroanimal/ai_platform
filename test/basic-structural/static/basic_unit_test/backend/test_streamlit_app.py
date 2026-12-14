@@ -96,3 +96,20 @@ def test_installed_chart_libraries_render_a_file(tmp_path, library, extension):
     path = tmp_path / ("c" + extension)
     adapter.save(str(path))
     assert path.stat().st_size > 500
+
+
+def test_pii_page_detect_and_anonymize(monkeypatch):
+    monkeypatch.setattr(operations, "pii", lambda text, language, anonymize, operator: (
+        {"text": "<EMAIL>"} if anonymize else {"findings": [{"entity_type": "EMAIL_ADDRESS"}]}))
+    app = _open("PII")
+    app.button[0].click().run()
+    assert not app.exception and len(app.table) == 1
+    app.selectbox[1].set_value("anonymize").run()
+    app.button[0].click().run()
+    assert not app.exception and app.success[0].value == "<EMAIL>"
+
+
+def test_documents_page_without_upload_shows_hint():
+    app = _open("Documents")
+    assert not app.exception and app.header[0].value == "Documents"
+    assert "Upload a document" in app.info[0].value

@@ -21,7 +21,9 @@ def test_lists_all_tools():
         async with Client(mcp) as client:
             return {t.name for t in await client.list_tools()}
     assert asyncio.run(go()) == {"ocr", "translate", "zero_shot", "keywords", "analyze",
-                                 "kg_query", "available_methods"}
+                                 "kg_query", "available_methods", "greedy_select", "knapsack",
+                                 "lcs", "viterbi", "perceptron", "rnn", "clip", "simclr",
+                                 "pii", "documents"}
 
 
 def test_available_methods():

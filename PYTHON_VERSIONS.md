@@ -88,6 +88,12 @@ The venvs share packages via symlinks where possible. Packages with compiled ext
   google-cloud-* packages were reinstalled with `--force-reinstall --no-deps`.
   `langchain-openai` (needs langchain-core >= 1.9, BE has 1.2.19) and `crewai`
   (needs `json5~=0.10.0`) conflict with the constraints and are not installed.
+- `instructor` 1.18.0 was installed with `--no-deps`, the one exception to the "never
+  `--no-deps`" rule: `pip install --dry-run` ends in `ResolutionImpossible` because it requires
+  `jiter<0.19` and the Back-End pins `jiter==0.19.0` (`be_constraints.txt`). It is the only
+  conflicting requirement; the rest is already satisfied, the tests pass, and `pip check`
+  reports "instructor requires jiter<0.19" - known and harmless so far. Re-check when
+  instructor or the Back-End's jiter pin changes (night run task 04).
 - spaCy models installed: `pl_core_news_sm`, `pl_core_news_md`, `en_core_web_sm`.
 - Running the tests fast: `pytest-xdist` is installed, so
   `pytest --import-mode=importlib -n 8 test/basic-structural/` (about 4 min with

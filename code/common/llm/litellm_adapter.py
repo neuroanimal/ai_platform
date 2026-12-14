@@ -18,6 +18,11 @@ Configuration keys accepted by ``initialize()``:
     num_retries   LiteLLM's own retries on transient errors, default 0
     temperature, max_tokens   defaults for every call
     completion_fn replacement for ``litellm.completion`` (tests, custom routing)
+    base_url      alias of ``api_base`` (the chat service and the benchmark CLI pass
+                  ``base_url`` to every provider); an empty value is ignored
+    models        list of model names offered by ``list_models()``; when absent the
+                  comma-separated environment variable ``AIP_LITELLM_MODELS`` is used
+                  (LiteLLM cannot list models of a gateway, so they are configured)
 
 Every other keyword argument of ``chat()`` / ``chat_completion()`` is passed
 to ``litellm.completion`` unchanged. ``litellm`` is imported on first use, so
@@ -27,10 +32,10 @@ a missing package raises ``LLMConfigurationError`` naming it.
 import importlib
 import os
 import time
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, Iterator, List, Optional
 
 from ai_platform.common.llm.base import LLMAdapter
-from ai_platform.common.llm.chat_result import ChatResult
+from ai_platform.common.llm.chat_result import ChatResult, StreamChunk
 from ai_platform.common.llm.llm_exception import (
     LLMConfigurationError,
     LLMConnectionError,
@@ -58,6 +63,7 @@ class LiteLLMAdapter(LLMAdapter):  # pylint: disable=too-many-instance-attribute
         self.initialized = False
         self.model: Optional[str] = None
         self.default_params: Dict[str, Any] = {}
+        self._models: List[str] = []
         self._completion: Optional[Callable[..., Any]] = None
 
     def initialize(self, config: Dict[str, Any]) -> None:
@@ -73,6 +79,12 @@ class LiteLLMAdapter(LLMAdapter):  # pylint: disable=too-many-instance-attribute
         self.default_params = {key: config[key] for key in
                                ("temperature", "max_tokens", "api_base")
                                if key in config}
+        if "api_base" not in self.default_params and config.get("base_url"):
+            self.default_params["api_base"] = config["base_url"]
+        configured = config.get("models")
+        if configured is None:
+            configured = os.environ.get("AIP_LITELLM_MODELS", "").split(",")
+        self._models = [m.strip() for m in configured if str(m).strip()]
         self.default_params["timeout"] = float(config.get("timeout", self.DEFAULT_TIMEOUT))
         self.default_params["num_retries"] = int(config.get("num_retries", 0))
         api_key = config.get("api_key") or (
@@ -112,6 +124,37 @@ class LiteLLMAdapter(LLMAdapter):  # pylint: disable=too-many-instance-attribute
         except Exception as exc:  # pylint: disable=broad-exception-caught
             raise self._translate(exc) from exc
         return self._parse(_as_dict(response), model, time.monotonic() - started, allow_empty)
+
+    def list_models(self) -> List[str]:
+        """Models offered by this gateway: the configured ones (see ``models`` above)."""
+        return list(self._models)
+
+    def stream_chat(self, messages: List[Dict[str, str]], **kwargs) -> Iterator[StreamChunk]:
+        """Stream one completion (``litellm.completion(stream=True)``) as ``StreamChunk``s.
+
+        The last chunk carries ``finish_reason`` and, when the provider sends it, ``usage``.
+        """
+        if not self.initialized or self._completion is None:
+            raise LLMNotInitializedError(type(self).__name__)
+        if not isinstance(messages, list) or not messages:
+            raise LLMConfigurationError("messages must be a non-empty list")
+        params = {**self.default_params, **kwargs}
+        model = params.pop("model", self.model)
+        params.setdefault("stream_options", {"include_usage": True})
+        try:
+            for part in self._completion(model=model, messages=messages, stream=True, **params):
+                data = _as_dict(part)
+                choices = data.get("choices") or []
+                delta = (choices[0].get("delta") or {}) if choices else {}
+                yield StreamChunk(
+                    delta.get("content") or "",
+                    choices[0].get("finish_reason") if choices else None,
+                    data.get("usage") or {},
+                    delta.get("reasoning_content") or delta.get("reasoning") or "")
+        except LLMConfigurationError:
+            raise
+        except Exception as exc:  # pylint: disable=broad-exception-caught
+            raise self._translate(exc) from exc
 
     # ------------------------------------------------------------------
     # helpers
