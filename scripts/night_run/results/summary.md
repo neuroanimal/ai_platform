@@ -24,3 +24,12 @@
 | 21_free_venv | done | 21:39 | 22:12 | 34 | 0 | 629f35f |
 | 22_langfuse_live | done | 22:12 | 22:23 | 11 | 0 | 190197a |
 | 23_latex_tables | done | 22:23 | 22:31 | 9 | 0 | 65b6a9d |
+| 24_full_suite_regressions | done | 00:47 | 01:13 | 26 | 0 | 928ca64 |
+| 25_explainable_ai_defects | done | 01:13 | 01:19 | 7 | 0 | 427ce01 |
+| 26_gemini_and_paid_llm_status | done | 01:19 | 01:20 | 2 | 0 | d8ac71c |
+| 27_spacy_nlp_provider | done | 01:20 | 01:26 | 6 | 0 | e6b33f3 |
+| 28_polish_models | done | 01:26 | 02:01 | 35 | 0 | f4c1d92 |
+| 29_tool_calling_agents | done | 02:01 | 02:11 | 11 | 0 | a39606b |
+| 30_ontology_open_items | done | 02:11 | 02:25 | 15 | 0 | 6d59331 |
+| 31_diachrony_first_slice | done | 02:25 | 02:34 | 9 | 0 | 80ccadf |
+| 32_docs_consolidation | done | 02:34 | 02:38 | 4 | 0 | 99a3507 |
