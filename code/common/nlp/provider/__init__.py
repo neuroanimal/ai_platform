@@ -34,6 +34,7 @@ from .validation import (
     validate_provider_configuration,
 )
 from .stanza_provider import StanzaPolishProvider
+from .spacy_provider import SpacyProvider
 from .lifecycle import (
     NLPProviderLifecycle,
     NLPProviderLifecycleSnapshot,
@@ -72,6 +73,7 @@ from .factory import (
 from .stanza_factory import (
     StanzaPolishEngineAdapter,
 )
+from .spacy_factory import SpacyEngineAdapter
 from .provenance_configuration import (
     NLPProvenanceConfigV2,
 )
@@ -126,6 +128,7 @@ __all__ = [
     "ProviderConfigurationReport",
     "validate_provider_configuration",
     "StanzaPolishProvider",
+    "SpacyProvider",
     "NLPProviderLifecycle",
     "NLPProviderLifecycleSnapshot",
     "NLPProviderLifecycleState",
@@ -149,6 +152,7 @@ __all__ = [
     "NLPProviderFactoryResult",
     "NLPProviderFactoryService",
     "StanzaPolishEngineAdapter",
+    "SpacyEngineAdapter",
     "NLPProvenanceConfigV2",
     "NLPProviderTimeoutError",
     "NLPProviderCancelledError",

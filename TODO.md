@@ -53,7 +53,7 @@
      open: plug `Corpus` into `TextMining` and the diachrony work, SJP odmiany parsing;
    - (z8) proprioception: only Gymnasium/MuJoCo body-state environments are close;
      probably out of scope.
-2. Larger tasks: spaCy provider under the NLP contract; Polish TrOCR and a larger
+2. Larger tasks: (spaCy provider done 2026-12-14, see below); Polish TrOCR and a larger
    Polish NLI model; diachrony (below).
 
 ## Integration plan for the 2026-12-12 library list (night run)
@@ -113,8 +113,12 @@ provider reports `False`. Steps when it is taken up:
 
 ## Follow-ups from the 2026-12-12 integration
 
-- spaCy as a provider under the NLP provider contract (`code/common/nlp/provider/`),
-  next to Stanza; today `LinguisticAnalyzer` is a direct wrapper outside the contract.
+- spaCy provider under the NLP contract: DONE (`spacy_provider.py`, `spacy_factory.py`, 2026-12-14).
+  Open: named entities live in `analysis.metadata["named_entities"]` because the canonical model has
+  no entity class or layer; add one to the shared model (add-only) and move them; `analyze_in_context`
+  (execution contract, timeouts) and shared pipelines via ResourceManager like Stanza; make
+  `LinguisticAnalyzer` use the provider; English relations are ClearNLP, not UD (a UD converter would
+  be needed for a common scheme).
 - A Polish handwriting model for TrOCR: the default `microsoft/trocr-small-handwritten`
   is trained on English (IAM) and drops diacritics.
 - The Polish NLI zero-shot is weak with the small default model
