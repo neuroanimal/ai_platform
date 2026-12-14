@@ -10,7 +10,7 @@ without the Back-End pins; see `PYTHON_VERSIONS.md`.
 - not verified / not working: not installed, no key, or known to fail
 - unknown: not established
 
-Rows: verified live 43, fakes only 8, not verified / not working 7, unknown 13.
+Rows: verified live 45, fakes only 8, not verified / not working 7, unknown 13.
 
 
 ## ML adapters
@@ -96,6 +96,7 @@ Rows: verified live 43, fakes only 8, not verified / not working 7, unknown 13.
 | Plotly | verified live | 2026-12-13 | .venv.ai313 | html works; png/svg need kaleido (not installed) |
 | ggplot2 (R) | not verified / not working | 2026-12-13 | - | needs Rscript, not installed |
 | plotnine, pyecharts, folium, great_tables | verified live | 2026-12-13 | .venv.ai313 | night run 16, render to tmp_path; great_tables PNG via Playwright Chromium (night run 23) |
+| datapane (report page, .html) | verified live | 2026-12-14 | .venv.ai311 | night run 39, file content checked; the page loads its JS from datapane-cdn.com, rendering not checked |
 | Matplotlib PGF, PGFPlots .tex | verified live | 2026-12-13 | .venv.ai313 | night run 23: TinyTeX in ~/.TinyTeX, lualatex compile in a pytest test |
 | Grafana, Metabase, Superset, Power BI, Tableau | fakes only | - | .venv.ai313 | test_dashboard_adapters.py, in-process fake servers; none was available live |
 
@@ -143,7 +144,8 @@ Rows: verified live 43, fakes only 8, not verified / not working 7, unknown 13.
 | CLIP | verified live | 2026-12-13 | .venv.ai313 | night run 15: synthetic colour images only, no real photos |
 | AutoML: FLAML, MLJAR, H2O, sklearn fallback | verified live | 2026-12-14 | .venv.ai313 | night runs 13 and 24; H2O in its own subprocess |
 | AutoML: AutoGluon | verified live | 2026-12-13 | .venv.ai-free | night run 21 |
-| AutoML: PyCaret, auto-sklearn | not verified / not working | 2026-12-13 | - | do not install on Python 3.13; backends written from the documented API |
+| AutoML: PyCaret | verified live | 2026-12-14 | .venv.ai311 | night run 39, Python 3.11, classification and regression in test_py311_venv_live.py |
+| AutoML: auto-sklearn | not verified / not working | 2026-12-14 | - | needs scikit-learn 0.24 (no wheel for Python 3.11, build fails); would need Python 3.9 |
 | explainable_ai (SHAP, LIME, PC, SCM) | verified live | 2026-12-14 | .venv.ai313 | night run 25, three defects fixed with tests |
 | Documents (MarkItDown), PII (Presidio, Polish recognizers), corpora, English sentiment | verified live | 2026-12-13 | .venv.ai313 | night runs 05 and 12; SJP odmiany are raw lines; clarin-pl polemo2-official not run |
 | Ontology (owlready2, HermiT), SHACL, Oxigraph, LinkML, Wikimedia | verified live | 2026-12-14 | .venv.ai313 | night runs 11 and 30; Pellet, remote IRIs and persistent Oxigraph not tested |

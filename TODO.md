@@ -12,10 +12,10 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
 
 ## Next, in this order (agreed 2026-12-12)
 
-1. **Free venv follow-ups** (night runs 21, 23): `pycaret`, `auto-sklearn`, `datapane` do not
-   install on Python 3.13 (see `PYTHON_VERSIONS.md`); their `automl.py` backends (`pycaret`,
-   `autosklearn`) are unverified: try a Python 3.10/3.11 venv. `doc/AUTOML.md` mentioned in
-   the old docstring does not exist.
+1. **Free venv follow-ups** (night runs 21, 23, 39): done for `pycaret` and `datapane` in
+   `.venv.ai311` (night run 39). Open: `auto-sklearn` needs scikit-learn 0.24 and so Python 3.9
+   (`uv python install 3.9`, another venv, about 100 MB of interpreter); its `automl.py` backend stays
+   unverified until then. Datapane pages load JS from `datapane-cdn.com`: check once that it is still served.
 2. [x] **Static-check findings in ai_algorithms**: done in night run 33 (ruff 0, ty 0, pyrefly 0; see
    `scripts/night_run/results/33_static_checks.md`).
 3. **Diachrony** (z22), in this order:

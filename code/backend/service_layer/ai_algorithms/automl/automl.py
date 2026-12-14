@@ -16,10 +16,14 @@ The backends search models within a time budget and return a leaderboard
 
 ``autogluon.tabular``, ``pycaret`` and ``auto-sklearn`` do not install next to the
 scikit-learn / pandas 3 / Python 3.13 stack of ``.venv.ai313``; they are used from
-the independent venv ``~/repo/.venv.ai-free`` (see ``PYTHON_VERSIONS.md``). Only
-``autogluon`` was run there on 2026-12-13: ``pycaret`` and ``auto-sklearn`` did not
-install on Python 3.13 (build failures), so ``pycaret`` and ``autosklearn`` are
-written against the libraries' documented API and NOT verified.
+independent venvs (see ``PYTHON_VERSIONS.md``):
+
+- ``autogluon``: ``~/repo/.venv.ai-free`` (Python 3.13), run 2026-12-13;
+- ``pycaret``: ``~/repo/.venv.ai311`` (Python 3.11, PyCaret 3.3.2), run for classification
+  and regression on 2026-12-14 (``test_py311_venv_live.py``);
+- ``autosklearn``: NOT verified. auto-sklearn 0.15 needs scikit-learn < 0.25, which has no
+  wheel for Python 3.11 and does not build there, so the backend is written against the
+  library's documented API only.
 
 Scores are comparable inside one leaderboard only: higher is better, accuracy
 for ``classification`` and R^2 for ``regression`` where the backend reports it
@@ -269,7 +273,7 @@ class AutoML:
     def _fit_autogluon(self, X, y, task, budget) -> AutoMLResult:
         """AutoGluon Tabular; the leaderboard is its validation score (accuracy or R^2)."""
         import pandas as pd
-        from autogluon.tabular import TabularPredictor  # ty: ignore[import-not-found]  optional library, not installed in this venv; imported lazily
+        from autogluon.tabular import TabularPredictor  # ty: ignore[import-not-found]  optional library, installed only in .venv.ai311; imported lazily
         metric = "accuracy" if task == "classification" else "r2"
         self._tmpdir = tempfile.mkdtemp(prefix="aip-autogluon-")
         frame = pd.DataFrame(X, columns=[f"x{i}" for i in range(X.shape[1])])
@@ -287,15 +291,15 @@ class AutoML:
         return result
 
     def _fit_pycaret(self, X, y, task, budget) -> AutoMLResult:
-        """PyCaret ``compare_models`` within ``budget`` (UNVERIFIED: not installable on 3.13)."""
+        """PyCaret ``compare_models`` within ``budget`` (verified in ``.venv.ai311``)."""
         import pandas as pd
         frame = pd.DataFrame(X, columns=[f"x{i}" for i in range(X.shape[1])])
         frame["y"] = y
         if task == "classification":
-            from pycaret import classification as module  # ty: ignore[import-not-found]  optional library, not installed in this venv; imported lazily
+            from pycaret import classification as module  # ty: ignore[import-not-found]  optional library, installed only in .venv.ai311; imported lazily
             metric, column = "accuracy", "Accuracy"
         else:
-            from pycaret import regression as module  # ty: ignore[import-not-found]  optional library, not installed in this venv; imported lazily
+            from pycaret import regression as module  # ty: ignore[import-not-found]  optional library, installed only in .venv.ai311; imported lazily
             metric, column = "r2", "R2"
         module.setup(frame, target="y", session_id=self.random_state, verbose=False,
                      n_jobs=self.n_jobs)
@@ -309,9 +313,9 @@ class AutoML:
         return result
 
     def _fit_autosklearn(self, X, y, task, budget) -> AutoMLResult:
-        """auto-sklearn (UNVERIFIED: not installable on Python 3.13)."""
-        import autosklearn.classification  # ty: ignore[import-not-found]  optional library, not installed in this venv; imported lazily
-        import autosklearn.regression  # ty: ignore[import-not-found]  optional library, not installed in this venv; imported lazily
+        """auto-sklearn (UNVERIFIED: no installable Python for it, see the module docstring)."""
+        import autosklearn.classification  # ty: ignore[import-not-found]  optional library, installed only in .venv.ai311; imported lazily
+        import autosklearn.regression  # ty: ignore[import-not-found]  optional library, installed only in .venv.ai311; imported lazily
         cls = (autosklearn.classification.AutoSklearnClassifier if task == "classification"
                else autosklearn.regression.AutoSklearnRegressor)
         automl = cls(time_left_for_this_task=max(int(budget), 30), seed=self.random_state,

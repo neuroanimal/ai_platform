@@ -137,3 +137,28 @@ OMP_NUM_THREADS=2 ~/repo/.venv.ai-free/bin/python -m pytest --import-mode=import
 ```
 
 The CrewAI and langchain-openai tests need Ollama with `qwen2.5:0.5b`.
+
+## `.venv.ai311` (Python 3.11.14, independent, added 2026-12-14)
+
+`~/repo/.venv.ai311` is a plain `uv` venv with **no symlinks to the Back-End venv and no
+constraints file**, for the packages that need Python <= 3.11. Do not use it for Back-End work.
+
+The interpreter came from `uv python install 3.11` (python-build-standalone, no sudo, no compiling;
+about 92 MB under `~/.local/share/uv/python`, the one download of that step). The venv itself is
+about 1.1 GB.
+
+| package | result |
+|---|---|
+| `pytest`, `ai_platform` | installed. `pip install -e` is refused (`requires-python >= 3.13`), so the editable finder and the two `.pth` files were copied from `.venv.ai313` (the finder maps `ai_platform` to `code/`) |
+| `pycaret` 3.3.2 | installed (numpy 1.26.4, scikit-learn 1.4.2); needed `six` added by hand; `automl.py` backend `pycaret` verified for classification and regression |
+| `datapane` 0.17.0 | installed; needed `pyarrow<15` (pyarrow 26 requires numpy 2, pycaret needs numpy 1); `DatapaneAdapter` writes a report page. The page loads its JS and CSS from `datapane-cdn.com`, so rendering was not checked |
+| `auto-sklearn` 0.15.0 | FAILED: needs `swig` (pip `swig` fixes that) and `setuptools<58` for the metadata, then `scikit-learn` 0.24.2, which has no Python 3.11 wheel and does not build (Cython error). Would need Python 3.9. The `autosklearn` backend stays unverified |
+
+Run its tests (they `importorskip`, so they skip in the other venvs):
+
+```bash
+cd ~/repo/github/ai_platform
+OMP_NUM_THREADS=2 ~/repo/.venv.ai311/bin/python -m pytest --import-mode=importlib -q -p no:cacheprovider \
+  test/functional/integration_test/test_py311_venv_live.py \
+  test/basic-structural/static/basic_unit_test/common/test_visualization_adapters.py
+```

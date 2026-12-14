@@ -237,11 +237,26 @@ def test_great_tables_html_and_latex(plot_type, tmp_path):
         adapter.save(str(tmp_path / "t.gif"))
 
 
+@_need("datapane")
+def test_datapane_html(tmp_path):
+    """Report page holds the table data (rendering needs datapane-cdn.com and is not checked)."""
+    from ai_platform.common.visualization.datapane_adapter import DatapaneAdapter
+    adapter = DatapaneAdapter()
+    adapter.initialize({})
+    adapter.plot(SERIES, "line", title="Raport")
+    adapter.save(str(tmp_path / "r.html"))
+    page = (tmp_path / "r.html").read_text(encoding="utf-8")
+    assert "datapane" in page and "Raport" in page and "view_xml" in page
+    with pytest.raises(VisualizationError):
+        adapter.save(str(tmp_path / "r.gif"))
+
+
 @pytest.mark.parametrize("module,cls", [
     ("plotnine", "plotnine_adapter.PlotnineAdapter"),
     ("pyecharts", "pyecharts_adapter.PyEchartsAdapter"),
     ("folium", "folium_adapter.FoliumAdapter"),
-    ("great_tables", "great_tables_adapter.GreatTablesAdapter")])
+    ("great_tables", "great_tables_adapter.GreatTablesAdapter"),
+    ("datapane", "datapane_adapter.DatapaneAdapter")])
 def test_new_adapters_need_initialize(module, cls):
     mod, name = cls.split(".")
     adapter = getattr(importlib.import_module(f"ai_platform.common.visualization.{mod}"), name)()
