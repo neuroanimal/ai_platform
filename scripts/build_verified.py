@@ -147,7 +147,7 @@ ROWS = [
      "night run 28: 20/20 against 16/20 for the default on 20 sentences; since run 47 it is the default of method=nli"),
     ("ai_algorithms", "Zero-shot NLI on ONNX (int8 and fp32), zero-shot by LLM (Ollama qwen3:4b-instruct)", "live",
      "2026-12-14", VENV,
-     "night run 47: int8 19/20 (0.10 s/sentence), fp32 20/20 (0.15 s) against torch 20/20 (1.6 s); LLM 20/20; one 20-sentence set"),
+     "night run 47: int8 19/20 (0.10 s/sentence), fp32 20/20 (0.15 s) against torch 20/20 (1.6 s); LLM 20/20; one 20-sentence set; run 50: other int8 variants (per-channel, MatMul-only, static QDQ) 7 to 18/20, none better than default int8; fp32 recommended"),
     ("ai_algorithms", "Supervised, model selection, perceptron, algorithms (greedy, knapsack, LCS, Viterbi)", "live",
      "2026-12-13", VENV, "unit tests with real data (test_supervised_and_model_selection.py, test_concepts.py)"),
     ("ai_algorithms", "CNN (torch, Lightning), RNN, SimCLR, fastai tabular", "live", "2026-12-13", VENV,

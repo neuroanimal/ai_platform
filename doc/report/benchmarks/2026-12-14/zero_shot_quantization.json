@@ -1,0 +1,50 @@
+[
+  {
+    "variant": "fp32 (reference)",
+    "correct": 20,
+    "total": 20,
+    "mean_top_score": 0.954,
+    "s_per_sentence": 0.376,
+    "size_mb": 1116
+  },
+  {
+    "variant": "dynamic per-channel",
+    "correct": 18,
+    "total": 20,
+    "mean_top_score": 0.402,
+    "s_per_sentence": 0.18,
+    "size_mb": 339
+  },
+  {
+    "variant": "dynamic MatMul only",
+    "correct": 15,
+    "total": 20,
+    "mean_top_score": 0.388,
+    "s_per_sentence": 0.118,
+    "size_mb": 917
+  },
+  {
+    "variant": "dynamic MatMul only, per-channel",
+    "correct": 18,
+    "total": 20,
+    "mean_top_score": 0.423,
+    "s_per_sentence": 0.149,
+    "size_mb": 917
+  },
+  {
+    "variant": "static QDQ per-channel MatMul, minmax",
+    "correct": 11,
+    "total": 20,
+    "mean_top_score": 0.285,
+    "s_per_sentence": 0.79,
+    "size_mb": 862
+  },
+  {
+    "variant": "static QDQ per-channel MatMul, percentile",
+    "correct": 7,
+    "total": 20,
+    "mean_top_score": 0.287,
+    "s_per_sentence": 0.648,
+    "size_mb": 862
+  }
+]

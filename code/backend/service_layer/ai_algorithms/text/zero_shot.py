@@ -20,7 +20,11 @@ Three methods:
   files are cached under ``~/.cache/aip_onnx``). ``backend="onnx-fp32"`` runs the
   unquantized export: it gives the same scores as torch (differences about 1e-5) and
   is about 10 times faster on CPU here, while int8 loses accuracy on this model
-  (DeBERTa is sensitive to it; see doc/report/benchmarks/2026-12-14/). ``optimum`` cannot be used for
+  (DeBERTa is sensitive to it; see doc/report/benchmarks/2026-12-14/). **Recommended NLI
+  backend: ``onnx-fp32``** (20/20, 0.15 s per sentence against torch 1.63 s; 1.1 GB cache). ``onnx`` (int8,
+  338 MB) is the fast, small and slightly less accurate choice (19/20, flat scores: mean top score 0.41
+  against 0.95); night run 50 tried per-channel dynamic (18/20), MatMul-only (15 and 18/20) and static QDQ
+  with calibration (11/20 and 7/20): none beat the default int8 (doc/report/benchmarks/2026-12-14/zero_shot_quantization.md). ``optimum`` cannot be used for
   the export in this environment: the CFG Back-End pins optimum 2.3.0, which no
   longer contains ``optimum.onnxruntime`` (that moved to ``optimum-onnx``, which
   needs optimum 2.1).
