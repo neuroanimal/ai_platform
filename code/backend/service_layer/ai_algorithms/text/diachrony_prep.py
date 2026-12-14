@@ -10,8 +10,10 @@ Preparation of Polish texts for diachrony: spelling normalisation and lemmatisat
   real change of vocabulary, so they sit in ``LEXICAL_RULES``, used only with ``lexical=True``.
 - ``lemmatise_texts(texts)``: every word is replaced by its Morfeusz 2 lemma, so ``państwa``
   and ``państwo`` count together. Morfeusz returns all readings of a form without ranking
-  them, so the lemma is picked by corpus vote: the candidate shared by most (frequency
-  weighted) forms of the corpus wins, ties go to the alphabetically first. This is a
+  them, so the lemma is picked in this order: a candidate equal to the form itself (``ten``
+  stays ``ten`` even when a rarer reading offers ``tenże``), then the corpus vote (the
+  candidate shared by most, frequency weighted, forms wins), ties go to the alphabetically
+  first. This is a
   heuristic, not a tagger; a form Morfeusz does not know stays as it is.
 
 Limits: the rule table is not complete (a rare archaic form stays unchanged), and a rule is
@@ -21,9 +23,10 @@ a regular expression on whole words, so an unlucky modern word could match; the 
 # pylint: disable=too-many-return-statements,too-few-public-methods
 import re
 from collections import Counter
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple, Union
 
 from .._optional import require
+from .corpora import Corpus
 
 WORD = re.compile(r"[^\W\d_]+", re.UNICODE)
 
@@ -111,8 +114,8 @@ class Lemmatizer:
             for lemma in lemmas:
                 votes[lemma] += n
         self.lemma: Dict[str, str] = {
-            form: (max(lemmas, key=lambda x: (votes[x], [-ord(c) for c in x])) if lemmas
-                   else form)
+            form: (max(lemmas, key=lambda x, f=form: (x == f, votes[x], [-ord(c) for c in x]))
+                   if lemmas else form)
             for form, lemmas in candidates.items()}
 
     def __call__(self, text: str) -> str:
@@ -120,7 +123,14 @@ class Lemmatizer:
         return WORD.sub(lambda m: self.lemma.get(m.group(0).lower(), m.group(0).lower()), text)
 
 
-def lemmatise_texts(texts: Sequence[str], reference: Optional[Sequence[str]] = None) -> List[str]:
-    """Lemmatised copy of ``texts``; ``reference`` (default ``texts``) provides the votes."""
+def lemmatise_texts(texts: Union[Sequence[str], Corpus],
+                    reference: Optional[Union[Sequence[str], Corpus]] = None) -> List[str]:
+    """Lemmatised copy of ``texts``; ``reference`` (default ``texts``) provides the votes.
+
+    ``texts`` and ``reference`` may be a ``Corpus`` as well as a list of strings.
+    """
+    texts = texts.texts() if isinstance(texts, Corpus) else texts
+    if isinstance(reference, Corpus):
+        reference = reference.texts()
     lemmatizer = Lemmatizer(reference if reference is not None else texts)
     return [lemmatizer(t) for t in texts]

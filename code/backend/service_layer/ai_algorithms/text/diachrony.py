@@ -22,7 +22,7 @@ as two different words (see TODO.md, "Diachrony"). Needs gensim and scipy.
 # pylint: disable=too-many-arguments,too-many-positional-arguments,too-many-instance-attributes
 from collections import Counter
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
 import numpy as np
 
@@ -110,12 +110,24 @@ class Diachrony:
         self.labels: List[str] = []
         self.models: Dict[str, Any] = {}
         self.counts: Dict[str, Counter] = {}
+        self.skipped: List[str] = []
 
-    def fit(self, slices: Dict[str, Sequence[str]], train: bool = True) -> "Diachrony":
+    def fit(self, slices: Union[Dict[str, Sequence[str]], Corpus], train: bool = True,
+            edges: Optional[Sequence[int]] = None) -> "Diachrony":
         """Train one word2vec model and one word count per slice (dict order = time order).
+
+        ``slices`` may be a ``Corpus`` with ``edges`` (year edges, see ``split_by_period``);
+        it is cut by the year of the ``date`` metadata first. Documents without a date or
+        outside the edges are left out and listed in ``self.skipped``.
 
         ``train=False`` only counts (for frequency work on lemmatised texts, which is fast).
         """
+        if isinstance(slices, Corpus):
+            if not edges:
+                raise ValueError("A Corpus needs edges, e.g. edges=[1800, 1900, 2000]")
+            report = split_by_period(slices, edges)
+            self.skipped = report.skipped
+            slices = report.slices
         self.labels = list(slices)
         for label, texts in slices.items():
             if train:

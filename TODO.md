@@ -24,7 +24,7 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
      open: bootstrap over documents, lemma vote picks `tenże` for `ten`, `tedy`-type archaisms;
    - more than two slices on a real corpus (17th, 18th, 19th c.) and a per-genre control;
    - a provider with `supports_diachronic=True` once stable (it stays `False` today);
-   - plug `Corpus` into `TextMining` and the diachrony work.
+   - DONE 2026-12-14 (task 40): `Corpus` plugged into `TextMining`, `Diachrony.fit(corpus, edges=...)` and `lemmatise_texts`; lemma vote prefers the form itself.
 
 ### Decisions needed (Greg)
 
