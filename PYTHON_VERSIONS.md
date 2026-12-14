@@ -125,7 +125,13 @@ What is in it (installed 2026-12-13, versions as resolved then):
 | `auto-sklearn` | FAILED: needs `numpy.distutils` (gone), no Python 3.13 build |
 | `datapane` | FAILED: needs Cython to build metadata, unmaintained |
 
-Torch is not installed (the `autogluon.tabular` meta-package did not pull it; the CPU index was not needed). The `automl.py` backends
+Added 2026-12-14 (night run 45): `smac` 2.4.1, `prefect` 3.9.8, `bentoml` 1.4.40, `tabpfn` 10.3.0 with CPU
+`torch` 2.15.0 from `https://download.pytorch.org/whl/cpu` (209 MB; the default wheel is 539 MB plus CUDA
+libraries). `pip check` now also lists `langroid` wanting `redis<6` against Prefect's `redis` 8.2.0 (not used by
+our code). TabPFN v2 weights (29 + 44 MB) live in `~/.cache/tabpfn`; v2.5 and later are gated (browser licence).
+Prefect 3 writes to `~/.prefect` unless `PREFECT_HOME` is set.
+
+Torch was not installed at first (the `autogluon.tabular` meta-package did not pull it; the CPU index was not needed). The `automl.py` backends
 `pycaret` and `autosklearn` are written against the documented API only and are **not verified**.
 
 Run its tests (they `importorskip`, so the same file skips in `.venv.ai313`):

@@ -96,6 +96,13 @@ ROWS = [
     ("Data engines", "R and Julia data frame adapters", "not", "-", "-", "not touched or tested (night run 10)"),
     ("Data engines", "Prefect flow adapter", "live", "2026-12-13", VENV,
      "night run 18: Prefect 1.4.1 (legacy), local run; Prefect 3 impossible under the pins"),
+    ("Data engines", "Prefect flow adapter, Prefect 3.9.8", "live", "2026-12-14", FREE,
+     "night run 45: same adapter branches on the version, same 5 tests pass in both venvs"),
+    ("AutoML", "TabPFN v2 backend (classification, regression)", "live", "2026-12-14", FREE,
+     "night run 45: CPU torch, v2 weights 29 + 44 MB; refuses n > 10000"),
+    ("Supervised", "smac_search (SMAC3 2.4.1)", "live", "2026-12-14", FREE, "night run 45: SVM, 10 trials"),
+    ("Serving", "BentoML 1.4.40 service (SVM classifier)", "live", "2026-12-14", FREE,
+     "night run 45: served on 127.0.0.1, called over HTTP, stopped"),
     ("Data engines", "Data quality checker (pandas), text web (extract_text)", "live", "2026-12-13", VENV,
      "night run 18, offline tests; fetch_text was not run against a real site"),
     # ---- Visualization ---------------------------------------------------

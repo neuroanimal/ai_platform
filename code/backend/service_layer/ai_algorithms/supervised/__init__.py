@@ -14,6 +14,7 @@ from .model_selection import (
     grid_search,
     make_cv,
     optuna_search,
+    smac_search,
     train_validation_test_split,
 )
 
@@ -33,5 +34,6 @@ __all__ = [
     'grid_search',
     'make_cv',
     'optuna_search',
+    'smac_search',
     'train_validation_test_split',
 ]

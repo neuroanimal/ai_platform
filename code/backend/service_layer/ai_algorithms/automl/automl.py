@@ -12,7 +12,11 @@ The backends search models within a time budget and return a leaderboard
 
 - ``autogluon``: AutoGluon Tabular (``autogluon.tabular``);
 - ``pycaret``: PyCaret ``compare_models`` (``pycaret``);
-- ``autosklearn``: auto-sklearn (``auto-sklearn``).
+- ``autosklearn``: auto-sklearn (``auto-sklearn``);
+- ``tabpfn``: TabPFN v2 (``tabpfn``), a pretrained transformer for small tables (n <= 10 000 rows);
+  no search, one fit; the leaderboard has the one model, scored by 3-fold cross-validation.
+  The v2 checkpoints (29 MB classifier, 44 MB regressor, Apache licence, no login) are fetched from
+  Hugging Face once; the v2.5 and later ones are gated. Verified in ``~/repo/.venv.ai-free``.
 
 ``autogluon.tabular``, ``pycaret`` and ``auto-sklearn`` do not install next to the
 scikit-learn / pandas 3 / Python 3.13 stack of ``.venv.ai313``; they are used from
@@ -48,8 +52,9 @@ TASKS = ("classification", "regression")
 # backend name -> importable module, in the order "auto" tries them
 BACKEND_MODULES = {"flaml": "flaml", "mljar": "supervised", "h2o": "h2o",
                    "autogluon": "autogluon.tabular", "pycaret": "pycaret",
-                   "autosklearn": "autosklearn", "sklearn": "sklearn"}
+                   "autosklearn": "autosklearn", "tabpfn": "tabpfn", "sklearn": "sklearn"}
 # backend name -> pip package, where it differs from the module name
+TABPFN_MAX_ROWS = 10_000  # TabPFN v2 is trained for tables up to about this size
 BACKEND_PACKAGES = {"mljar": "mljar-supervised", "autogluon": "autogluon.tabular",
                     "autosklearn": "auto-sklearn"}
 
@@ -310,6 +315,25 @@ class AutoML:
             result.leaderboard.append(LeaderboardEntry(str(row["Model"]), float(row[column]),
                                                        float(row["TT (Sec)"])))
         self.best_model_ = best
+        return result
+
+    def _fit_tabpfn(self, X, y, task, budget) -> AutoMLResult:  # pylint: disable=unused-argument
+        """TabPFN v2: no search (``budget`` is not used), refuses more than ``TABPFN_MAX_ROWS`` rows."""
+        from sklearn.model_selection import cross_val_score
+        from tabpfn import TabPFNClassifier, TabPFNRegressor  # ty: ignore[import-not-found]  optional library, installed only in .venv.ai-free; imported lazily
+        from tabpfn.constants import ModelVersion  # ty: ignore[import-not-found]  same optional library
+        if len(X) > TABPFN_MAX_ROWS:
+            raise ValueError(f"tabpfn backend is for small tables (n <= {TABPFN_MAX_ROWS}), got {len(X)}")
+        metric = "accuracy" if task == "classification" else "r2"
+        cls = TabPFNClassifier if task == "classification" else TabPFNRegressor
+        # v2: the newer checkpoints are gated and need a licence acceptance in a browser
+        model = cls.create_default_for_version(ModelVersion.V2, device="cpu",
+                                               random_state=self.random_state)
+        t0 = time.time()
+        score = float(np.mean(cross_val_score(model, X, y, cv=3, scoring=metric)))
+        result = AutoMLResult("tabpfn", task, metric, best_model="tabpfn-v2")
+        result.leaderboard.append(LeaderboardEntry("tabpfn-v2", score, time.time() - t0))
+        self.best_model_ = model.fit(X, y)
         return result
 
     def _fit_autosklearn(self, X, y, task, budget) -> AutoMLResult:

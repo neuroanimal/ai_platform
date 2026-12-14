@@ -10,7 +10,7 @@ without the Back-End pins; see `PYTHON_VERSIONS.md`.
 - not verified / not working: not installed, no key, or known to fail
 - unknown: not established
 
-Rows: verified live 48, fakes only 8, not verified / not working 6, unknown 13.
+Rows: verified live 52, fakes only 8, not verified / not working 6, unknown 13.
 
 
 ## ML adapters
@@ -86,6 +86,30 @@ Rows: verified live 48, fakes only 8, not verified / not working 6, unknown 13.
 | pandas, Polars, Dask, DuckDB, Ibis, PySpark | verified live | 2026-12-13 | .venv.ai313 | night run 10, test_df_engines.py, same operations on all; ibis needs duckdb<2 |
 | R and Julia data frame adapters | not verified / not working | - | - | not touched or tested (night run 10) |
 | Prefect flow adapter | verified live | 2026-12-13 | .venv.ai313 | night run 18: Prefect 1.4.1 (legacy), local run; Prefect 3 impossible under the pins |
+| Prefect flow adapter, Prefect 3.9.8 | verified live | 2026-12-14 | .venv.ai-free | night run 45: same adapter branches on the version, same 5 tests pass in both venvs |
+
+## AutoML
+
+| Item | Status | Date | Venv | Evidence and limits |
+|---|---|---|---|---|
+| TabPFN v2 backend (classification, regression) | verified live | 2026-12-14 | .venv.ai-free | night run 45: CPU torch, v2 weights 29 + 44 MB; refuses n > 10000 |
+
+## Supervised
+
+| Item | Status | Date | Venv | Evidence and limits |
+|---|---|---|---|---|
+| smac_search (SMAC3 2.4.1) | verified live | 2026-12-14 | .venv.ai-free | night run 45: SVM, 10 trials |
+
+## Serving
+
+| Item | Status | Date | Venv | Evidence and limits |
+|---|---|---|---|---|
+| BentoML 1.4.40 service (SVM classifier) | verified live | 2026-12-14 | .venv.ai-free | night run 45: served on 127.0.0.1, called over HTTP, stopped |
+
+## Data engines
+
+| Item | Status | Date | Venv | Evidence and limits |
+|---|---|---|---|---|
 | Data quality checker (pandas), text web (extract_text) | verified live | 2026-12-13 | .venv.ai313 | night run 18, offline tests; fetch_text was not run against a real site |
 
 ## Visualization

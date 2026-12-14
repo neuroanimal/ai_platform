@@ -5,7 +5,10 @@ A step is a plain callable. ``PrefectFlowAdapter.run`` wires the steps into a
 Prefect ``Flow`` and executes it in process (``flow.run()``), so each step becomes
 a task with its own state, retries and a result. Steps are chained linearly: step
 N receives the result of step N-1, the first step receives the ``initial`` value.
-Prefect 1.x is imported on first use, so importing this module stays cheap.
+Prefect is imported on first use, so importing this module stays cheap. Both Prefect 3
+(``.venv.ai-free``, functional ``@flow`` / ``@task`` API, ephemeral local API) and Prefect 1.x
+(``.venv.ai313``, ``Flow`` / ``FunctionTask``) are supported; the adapter branches on the
+installed major version and returns the same ``FlowRunResult``.
 """
 # pylint: disable=too-few-public-methods
 import importlib
@@ -53,6 +56,44 @@ class PrefectFlowAdapter:
         if len(set(names)) != len(names):
             raise ValueError("step names must be unique")
         prefect = self._prefect()
+        major = int(str(getattr(prefect, "__version__", "1")).split(".", maxsplit=1)[0])
+        if major >= 2:
+            return self._run_v3(prefect, steps, initial, max_retries)
+        return self._run_v1(prefect, steps, initial, max_retries)
+
+    def _run_v3(self, prefect, steps: Sequence[Step], initial: Any,
+                max_retries: int) -> FlowRunResult:
+        """Prefect 2/3: one ``@task`` per step inside one ``@flow``; failures stay in the states."""
+        result = FlowRunResult(success=True)
+
+        def chain() -> None:
+            previous = initial
+            failed = False
+            for name, func in steps:
+                if failed:
+                    # a failed upstream step: downstream steps are not run (as in Prefect 1)
+                    result.states[name] = "TriggerFailed"
+                    continue
+                task = prefect.task(func, name=name, retries=max_retries, retry_delay_seconds=0)
+                state = task(previous, return_state=True)
+                # "Completed", "Failed", ...: Prefect 3 has one State class, so use its name
+                result.states[name] = state.name
+                if state.is_completed():
+                    previous = state.result()
+                    result.results[name] = previous
+                    result.final = previous
+                else:
+                    failed = True
+                    result.success = False
+                    result.final = None
+
+        prefect.flow(name=self.name, log_prints=False)(chain)()
+        return result
+
+    def _run_v1(self, prefect, steps: Sequence[Step], initial: Any,
+                max_retries: int) -> FlowRunResult:
+        """Prefect 1.x: wire the steps into a ``Flow`` and run it in process."""
+        names = [name for name, _ in steps]
         flow = prefect.Flow(self.name)
         previous: Optional[Any] = None
         tasks: List[Any] = []

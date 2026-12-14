@@ -16,6 +16,7 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
    `.venv.ai311` (night run 39). Open: `auto-sklearn` needs scikit-learn 0.24 and so Python 3.9
    (`uv python install 3.9`, another venv, about 100 MB of interpreter); its `automl.py` backend stays
    unverified until then. `.venv.ai311` has no seaborn: its Seaborn tests skip. Datapane pages load JS from `datapane-cdn.com`: check once that it is still served.
+1b. Open after night run 45: `ty`/`pyrefly` were not re-run on the new `smac_search`, `_fit_tabpfn`, `bento/`; TabPFN v2.5+ is gated (browser licence) and not used; Bento service is not containerised (`bentoml build`/`containerize` not tried).
 2. [x] **Static-check findings in ai_algorithms**: done in night run 33 (ruff 0, ty 0, pyrefly 0; see
    `scripts/night_run/results/33_static_checks.md`).
 3. **Diachrony** (z22), in this order:

@@ -204,3 +204,70 @@ def test_langroid_task_against_ollama():
     adapter = LangroidAdapter()
     adapter.initialize({"task": lr.Task(agent, interactive=False, single_round=True)})
     assert "pong" in adapter.execute({"input": PONG, "turns": 2})["output"].lower()
+
+
+def test_automl_tabpfn_backend():
+    """TabPFN v2 (checkpoint fetched once from Hugging Face, 29 MB classifier / 44 MB regressor)."""
+    pytest.importorskip("tabpfn")
+    from ai_platform.backend.service_layer.ai_algorithms.automl.automl import AutoML, available_backends
+    assert "tabpfn" in available_backends()
+    X = np.random.default_rng(0).standard_normal((120, 4))
+    y = (X[:, 0] + X[:, 1] > 0).astype(int)
+    with AutoML("tabpfn") as automl:
+        result = automl.fit(X, y, "classification")
+        assert result.backend == "tabpfn" and result.leaderboard[0].score > 0.8
+        assert len(automl.predict(X[:5])) == 5
+        with pytest.raises(ValueError):
+            automl.fit(np.zeros((10_001, 2)), np.zeros(10_001), "classification")
+    with AutoML("tabpfn") as automl:
+        result = automl.fit(X, X[:, 0] * 2 + X[:, 1], "regression")
+        assert result.metric == "r2" and result.leaderboard[0].score > 0.8
+
+
+def test_smac_search_finds_a_good_svm():
+    """SMAC3 search, same interface as optuna_search."""
+    pytest.importorskip("smac")
+    from sklearn.datasets import make_classification
+    from ai_platform.backend.service_layer.ai_algorithms import SupervisedLearning
+    from ai_platform.backend.service_layer.ai_algorithms.supervised import smac_search
+    X, y = make_classification(200, random_state=0)
+    model = SupervisedLearning().svm(X, y).model
+    result = smac_search(model, {"svc__C": ("log", 0.01, 100.0), "svc__kernel": ["rbf", "linear"]},
+                         X, y, n_trials=10, n_splits=3, random_state=0)
+    assert result.best_score > 0.85 and len(result.cv_results["scores"]) >= 5
+    assert result.best_estimator.predict(X[:2]).shape == (2,)
+
+
+def test_bentoml_serves_classifier():
+    """Serve the SVM as a Bento service on 127.0.0.1, call it over HTTP, stop it."""
+    pytest.importorskip("bentoml")
+    import json
+    import socket
+    import subprocess
+    import sys
+    import time
+    import urllib.request
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
+    proc = subprocess.Popen(
+        [sys.executable, "-m", "bentoml", "serve",
+         "ai_platform.backend.ui_layer.bento.classifier_service:ClassifierService",
+         "--port", str(port)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{port}/predict", method="POST",
+            data=json.dumps({"rows": [[2, 2, 0, 0], [-2, -2, 0, 0]]}).encode(),
+            headers={"content-type": "application/json"})
+        answer = None
+        for _ in range(60):
+            try:
+                with urllib.request.urlopen(request, timeout=10) as response:
+                    answer = json.load(response)
+                break
+            except OSError:
+                time.sleep(1)
+        assert answer == {"labels": [1, 0]}
+    finally:
+        proc.terminate()
+        proc.wait(timeout=30)

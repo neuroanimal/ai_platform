@@ -8,10 +8,13 @@ Dataset splitting, cross-validation and hyper-parameter search - thin wrappers o
 - ``cross_validate_model``: scores of an estimator over a CV scheme.
 - ``grid_search``: exhaustive (``GridSearchCV``) or randomised
   (``RandomizedSearchCV``) hyper-parameter search;
-- ``optuna_search``: Bayesian hyper-parameter search (Optuna, TPE sampler).
+- ``optuna_search``: Bayesian hyper-parameter search (Optuna, TPE sampler);
+- ``smac_search``: Bayesian optimisation with SMAC3 (random forest surrogate), same
+  interface and result as ``optuna_search`` (``pip install smac``; verified in ``.venv.ai-free``).
 """
 # pylint: disable=invalid-name,too-many-positional-arguments,too-many-instance-attributes
 # X / y follow the scikit-learn naming conventions.
+import tempfile
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
@@ -218,3 +221,55 @@ def optuna_search(estimator, param_space: Dict[str, Any], X, y, n_trials: int = 
                             best_estimator=best,
                             cv_results={"params": [t.params for t in trials],
                                         "scores": [t.value for t in trials]})
+
+
+def smac_search(estimator, param_space: Dict[str, Any], X, y, n_trials: int = 30,
+                method: str = "kfold", n_splits: int = 5, scoring: Optional[str] = None,
+                shuffle: bool = True, random_state: Optional[int] = None,
+                timeout: Optional[float] = None) -> GridSearchResult:
+    """Hyper-parameter search with SMAC3, same interface as ``optuna_search``.
+
+    Uses ``HyperparameterOptimizationFacade`` (random forest surrogate).
+
+    ``param_space`` has the same specs as for ``optuna_search``; ``n_trials`` and ``timeout``
+    (seconds) bound the search, whichever comes first. The best estimator is refitted on all data.
+    SMAC minimises, so the cross-validated score is negated inside and reported un-negated.
+    """
+    require("smac")
+    base = require("sklearn.base", "scikit-learn")
+    from ConfigSpace import (  # pylint: disable=import-outside-toplevel,import-error
+        Categorical, ConfigurationSpace, Float, Integer)
+    # pylint: disable-next=import-outside-toplevel,import-error
+    from smac import HyperparameterOptimizationFacade, Scenario
+    cv = make_cv(method, n_splits, shuffle, random_state)
+    seed = 0 if random_state is None else int(random_state)
+    space = ConfigurationSpace(seed=seed)
+    for name, spec in param_space.items():
+        if isinstance(spec, (list, tuple)) and spec and spec[0] in ("int", "float", "log"):
+            kind, low, high = spec
+            if kind == "int":
+                space.add(Integer(name, (int(low), int(high))))
+            else:
+                space.add(Float(name, (float(low), float(high)), log=kind == "log"))
+        else:
+            space.add(Categorical(name, list(spec)))
+    seen: List[Tuple[Dict[str, Any], float]] = []
+
+    def objective(config, seed: int = 0) -> float:  # pylint: disable=unused-argument
+        params = dict(config)
+        model = base.clone(estimator).set_params(**params)
+        score = float(np.mean(cross_validate(model, X, y, cv=cv, scoring=scoring)["test_score"]))
+        seen.append((params, score))
+        return -score
+
+    scenario = Scenario(space, deterministic=True, n_trials=n_trials, seed=seed,
+                        walltime_limit=timeout if timeout else float("inf"),
+                        output_directory=tempfile.mkdtemp(prefix="aip-smac-"))
+    smac = HyperparameterOptimizationFacade(scenario, objective, overwrite=True, logging_level=40)
+    incumbent = smac.optimize()
+    best_params = dict(incumbent)
+    best_score = max(score for params, score in seen if params == best_params)
+    best = base.clone(estimator).set_params(**best_params).fit(X, y)
+    return GridSearchResult(best_params=best_params, best_score=best_score, best_estimator=best,
+                            cv_results={"params": [p for p, _ in seen],
+                                        "scores": [s for _, s in seen]})
