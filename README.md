@@ -9,7 +9,8 @@ Principles: add-only evolution, strong layer boundaries
 extensibility, technology agnosticism.
 
 Runnable examples of every area, with the output they printed, are under
-[Example scenarios](#example-scenarios).
+[Example scenarios](#example-scenarios); a static [live demo page](https://neuroanimal.github.io/ai_platform/)
+shows them with screenshots (built by `scripts/build_demo_page.py`).
 
 **What really works, and what was only tried with fakes, is in
 [doc/VERIFIED.md](doc/VERIFIED.md) ([HTML](doc/VERIFIED.html)).** A feature
