@@ -54,3 +54,4 @@
 | 51_venv_guide | done | 21:27 | 21:38 | 11 | 0 | 653ec2b |
 | 52_api_consistency | done | 21:38 | 21:51 | 14 | 0 | 6f9c83f |
 | 53_readme_scenarios | done | 21:51 | 22:09 | 18 | 0 | ea80c9c |
+| 54_demo_page_static | done | 00:54 | 00:58 | 5 | 0 | 3d3549c |
