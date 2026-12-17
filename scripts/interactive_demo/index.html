@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Platform - interactive demo (Pyodide)</title>
+<meta name="description" content="Run parts of ai_platform in your browser with Pyodide: relevance vector machine, genetic algorithm, forward chaining, knapsack, LCS and TF-IDF. No server.">
+<style>
+:root{--bg:#0f1216;--fg:#e8eaed;--muted:#a9b2bc;--accent:#7cc4ff;--card:rgba(255,255,255,.045);--code:#161b22;--line:rgba(255,255,255,.12);--ok:#7ee0a0}
+@media (prefers-color-scheme:light){:root{--bg:#f7f8fa;--fg:#1d2127;--muted:#4f5862;--accent:#0b5cad;--card:#fff;--code:#eef1f5;--line:rgba(0,0,0,.14);--ok:#146c34}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif}
+main{max-width:980px;margin:0 auto;padding:1.5rem 1rem 3rem}a{color:var(--accent)}
+h1{margin:.2rem 0 .5rem}h2{margin:0 0 .4rem;font-size:1.25rem}.top a{margin-right:1.2rem}.lead,.muted{color:var(--muted)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--card);padding:.4rem;z-index:5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;margin:1.1rem 0}
+label{display:block;font-weight:600;margin:.6rem 0 .15rem}input,textarea,select{width:100%;font:inherit;color:var(--fg);background:var(--code);border:1px solid var(--line);border-radius:6px;padding:.4rem .5rem}
+textarea{font-family:ui-monospace,Consolas,monospace;font-size:.92rem}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.2rem .8rem}
+button{font:inherit;font-weight:600;margin-top:.8rem;padding:.45rem 1.2rem;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+button:hover:not([disabled]){background:var(--accent);color:var(--bg)}button[disabled]{opacity:.5;cursor:progress}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+pre.out{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:.6rem .8rem;margin:.8rem 0 0;white-space:pre-wrap;overflow-x:auto;min-height:2.6rem}
+#status{position:sticky;top:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.5rem .8rem;margin:1rem 0;z-index:2}
+.src{font-size:.88rem;color:var(--muted)}
+</style></head><body><a class="skip" href="#content">Skip to content</a>
+<main><p class="top"><a href="../">&larr; Static demo</a><a href="https://neuroanimal.github.io/">Portfolio</a><a href="https://github.com/neuroanimal/ai_platform">Source on GitHub</a></p>
+<h1>AI Platform - interactive demo</h1>
+<p class="lead">Parts of <code>ai_algorithms</code> running in your browser with <a href="https://pyodide.org/">Pyodide</a> (Python compiled to WebAssembly). There is no server: your inputs never leave the page.</p>
+<p class="lead"><strong>Download on first use:</strong> the first demo you run fetches about <strong>16 MB</strong> (Python runtime and NumPy) from the Pyodide CDN <code>cdn.jsdelivr.net</code>. The RVM and TF-IDF demos need scikit-learn and fetch about <strong>26 MB</strong> more; the genetic algorithm fetches DEAP (about 0.1 MB) from PyPI (its optional hypervolume dependency <code>moocore</code> has no browser build and is replaced by an empty stub; the demo does not use it). The browser caches all of it, so later visits are fast. Nothing is downloaded until you press a Run button.</p>
+<p class="muted">The Python files are the repository's own, copied unmodified into <code>py/</code> (see the <a href="py/NOTICE.txt">notice</a>; LGPL-2.1). The demo code shown below each form is what runs.</p>
+<div id="status" role="status" aria-live="polite">Ready. Nothing loaded yet.</div>
+<div id="content">
+
+<article class="card" aria-labelledby="h-rvm"><h2 id="h-rvm">Relevance vector machine (regression)</h2>
+<p class="muted">Sparse Bayesian regression fitted to noisy samples of sin(x); <code>supervised/rvm.py</code>. Needs scikit-learn.</p>
+<form data-demo="rvm" data-needs="sklearn"><div class="row">
+<div><label for="rvm-n">Training points</label><input id="rvm-n" name="n" type="number" min="10" max="200" value="40"></div>
+<div><label for="rvm-noise">Noise (std)</label><input id="rvm-noise" name="noise" type="number" min="0" max="1" step="0.05" value="0.15"></div>
+<div><label for="rvm-gamma">RBF gamma</label><input id="rvm-gamma" name="gamma" type="number" min="0.01" step="any" value="0.5"></div>
+<div><label for="rvm-seed">Random seed</label><input id="rvm-seed" name="seed" type="number" value="0"></div></div>
+<button type="submit">Run</button><pre class="out" id="out-rvm" tabindex="0" aria-live="polite" aria-label="RVM output">Press Run.</pre></form></article>
+
+<article class="card" aria-labelledby="h-ga"><h2 id="h-ga">Genetic algorithm</h2>
+<p class="muted">Real-valued GA with elitism, minimising a test function; <code>evolutionary/genetic.py</code>. Crossover comes from DEAP.</p>
+<form data-demo="ga" data-needs="deap"><div class="row">
+<div><label for="ga-fn">Objective</label><select id="ga-fn" name="fn"><option value="sphere">Sphere (minimum 0 at the origin)</option><option value="rastrigin">Rastrigin (many local minima)</option><option value="rosenbrock">Rosenbrock (narrow valley)</option></select></div>
+<div><label for="ga-dim">Dimensions</label><input id="ga-dim" name="dim" type="number" min="1" max="10" value="3"></div>
+<div><label for="ga-gen">Generations</label><input id="ga-gen" name="gen" type="number" min="1" max="300" value="60"></div>
+<div><label for="ga-pop">Population</label><input id="ga-pop" name="pop" type="number" min="10" max="300" value="60"></div>
+<div><label for="ga-seed">Random seed</label><input id="ga-seed" name="seed" type="number" value="1"></div></div>
+<button type="submit">Run</button><pre class="out" id="out-ga" tabindex="0" aria-live="polite" aria-label="Genetic algorithm output">Press Run.</pre></form></article>
+
+<article class="card" aria-labelledby="h-kb"><h2 id="h-kb">Rules and forward chaining</h2>
+<p class="muted">Facts and if-then rules, inferred to a fixpoint, with an explanation of each answer; <code>knowledge/knowledge_base.py</code>. Terms starting with <code>?</code> are variables.</p>
+<form data-demo="kb" data-needs="numpy">
+<label for="kb-facts">Facts (subject predicate object, one per line)</label><textarea id="kb-facts" name="facts" rows="4">anna parentOf bob
+bob parentOf carl
+carl parentOf dora</textarea>
+<label for="kb-rules">Rules (premises separated by a comma, then =&gt; and the conclusion; one rule per line)</label><textarea id="kb-rules" name="rules" rows="3">?x parentOf ?y, ?y parentOf ?z => ?x grandparentOf ?z
+?x parentOf ?y, ?y grandparentOf ?z => ?x greatGrandparentOf ?z</textarea>
+<label for="kb-query">Query</label><input id="kb-query" name="query" value="?who grandparentOf ?whom">
+<button type="submit">Run</button><pre class="out" id="out-kb" tabindex="0" aria-live="polite" aria-label="Knowledge base output">Press Run.</pre></form></article>
+
+<article class="card" aria-labelledby="h-knap"><h2 id="h-knap">Knapsack: greedy against dynamic programming</h2>
+<p class="muted">The greedy choice by value density is fast but not always optimal; the exact answer comes from <code>algorithms/dynamic_programming.py</code>. The default items show a case where greedy loses.</p>
+<form data-demo="knap" data-needs="numpy"><div class="row">
+<div><label for="knap-values">Values (comma separated)</label><input id="knap-values" name="values" value="60, 100, 120"></div>
+<div><label for="knap-weights">Weights (whole numbers)</label><input id="knap-weights" name="weights" value="10, 20, 30"></div>
+<div><label for="knap-cap">Capacity (whole number)</label><input id="knap-cap" name="cap" type="number" min="1" value="50"></div></div>
+<button type="submit">Run</button><pre class="out" id="out-knap" tabindex="0" aria-live="polite" aria-label="Knapsack output">Press Run.</pre></form></article>
+
+<article class="card" aria-labelledby="h-lcs"><h2 id="h-lcs">Longest common subsequence</h2>
+<p class="muted">Dynamic programming table over two strings; <code>algorithms/dynamic_programming.py</code>.</p>
+<form data-demo="lcs" data-needs="numpy"><div class="row">
+<div><label for="lcs-a">First string</label><input id="lcs-a" name="a" value="ABCBDAB"></div>
+<div><label for="lcs-b">Second string</label><input id="lcs-b" name="b" value="BDCABA"></div></div>
+<button type="submit">Run</button><pre class="out" id="out-lcs" tabindex="0" aria-live="polite" aria-label="LCS output">Press Run.</pre></form></article>
+
+<article class="card" aria-labelledby="h-text"><h2 id="h-text">Text: tokens, n-grams and TF-IDF</h2>
+<p class="muted">Unicode-aware tokenisation, most frequent n-grams and the highest TF-IDF terms of each document; <code>text/text_mining.py</code>. Needs scikit-learn.</p>
+<form data-demo="text" data-needs="sklearn">
+<label for="text-docs">Documents (one per line)</label><textarea id="text-docs" name="docs" rows="4">Bank centralny podniósł stopy procentowe, bo inflacja rośnie.
+Inflacja w kraju rośnie, a stopy procentowe są wysokie.
+Drużyna wygrała mecz, a kibice świętowali zwycięstwo.</textarea>
+<div class="row"><div><label for="text-n">n-gram size</label><input id="text-n" name="n" type="number" min="1" max="4" value="2"></div>
+<div><label for="text-top">Top terms</label><input id="text-top" name="top" type="number" min="1" max="20" value="3"></div></div>
+<button type="submit">Run</button><pre class="out" id="out-text" tabindex="0" aria-live="polite" aria-label="Text mining output">Press Run.</pre></form></article>
+</div>
+<footer class="muted"><p>Runtime: Pyodide 0.27.7 (Python 3.12, NumPy 2.0, scikit-learn 1.6). The code of each demo is in the page source (<code>script</code> elements of type <code>text/x-python</code>).</p></footer></main>
+
+<script type="text/x-python" id="py-rvm">
+import json
+import numpy as np
+
+def run_rvm(a):
+    from ai_algorithms.supervised.rvm import RelevanceVectorRegressor   # imported here: scikit-learn is loaded on demand
+    a = json.loads(a)
+    rng = np.random.default_rng(int(a["seed"]))
+    n = int(a["n"])
+    x = np.sort(rng.uniform(0, 2 * np.pi, n))
+    y = np.sin(x) + rng.normal(0, float(a["noise"]), n)
+    model = RelevanceVectorRegressor(kernel="rbf", gamma=float(a["gamma"])).fit(x[:, None], y)
+    grid = np.linspace(0, 2 * np.pi, 9)
+    mean, std = model.predict(grid[:, None], return_std=True)
+    rmse = float(np.sqrt(np.mean((model.predict(np.linspace(0, 2 * np.pi, 200)[:, None]) - np.sin(np.linspace(0, 2 * np.pi, 200))) ** 2)))
+    lines = [f"training points: {n}", f"relevance vectors kept: {len(model.relevance_)} ({100 * len(model.relevance_) / n:.0f}% of the data)",
+             f"RMSE against the true sin(x): {rmse:.3f}", "", "     x   sin(x)   predicted   +/- std"]
+    lines += [f"{g:6.2f}  {np.sin(g):7.3f}  {m:9.3f}  {s:8.3f}" for g, m, s in zip(grid, mean, std)]
+    return "\n".join(lines)
+</script>
+
+<script type="text/x-python" id="py-ga">
+import json
+import numpy as np
+
+def _sphere(v):
+    return sum(x * x for x in v)
+
+def _rastrigin(v):
+    return 10 * len(v) + sum(x * x - 10 * np.cos(2 * np.pi * x) for x in v)
+
+def _rosenbrock(v):
+    return sum(100 * (v[i + 1] - v[i] ** 2) ** 2 + (1 - v[i]) ** 2 for i in range(len(v) - 1)) if len(v) > 1 else (1 - v[0]) ** 2
+
+def run_ga(a):
+    from ai_algorithms.evolutionary.genetic import GeneticAlgorithm   # DEAP is installed on demand
+    a = json.loads(a)
+    fns = {"sphere": (_sphere, 5.0), "rastrigin": (_rastrigin, 5.12), "rosenbrock": (_rosenbrock, 2.5)}
+    fn, r = fns[a["fn"]]
+    dim = int(a["dim"])
+    res = GeneticAlgorithm(fn, bounds=[(-r, r)] * dim, population_size=int(a["pop"]), generations=int(a["gen"]), seed=int(a["seed"])).run()
+    lines = [f"objective: {a['fn']}, {dim} dimensions, bounds +/-{r}", f"best individual: {[round(v, 4) for v in res.best]}",
+             f"best fitness: {res.best_fitness:.6f} (0 is the optimum)", f"evaluations: {res.evaluations}", "", "generation   best        mean"]
+    step = max(1, len(res.history_best) // 10)
+    lines += [f"{i + 1:10d}  {res.history_best[i]:10.4f}  {res.history_mean[i]:10.4f}" for i in range(0, len(res.history_best), step)]
+    return "\n".join(lines)
+</script>
+
+<script type="text/x-python" id="py-kb">
+import json
+from ai_algorithms.knowledge.knowledge_base import KnowledgeBase
+
+def _triple(text):
+    parts = text.split()
+    if len(parts) != 3:
+        raise ValueError(f"need exactly three terms, got {text!r}")
+    return tuple(parts)
+
+def run_kb(a):
+    a = json.loads(a)
+    kb = KnowledgeBase()
+    for line in a["facts"].splitlines():
+        if line.strip():
+            kb.tell(*_triple(line))
+    for i, line in enumerate(a["rules"].splitlines(), 1):
+        if line.strip():
+            left, right = line.split("=>")
+            kb.add_rule([_triple(p) for p in left.split(",")], _triple(right), name=f"rule{i}")
+    derived = kb.infer()
+    answers = kb.ask(_triple(a["query"]))
+    lines = [f"facts after inference: {len(kb.facts)} ({derived} derived)", f"answers to {a['query']!r}: {len(answers)}"]
+    query = _triple(a["query"])
+    for b in answers:
+        fact = tuple(b.get(t, t) for t in query)
+        why = kb.why(*fact)
+        lines.append(f"  {b}")
+        lines.append("    told fact" if why is None else f"    {why['rule']} from {why['premises']}")
+    return "\n".join(lines)
+</script>
+
+<script type="text/x-python" id="py-knap">
+import json
+from ai_algorithms.algorithms.greedy import knapsack_greedy
+from ai_algorithms.algorithms.dynamic_programming import knapsack_dp
+
+def run_knap(a):
+    a = json.loads(a)
+    values = [float(v) for v in a["values"].split(",")]
+    weights = [int(w) for w in a["weights"].split(",")]
+    cap = int(a["cap"])
+    if len(values) != len(weights):
+        raise ValueError("values and weights must have the same length")
+    gv, gi = knapsack_greedy(values, weights, cap)
+    dv, di = knapsack_dp(values, weights, cap)
+    verdict = "greedy is optimal here" if abs(gv - dv) < 1e-9 else f"greedy loses {dv - gv:g} against the exact answer"
+    return (f"greedy (by value density): value {gv:g}, items {gi}\n"
+            f"dynamic programming:       value {dv:g}, items {di}\n{verdict}")
+</script>
+
+<script type="text/x-python" id="py-lcs">
+import json
+from ai_algorithms.algorithms.dynamic_programming import lcs
+
+def run_lcs(a):
+    a = json.loads(a)
+    out = lcs(a["a"], a["b"])
+    return f"longest common subsequence: {out!r} (length {len(out)})"
+</script>
+
+<script type="text/x-python" id="py-text">
+import json
+
+def run_text(a):
+    from ai_algorithms.text.text_mining import TextMining, tokenize   # scikit-learn is loaded on demand
+    a = json.loads(a)
+    docs = [d for d in a["docs"].splitlines() if d.strip()]
+    tm = TextMining()
+    lines = ["tokens of the first document: " + ", ".join(tokenize(docs[0])), ""]
+    lines.append(f"most frequent {a['n']}-grams over all documents:")
+    lines += [f"  {g!r}: {c}" for g, c in tm.ngram_counts(docs, n=int(a["n"]), top_n=5)]
+    lines.append("")
+    for i, terms in enumerate(tm.tfidf_top_terms(docs, top_n=int(a["top"])), 1):
+        lines.append(f"document {i}, top TF-IDF terms: " + ", ".join(f"{t} ({s:.2f})" for t, s in terms))
+    return "\n".join(lines)
+</script>
+
+<script>
+"use strict";
+const PYODIDE_VERSION = "v0.27.7";
+const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/" + PYODIDE_VERSION + "/full/";
+const statusEl = document.getElementById("status");
+let pyodide = null, booting = null;
+const loaded = new Set();
+let queue = Promise.resolve();   // runs are serialised: one Python at a time
+
+function say(text) { statusEl.textContent = text; }
+
+function loadScript(src) {
+  return new Promise((ok, fail) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = ok; s.onerror = () => fail(new Error("could not load " + src));
+    document.head.appendChild(s);
+  });
+}
+
+async function boot() {
+  say("Downloading the Python runtime (about 12 MB) ...");
+  await loadScript(PYODIDE_URL + "pyodide.js");
+  pyodide = await loadPyodide({ indexURL: PYODIDE_URL });
+  say("Downloading NumPy (about 3 MB) ...");
+  await pyodide.loadPackage("numpy");
+  say("Installing the ai_algorithms files ...");
+  const manifest = await (await fetch("py/manifest.json")).json();
+  for (const rel of manifest.files) {
+    const target = "/home/pyodide/" + rel;
+    pyodide.FS.mkdirTree(target.substring(0, target.lastIndexOf("/")));
+    pyodide.FS.writeFile(target, await (await fetch("py/" + rel)).text());
+  }
+  pyodide.runPython("import sys; sys.path.insert(0, '/home/pyodide')");
+  for (const el of document.querySelectorAll('script[type="text/x-python"]')) pyodide.runPython(el.textContent);
+}
+
+async function need(kind) {
+  if (loaded.has(kind)) return;
+  if (kind === "sklearn") {
+    say("Downloading scikit-learn and SciPy (about 26 MB; cached by the browser afterwards) ...");
+    await pyodide.loadPackage("scikit-learn");
+  } else if (kind === "deap") {
+    say("Installing DEAP from PyPI (about 0.1 MB) ...");
+    await pyodide.loadPackage("micropip");
+    // DEAP 1.4.4 lists moocore (a compiled package, no Pyodide build) but needs it only for hypervolume
+    // indicators, which the genetic algorithm does not use: install without dependencies and stub it.
+    await pyodide.runPythonAsync("import micropip, sys, types\nawait micropip.install('deap', deps=False)\nsys.modules.setdefault('moocore', types.ModuleType('moocore'))");
+  }
+  loaded.add(kind);
+}
+
+async function runDemo(form) {
+  const name = form.dataset.demo, out = document.getElementById("out-" + name);
+  const button = form.querySelector("button"), args = {};
+  for (const el of form.elements) if (el.name) args[el.name] = el.value;
+  button.disabled = true; out.textContent = "Working ...";
+  try {
+    if (!booting) booting = boot();
+    await booting;
+    await need(form.dataset.needs);
+    say("Running ...");
+    const result = await pyodide.runPythonAsync("run_" + name + "(" + JSON.stringify(JSON.stringify(args)) + ")");
+    out.textContent = result;
+    say("Done: " + name + ". Runtime ready.");
+  } catch (err) {
+    const rows = String(err.message || err).trim().split("\n").filter(Boolean);
+    const msg = rows.slice().reverse().find((r) => /^\w*(Error|Exception)\b/.test(r)) || rows.pop();
+    out.textContent = "Error: " + msg;
+    say("The last run failed: " + msg);
+    if (!pyodide) booting = null;   // allow a retry after a failed download
+  } finally { button.disabled = false; }
+}
+
+for (const form of document.querySelectorAll("form[data-demo]")) {
+  form.addEventListener("submit", (ev) => { ev.preventDefault(); queue = queue.then(() => runDemo(form)); });
+}
+</script></body></html>

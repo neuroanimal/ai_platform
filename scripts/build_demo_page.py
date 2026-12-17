@@ -141,7 +141,7 @@ def main(out):
 <main><header><p class="top"><a href="{BACK_URL}">&larr; Portfolio</a><a href="{REPO_URL}">Source on GitHub</a></p>
 <h1>AI Platform</h1>
 <p class="lead">An all-purpose AI platform in Python: classical machine learning, deep learning, NLP, OCR, LLM adapters, RAG, vector databases, agent frameworks, evaluation, speech and charts, all behind small adapter contracts. Layers are strictly separated and every optional library is imported lazily.</p>
-<p class="lead">This page is static. Each card shows the code and the output it really printed when it was run (no paid API was called); screenshots come from the Streamlit app, the REST docs and the repository's HTML reports. Interactive versions will follow.</p></header>
+<p class="lead">This page is static. Each card shows the code and the output it really printed when it was run (no paid API was called); screenshots come from the Streamlit app, the REST docs and the repository's HTML reports. Try the <a href=\"interactive/\">interactive version</a>: parts of the platform running in your browser with Pyodide, no server (it downloads about 16 to 42 MB on first use, only after you press Run).</p></header>
 <nav class="toc" aria-label="Contents"><h2>Contents</h2><ul>{"".join(toc)}</ul></nav>
 <div id="content">{"".join(body)}</div>
 <footer><p>Source, installation and the verification matrix: <a href="{REPO_URL}">{REPO_URL}</a>. Scenario sources are in <code>scripts/readme_scenarios/</code>.</p></footer></main></body></html>"""
