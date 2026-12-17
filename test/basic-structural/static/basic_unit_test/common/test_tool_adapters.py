@@ -106,7 +106,7 @@ def test_scientific_commands(cls, expected):
 
 
 def test_scientific_missing_tool_and_mathcad(monkeypatch):
-    monkeypatch.setattr(shutil, "which", lambda name: None)
+    monkeypatch.setattr(shutil, "which", lambda name, path=None: None)
     with pytest.raises(ScientificToolError, match="not found"):
         OctaveAdapter().connect({"runner": Recorder()})
     with pytest.raises(NotImplementedError, match="COM"):
@@ -141,7 +141,7 @@ def test_latex_compile_command_and_copy(tmp_path, monkeypatch):
         with open(os.path.join(kwargs["cwd"], "doc.pdf"), "wb") as handle:
             handle.write(b"%PDF-1.5 fake")
 
-    monkeypatch.setattr(shutil, "which", lambda name: f"/usr/bin/{name}" if name == "pdflatex" else None)
+    monkeypatch.setattr(shutil, "which", lambda name, path=None: f"/usr/bin/{name}" if name == "pdflatex" else None)
     runner = Recorder(create=fake_latex)
     tikz = TikZAdapter()
     tikz.initialize({"runner": runner})
@@ -155,7 +155,7 @@ def test_latex_compile_command_and_copy(tmp_path, monkeypatch):
 
 
 def test_latex_missing_toolchain_is_reported(monkeypatch):
-    monkeypatch.setattr(shutil, "which", lambda name: None)
+    monkeypatch.setattr(shutil, "which", lambda name, path=None: None)
     tikz = TikZAdapter()
     tikz.initialize({})
     with pytest.raises(LaTeXError, match="TeX"):
@@ -163,7 +163,7 @@ def test_latex_missing_toolchain_is_reported(monkeypatch):
 
 
 def test_asymptote_and_metapost(tmp_path, monkeypatch):
-    monkeypatch.setattr(shutil, "which", lambda name: f"/usr/bin/{name}")
+    monkeypatch.setattr(shutil, "which", lambda name, path=None: f"/usr/bin/{name}")
 
     def produce(names):
         def create(command, kwargs):
@@ -212,7 +212,7 @@ def test_svg_rejects_unknown_elements():
 
 
 def test_inkscape_svg_export_command(tmp_path, monkeypatch):
-    monkeypatch.setattr(shutil, "which", lambda name: "/usr/bin/inkscape")
+    monkeypatch.setattr(shutil, "which", lambda name, path=None: "/usr/bin/inkscape")
     runner = Recorder()
     ink = InkscapeAdapter()
     ink.initialize({"runner": runner, "dpi": 150})

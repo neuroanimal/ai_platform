@@ -82,7 +82,7 @@ def _write_tone(path):
 
 
 def _patch_which(monkeypatch):
-    monkeypatch.setattr("ai_platform.common.util.cli_runner.shutil.which", lambda name: None)
+    monkeypatch.setattr("ai_platform.common.util.cli_runner.shutil.which", lambda name, path=None: None)
 
 
 # ----------------------------------------------------------------------------
