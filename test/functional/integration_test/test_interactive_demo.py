@@ -74,6 +74,73 @@ def _cached(route):
     route.fulfill(response=response)
 
 
+def _open(pw, site):
+    """Open the page in headless Chromium with the CDN cache; skip when Chromium is missing."""
+    try:
+        browser = pw.chromium.launch(headless=True)
+    except Exception as exc:  # pylint: disable=broad-exception-caught
+        pytest.skip(f"Chromium not available: {exc}")
+    page = browser.new_page()
+    page.route("**/cdn.jsdelivr.net/**", _cached)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(site)
+    return browser, page, errors
+
+
+def _run(page, name):
+    """Press Run of one demo, wait for its output and return the text."""
+    page.click(f'form[data-demo="{name}"] button')
+    page.wait_for_function(
+        "n => { const t = document.getElementById('out-' + n).textContent;"
+        " return t !== 'Press Run.' && t !== 'Working ...'; }", arg=name, timeout=FIRST_LOAD_MS)
+    text = page.inner_text(f"#out-{name}")
+    assert not text.startswith("Error"), f"{name}: {text}"
+    return text
+
+
+def test_plot_demos_and_q_learning(site):
+    """k-means, PCA, classifiers, Isolation Forest and Q-learning: output text, SVG plot and its accessible name."""
+    if not _cdn_reachable():
+        pytest.skip("Pyodide CDN not reachable")
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        browser, page, errors = _open(pw, site)
+        expectations = {
+            "kmeans": ["clusters asked for: 3", "silhouette score", "cluster 3:"],
+            "pca": ["PCA explained variance", "->  equal", "first principal axis"],
+            "clf": ["SVM, RBF kernel", "accuracy on held-out points"],
+            "iso": ["flagged as anomalies", "planted outliers found"],
+            "ql": ["greedy policy over 100 test episodes", "learned action per square"],
+        }
+        for name, needles in expectations.items():
+            text = _run(page, name)
+            for needle in needles:
+                assert needle in text, f"{name}: {needle!r} missing from:\n{text}"
+            svg = f"#plot-{name} svg"
+            assert page.get_attribute(svg, "role") == "img"
+            assert page.text_content(f"#plot-{name} svg title") and page.text_content(f"#plot-{name} svg desc")
+            assert page.locator(f"{svg} circle, {svg} rect, {svg} path").count() > 10
+        # k-means finds the three blobs: three non-empty clusters of about 50 points
+        assert "cluster 1: 5" in page.inner_text("#out-kmeans") or "cluster 1: 4" in page.inner_text("#out-kmeans")
+        # deterministic ice, 1500 episodes: the learned greedy policy reaches the goal
+        assert "reaches the goal in 100%" in page.inner_text("#out-ql")
+        # other classifiers and the slippery variant run too
+        for model in ("knn", "nb"):
+            page.select_option("#clf-model", model)
+            assert "accuracy on held-out points" in _run_again(page, "clf")
+        page.select_option("#ql-slip", "1")
+        assert "slippery" in _run_again(page, "ql")
+        assert not errors, errors
+        browser.close()
+
+
+def _run_again(page, name):
+    """Run a demo a second time: wait until the previous output was replaced by a fresh one."""
+    page.evaluate("n => { document.getElementById('out-' + n).textContent = 'Working ...'; }", name)
+    return _run(page, name)
+
+
 def test_every_demo_runs(site):
     """Load the page once and run all six demos; each must print its expected output."""
     if not _cdn_reachable():

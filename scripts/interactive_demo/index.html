@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Platform - interactive demo (Pyodide)</title>
-<meta name="description" content="Run parts of ai_platform in your browser with Pyodide: relevance vector machine, genetic algorithm, forward chaining, knapsack, LCS and TF-IDF. No server.">
+<meta name="description" content="Run parts of ai_platform in your browser with Pyodide: relevance vector machine, genetic algorithm, forward chaining, knapsack, LCS, TF-IDF, k-means, PCA, SVM, k-NN, Naive Bayes, Isolation Forest and Q-learning, with plots. No server.">
 <style>
 :root{--bg:#0f1216;--fg:#e8eaed;--muted:#a9b2bc;--accent:#7cc4ff;--card:rgba(255,255,255,.045);--code:#161b22;--line:rgba(255,255,255,.12);--ok:#7ee0a0}
 @media (prefers-color-scheme:light){:root{--bg:#f7f8fa;--fg:#1d2127;--muted:#4f5862;--accent:#0b5cad;--card:#fff;--code:#eef1f5;--line:rgba(0,0,0,.14);--ok:#146c34}}
@@ -19,11 +19,13 @@ button:hover:not([disabled]){background:var(--accent);color:var(--bg)}button[dis
 pre.out{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:.6rem .8rem;margin:.8rem 0 0;white-space:pre-wrap;overflow-x:auto;min-height:2.6rem}
 #status{position:sticky;top:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.5rem .8rem;margin:1rem 0;z-index:2}
 .src{font-size:.88rem;color:var(--muted)}
+.grp{margin:2rem 0 .2rem;font-size:1.4rem}.plot svg{width:100%;max-width:640px;height:auto;display:block;margin-top:.8rem;background:var(--code);border:1px solid var(--line);border-radius:6px}
+.plot .lbl{fill:var(--fg);font:12px sans-serif}.plot .axis{stroke:var(--muted);stroke-width:1}
 </style></head><body><a class="skip" href="#content">Skip to content</a>
 <main><p class="top"><a href="../">&larr; Static demo</a><a href="https://neuroanimal.github.io/">Portfolio</a><a href="https://github.com/neuroanimal/ai_platform">Source on GitHub</a></p>
 <h1>AI Platform - interactive demo</h1>
 <p class="lead">Parts of <code>ai_algorithms</code> running in your browser with <a href="https://pyodide.org/">Pyodide</a> (Python compiled to WebAssembly). There is no server: your inputs never leave the page.</p>
-<p class="lead"><strong>Download on first use:</strong> the first demo you run fetches about <strong>16 MB</strong> (Python runtime and NumPy) from the Pyodide CDN <code>cdn.jsdelivr.net</code>. The RVM and TF-IDF demos need scikit-learn and fetch about <strong>26 MB</strong> more; the genetic algorithm fetches DEAP (about 0.1 MB) from PyPI (its optional hypervolume dependency <code>moocore</code> has no browser build and is replaced by an empty stub; the demo does not use it). The browser caches all of it, so later visits are fast. Nothing is downloaded until you press a Run button.</p>
+<p class="lead"><strong>Download on first use:</strong> the first demo you run fetches about <strong>16 MB</strong> (Python runtime and NumPy) from the Pyodide CDN <code>cdn.jsdelivr.net</code>. The RVM, TF-IDF, clustering, PCA, classifier and anomaly demos need scikit-learn and fetch about <strong>26 MB</strong> more; the genetic algorithm fetches DEAP (about 0.1 MB) from PyPI (its optional hypervolume dependency <code>moocore</code> has no browser build and is replaced by an empty stub; the demo does not use it). The browser caches all of it, so later visits are fast. Nothing is downloaded until you press a Run button.</p>
 <p class="muted">The Python files are the repository's own, copied unmodified into <code>py/</code> (see the <a href="py/NOTICE.txt">notice</a>; LGPL-2.1). The demo code shown below each form is what runs.</p>
 <div id="status" role="status" aria-live="polite">Ready. Nothing loaded yet.</div>
 <div id="content">
@@ -82,6 +84,57 @@ Drużyna wygrała mecz, a kibice świętowali zwycięstwo.</textarea>
 <div class="row"><div><label for="text-n">n-gram size</label><input id="text-n" name="n" type="number" min="1" max="4" value="2"></div>
 <div><label for="text-top">Top terms</label><input id="text-top" name="top" type="number" min="1" max="20" value="3"></div></div>
 <button type="submit">Run</button><pre class="out" id="out-text" tabindex="0" aria-live="polite" aria-label="Text mining output">Press Run.</pre></form></article>
+
+<h2 class="grp">Machine learning with scikit-learn and a plot</h2>
+<p class="muted">These five demos draw a plot (plain SVG, no library). Every plot has a text description and the numbers are repeated in the output below it; classes differ by shape as well as by colour. All of them need scikit-learn (about 26 MB, once).</p>
+
+<article class="card" aria-labelledby="h-kmeans"><h2 id="h-kmeans">k-means clustering</h2>
+<p class="muted">Three Gaussian blobs, clustered into k groups with <code>sklearn.cluster.KMeans</code>. Try k = 2 or 5 to see a wrong k.</p>
+<form data-demo="kmeans" data-needs="sklearn" data-plot="1"><div class="row">
+<div><label for="kmeans-n">Points</label><input id="kmeans-n" name="n" type="number" min="30" max="600" value="150"></div>
+<div><label for="kmeans-k">Clusters k</label><input id="kmeans-k" name="k" type="number" min="1" max="6" value="3"></div>
+<div><label for="kmeans-seed">Random seed</label><input id="kmeans-seed" name="seed" type="number" value="0"></div></div>
+<button type="submit">Run</button><div class="plot" id="plot-kmeans"></div><pre class="out" id="out-kmeans" tabindex="0" aria-live="polite" aria-label="k-means output">Press Run.</pre></form></article>
+
+<article class="card" aria-labelledby="h-pca"><h2 id="h-pca">PCA and SVD</h2>
+<p class="muted">A rotated, stretched 2-D cloud. The principal axes from <code>sklearn.decomposition.PCA</code> are drawn on it and checked against the singular values of the centred data (<code>numpy.linalg.svd</code>): the two routes give the same variances.</p>
+<form data-demo="pca" data-needs="sklearn" data-plot="1"><div class="row">
+<div><label for="pca-n">Points</label><input id="pca-n" name="n" type="number" min="20" max="600" value="200"></div>
+<div><label for="pca-angle">Rotation (degrees)</label><input id="pca-angle" name="angle" type="number" min="0" max="180" value="35"></div>
+<div><label for="pca-ratio">Stretch ratio (long : short)</label><input id="pca-ratio" name="ratio" type="number" min="1" max="10" step="any" value="4"></div>
+<div><label for="pca-seed">Random seed</label><input id="pca-seed" name="seed" type="number" value="0"></div></div>
+<button type="submit">Run</button><div class="plot" id="plot-pca"></div><pre class="out" id="out-pca" tabindex="0" aria-live="polite" aria-label="PCA and SVD output">Press Run.</pre></form></article>
+
+<article class="card" aria-labelledby="h-clf"><h2 id="h-clf">Classifiers: SVM, k-NN, Naive Bayes</h2>
+<p class="muted">Two interleaved half-moons (<code>make_moons</code>). The coloured background is the decision of the fitted model; accuracy is measured on 30 % held-out points.</p>
+<form data-demo="clf" data-needs="sklearn" data-plot="1"><div class="row">
+<div><label for="clf-model">Model</label><select id="clf-model" name="model"><option value="svm">SVM (RBF kernel)</option><option value="knn">k-nearest neighbours</option><option value="nb">Gaussian Naive Bayes</option></select></div>
+<div><label for="clf-c">SVM penalty C</label><input id="clf-c" name="c" type="number" min="0.01" step="any" value="1"></div>
+<div><label for="clf-kn">k-NN neighbours</label><input id="clf-kn" name="kn" type="number" min="1" max="50" value="5"></div>
+<div><label for="clf-noise">Noise</label><input id="clf-noise" name="noise" type="number" min="0" max="1" step="any" value="0.25"></div>
+<div><label for="clf-n">Points</label><input id="clf-n" name="n" type="number" min="40" max="600" value="200"></div>
+<div><label for="clf-seed">Random seed</label><input id="clf-seed" name="seed" type="number" value="0"></div></div>
+<button type="submit">Run</button><div class="plot" id="plot-clf"></div><pre class="out" id="out-clf" tabindex="0" aria-live="polite" aria-label="Classifier output">Press Run.</pre></form></article>
+
+<article class="card" aria-labelledby="h-iso"><h2 id="h-iso">Isolation Forest anomalies</h2>
+<p class="muted">A normal cloud with a few planted outliers scattered over a wide square; <code>sklearn.ensemble.IsolationForest</code> flags the points it can isolate with the fewest random splits.</p>
+<form data-demo="iso" data-needs="sklearn" data-plot="1"><div class="row">
+<div><label for="iso-n">Normal points</label><input id="iso-n" name="n" type="number" min="50" max="600" value="250"></div>
+<div><label for="iso-out">Planted outliers</label><input id="iso-out" name="out" type="number" min="0" max="60" value="12"></div>
+<div><label for="iso-cont">Contamination (expected share)</label><input id="iso-cont" name="cont" type="number" min="0.01" max="0.5" step="any" value="0.05"></div>
+<div><label for="iso-seed">Random seed</label><input id="iso-seed" name="seed" type="number" value="0"></div></div>
+<button type="submit">Run</button><div class="plot" id="plot-iso"></div><pre class="out" id="out-iso" tabindex="0" aria-live="polite" aria-label="Isolation Forest output">Press Run.</pre></form></article>
+
+<h2 class="grp">Reinforcement learning</h2>
+<article class="card" aria-labelledby="h-ql"><h2 id="h-ql">Q-learning on a 4x4 FrozenLake</h2>
+<p class="muted">The update rule, epsilon-greedy action choice (ties broken at random) and epsilon decay of <code>QLearningAgent</code> in <code>reinforcement/reinforcement_learning.py</code>, on an own numpy copy of the FrozenLake grid (the original uses Gymnasium, which is not available in the browser). S start, F ice, H hole, G goal; reward 1 only at the goal. Needs only NumPy.</p>
+<form data-demo="ql" data-needs="numpy" data-plot="1"><div class="row">
+<div><label for="ql-ep">Training episodes</label><input id="ql-ep" name="ep" type="number" min="50" max="20000" value="1500"></div>
+<div><label for="ql-alpha">Learning rate alpha</label><input id="ql-alpha" name="alpha" type="number" min="0.01" max="1" step="any" value="0.1"></div>
+<div><label for="ql-gamma">Discount gamma</label><input id="ql-gamma" name="gamma" type="number" min="0" max="1" step="any" value="0.99"></div>
+<div><label for="ql-slip">Ice</label><select id="ql-slip" name="slip"><option value="0">Not slippery (deterministic)</option><option value="1">Slippery (1/3 each: intended, or sideways)</option></select></div>
+<div><label for="ql-seed">Random seed</label><input id="ql-seed" name="seed" type="number" value="0"></div></div>
+<button type="submit">Run</button><div class="plot" id="plot-ql"></div><pre class="out" id="out-ql" tabindex="0" aria-live="polite" aria-label="Q-learning output">Press Run.</pre></form></article>
 </div>
 <footer class="muted"><p>Runtime: Pyodide 0.27.7 (Python 3.12, NumPy 2.0, scikit-learn 1.6). The code of each demo is in the page source (<code>script</code> elements of type <code>text/x-python</code>).</p></footer></main>
 
@@ -211,6 +264,198 @@ def run_text(a):
     return "\n".join(lines)
 </script>
 
+<script type="text/x-python" id="py-more">
+import json
+import numpy as np
+
+def _scatter_xy(points, pad=0.6):
+    """x/y limits around the points with a margin."""
+    pts = np.asarray(points)
+    lo, hi = pts.min(axis=0) - pad, pts.max(axis=0) + pad
+    return [float(lo[0]), float(hi[0])], [float(lo[1]), float(hi[1])]
+
+def _r(a, nd=3):
+    return np.round(np.asarray(a, dtype=float), nd).tolist()
+
+def run_kmeans(a):
+    from sklearn.cluster import KMeans
+    from sklearn.datasets import make_blobs
+    from sklearn.metrics import silhouette_score
+    a = json.loads(a)
+    n, k, seed = int(a["n"]), int(a["k"]), int(a["seed"])
+    X, _ = make_blobs(n_samples=n, centers=3, cluster_std=1.0, random_state=seed)
+    km = KMeans(n_clusters=k, n_init=10, random_state=seed).fit(X)
+    sizes = np.bincount(km.labels_, minlength=k)
+    xl, yl = _scatter_xy(X)
+    text = [f"points: {n}, clusters asked for: {k} (the data has 3 blobs)", f"inertia (sum of squared distances to the centres): {km.inertia_:.2f}"]
+    if 2 <= k < n:
+        text.append(f"silhouette score: {silhouette_score(X, km.labels_):.3f} (1 is best, near 0 means overlapping clusters)")
+    text += [f"cluster {i + 1}: {int(sizes[i])} points, centre ({c[0]:.2f}, {c[1]:.2f})" for i, c in enumerate(km.cluster_centers_)]
+    plot = {"title": "k-means clusters", "desc": f"Scatter plot of {n} points in {k} clusters; cluster sizes {sizes.tolist()}. Centres are drawn as crosses.",
+            "xlim": xl, "ylim": yl,
+            "points": [{"x": float(p[0]), "y": float(p[1]), "c": int(l)} for p, l in zip(X, km.labels_)],
+            "centres": [{"x": float(c[0]), "y": float(c[1]), "c": i} for i, c in enumerate(km.cluster_centers_)],
+            "legend": [{"c": i, "label": f"cluster {i + 1}"} for i in range(k)]}
+    return json.dumps({"text": "\n".join(text), "plot": plot})
+
+def run_pca(a):
+    from sklearn.decomposition import PCA
+    a = json.loads(a)
+    n, seed, ratio = int(a["n"]), int(a["seed"]), float(a["ratio"])
+    th = np.deg2rad(float(a["angle"]))
+    rng = np.random.default_rng(seed)
+    rot = np.array([[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]])
+    X = (rng.normal(size=(n, 2)) * np.array([ratio, 1.0])) @ rot.T + np.array([1.0, 0.5])
+    pca = PCA(n_components=2).fit(X)
+    Xc = X - X.mean(axis=0)
+    _, s, vt = np.linalg.svd(Xc, full_matrices=False)
+    var_svd = s ** 2 / (n - 1)
+    same = bool(np.allclose(var_svd, pca.explained_variance_))
+    text = [f"points: {n}, true long axis at {a['angle']} degrees, stretch {ratio:g} : 1",
+            f"PCA explained variance:   {pca.explained_variance_[0]:.3f}, {pca.explained_variance_[1]:.3f}",
+            f"SVD singular values^2/(n-1): {var_svd[0]:.3f}, {var_svd[1]:.3f}  ->  {'equal' if same else 'DIFFERENT'}",
+            f"explained variance ratio: {pca.explained_variance_ratio_[0] * 100:.1f}% and {pca.explained_variance_ratio_[1] * 100:.1f}%",
+            f"first principal axis: ({pca.components_[0][0]:.3f}, {pca.components_[0][1]:.3f}), angle {np.degrees(np.arctan2(pca.components_[0][1], pca.components_[0][0])) % 180:.1f} degrees"]
+    xl, yl = _scatter_xy(X, 1.0)
+    m = X.mean(axis=0)
+    lines = []
+    for i in range(2):
+        d = pca.components_[i] * 2 * np.sqrt(pca.explained_variance_[i])
+        lines.append({"x1": float(m[0] - d[0]), "y1": float(m[1] - d[1]), "x2": float(m[0] + d[0]), "y2": float(m[1] + d[1]), "label": f"PC{i + 1}", "c": i + 1})
+    plot = {"title": "Principal axes", "desc": f"Scatter plot of {n} points with the two principal axes; the first explains {pca.explained_variance_ratio_[0] * 100:.0f}% of the variance.",
+            "xlim": xl, "ylim": yl, "equal": True,
+            "points": [{"x": float(p[0]), "y": float(p[1]), "c": 0} for p in X], "lines": lines,
+            "legend": [{"c": 0, "label": "data"}]}
+    return json.dumps({"text": "\n".join(text), "plot": plot})
+
+def _grid_cells(model, X, nx=36, ny=28, pad=0.5):
+    xl, yl = _scatter_xy(X, pad)
+    gx = np.linspace(xl[0], xl[1], nx + 1)
+    gy = np.linspace(yl[0], yl[1], ny + 1)
+    cx, cy = (gx[:-1] + gx[1:]) / 2, (gy[:-1] + gy[1:]) / 2
+    xx, yy = np.meshgrid(cx, cy)
+    lab = model.predict(np.c_[xx.ravel(), yy.ravel()]).reshape(ny, nx)
+    return xl, yl, {"nx": nx, "ny": ny, "labels": lab.astype(int).ravel().tolist()}
+
+def run_clf(a):
+    from sklearn.datasets import make_moons
+    from sklearn.model_selection import train_test_split
+    from sklearn.svm import SVC
+    from sklearn.neighbors import KNeighborsClassifier
+    from sklearn.naive_bayes import GaussianNB
+    a = json.loads(a)
+    n, seed = int(a["n"]), int(a["seed"])
+    X, y = make_moons(n_samples=n, noise=float(a["noise"]), random_state=seed)
+    Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.3, random_state=seed, stratify=y)
+    kind = a["model"]
+    if kind == "svm":
+        model, name = SVC(kernel="rbf", C=float(a["c"]), gamma="scale"), f"SVM, RBF kernel, C = {float(a['c']):g}"
+    elif kind == "knn":
+        model, name = KNeighborsClassifier(n_neighbors=int(a["kn"])), f"k-NN, k = {int(a['kn'])}"
+    else:
+        model, name = GaussianNB(), "Gaussian Naive Bayes"
+    model.fit(Xtr, ytr)
+    xl, yl, cells = _grid_cells(model, X)
+    text = [f"model: {name}", f"points: {n} ({len(ytr)} train, {len(yte)} test)",
+            f"accuracy on training points: {model.score(Xtr, ytr) * 100:.1f}%", f"accuracy on held-out points:  {model.score(Xte, yte) * 100:.1f}%"]
+    plot = {"title": "Decision regions", "desc": f"Two half-moon classes; background shows where {name} predicts each class. Held-out accuracy {model.score(Xte, yte) * 100:.0f}%.",
+            "xlim": xl, "ylim": yl, "cells": cells,
+            "points": [{"x": float(p[0]), "y": float(p[1]), "c": int(l)} for p, l in zip(X, y)],
+            "legend": [{"c": 0, "label": "class 0"}, {"c": 1, "label": "class 1"}]}
+    return json.dumps({"text": "\n".join(text), "plot": plot})
+
+def run_iso(a):
+    from sklearn.ensemble import IsolationForest
+    a = json.loads(a)
+    n, m, seed, cont = int(a["n"]), int(a["out"]), int(a["seed"]), float(a["cont"])
+    rng = np.random.default_rng(seed)
+    X = np.vstack([rng.normal(0, 1, (n, 2)), rng.uniform(-6, 6, (m, 2))])
+    truth = np.r_[np.zeros(n, int), np.ones(m, int)]
+    model = IsolationForest(contamination=cont, random_state=seed).fit(X)
+    flag = (model.predict(X) == -1).astype(int)
+    tp = int(((flag == 1) & (truth == 1)).sum())
+    text = [f"points: {n} normal + {m} planted outliers, contamination {cont:g}", f"flagged as anomalies: {int(flag.sum())}",
+            f"planted outliers found: {tp} of {m}", f"normal points flagged by mistake: {int(((flag == 1) & (truth == 0)).sum())}",
+            "(an outlier drawn near the centre of the cloud looks normal and is not expected to be found)"]
+    xl, yl = _scatter_xy(X, 0.8)
+    plot = {"title": "Anomalies", "desc": f"Scatter plot of {len(X)} points; {int(flag.sum())} are flagged as anomalies, {tp} of the {m} planted outliers among them.",
+            "xlim": xl, "ylim": yl,
+            "points": [{"x": float(p[0]), "y": float(p[1]), "c": int(f)} for p, f in zip(X, flag)],
+            "legend": [{"c": 0, "label": "normal"}, {"c": 1, "label": "flagged anomaly"}]}
+    return json.dumps({"text": "\n".join(text), "plot": plot})
+
+# --- Q-learning: own numpy FrozenLake; the learning logic mirrors QLearningAgent in reinforcement_learning.py
+MAP = ["SFFF", "FHFH", "FFFH", "HFFG"]
+MOVES = [(0, -1), (1, 0), (0, 1), (-1, 0)]   # left, down, right, up as (row delta, col delta)
+ARROWS = ["left", "down", "right", "up"]
+
+class FrozenLake4:
+    """4x4 FrozenLake: states 0..15, actions left/down/right/up, optional slippery ice."""
+
+    def __init__(self, slippery, rng):
+        self.slippery, self.rng, self.state = slippery, rng, 0
+
+    def reset(self):
+        self.state = 0
+        return 0
+
+    def step(self, action):
+        if self.slippery:
+            action = (action + int(self.rng.integers(-1, 2))) % 4   # intended, or one of the two sideways moves
+        r, c = divmod(self.state, 4)
+        r, c = min(3, max(0, r + MOVES[action][0])), min(3, max(0, c + MOVES[action][1]))
+        self.state = r * 4 + c
+        cell = MAP[r][c]
+        return self.state, (1.0 if cell == "G" else 0.0), cell in "HG"
+
+def _greedy(q, s, rng):
+    best = np.flatnonzero(q[s] == q[s].max())
+    return int(rng.choice(best))
+
+def run_ql(a):
+    a = json.loads(a)
+    episodes, alpha, gamma, seed = int(a["ep"]), float(a["alpha"]), float(a["gamma"]), int(a["seed"])
+    rng = np.random.default_rng(seed)
+    env = FrozenLake4(a["slip"] == "1", rng)
+    q = np.zeros((16, 4))
+    eps, eps_min, decay = 1.0, 0.05, 0.999
+    returns = []
+    for _ in range(episodes):
+        s, total = env.reset(), 0.0
+        for _ in range(100):
+            act = int(rng.integers(4)) if rng.random() < eps else _greedy(q, s, rng)   # epsilon-greedy, ties at random
+            nxt, reward, done = env.step(act)
+            target = reward + (0.0 if done else gamma * q[nxt].max())
+            q[s, act] += alpha * (target - q[s, act])
+            s, total = nxt, total + reward
+            if done:
+                break
+        eps = max(eps_min, eps * decay)
+        returns.append(total)
+    wins = []
+    for _ in range(100):   # greedy evaluation
+        s, total = env.reset(), 0.0
+        for _ in range(100):
+            s, reward, done = env.step(_greedy(q, s, rng))
+            total += reward
+            if done:
+                break
+        wins.append(total)
+    policy = []
+    for s in range(16):
+        cell = MAP[s // 4][s % 4]
+        policy.append(cell if cell in "HG" else (ARROWS[int(np.argmax(q[s]))] if q[s].max() > 0 else "?"))
+    block = max(1, episodes // 5)
+    text = [f"episodes: {episodes}, alpha {alpha:g}, gamma {gamma:g}, {'slippery' if env.slippery else 'deterministic'} ice, final epsilon {eps:.3f}",
+            "success rate of the training episodes, in five parts: " + ", ".join(f"{np.mean(returns[i:i + block]) * 100:.0f}%" for i in range(0, episodes - block + 1, block)),
+            f"greedy policy over 100 test episodes: reaches the goal in {np.mean(wins) * 100:.0f}% of them", "", "learned action per square (? = never rewarded, so unknown):"]
+    for r in range(4):
+        text.append("  " + "  ".join(f"{policy[r * 4 + c]:>5}" for c in range(4)))
+    plot = {"kind": "grid", "title": "Learned policy", "desc": "4 by 4 grid, start top left, goal bottom right, holes marked H. Arrows give the best action found for each square. " + "; ".join(f"row {r + 1}: " + ", ".join(policy[r * 4:r * 4 + 4]) for r in range(4)),
+            "map": MAP, "policy": policy, "q": _r(q.max(axis=1))}
+    return json.dumps({"text": "\n".join(text), "plot": plot})
+</script>
+
 <script>
 "use strict";
 const PYODIDE_VERSION = "v0.27.7";
@@ -219,6 +464,77 @@ const statusEl = document.getElementById("status");
 let pyodide = null, booting = null;
 const loaded = new Set();
 let queue = Promise.resolve();   // runs are serialised: one Python at a time
+
+
+const COLOURS = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#D55E00", "#56B4E9"];   // colour-blind safe palette
+const SVGNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function marker(parent, shape, x, y, colour, size, extra) {   // shape differs per class, so colour is never the only cue
+  const a = Object.assign({ fill: colour, stroke: "#000", "stroke-opacity": ".55", "stroke-width": 1 }, extra || {});
+  const s = shape % 4;
+  if (s === 0) return el("circle", Object.assign({ cx: x, cy: y, r: size }, a), parent);
+  if (s === 1) return el("rect", Object.assign({ x: x - size, y: y - size, width: 2 * size, height: 2 * size }, a), parent);
+  if (s === 2) return el("path", Object.assign({ d: `M${x},${y - size * 1.2}L${x + size * 1.1},${y + size}L${x - size * 1.1},${y + size}Z` }, a), parent);
+  return el("path", Object.assign({ d: `M${x},${y - size * 1.3}L${x + size * 1.3},${y}L${x},${y + size * 1.3}L${x - size * 1.3},${y}Z` }, a), parent);
+}
+let plotCounter = 0;
+function renderPlot(host, spec) {
+  host.textContent = "";
+  const id = "svgp" + (++plotCounter), W = 560, H = 380, L = 40, R = 14, T = 12, B = 30;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-labelledby": id + "t " + id + "d" });
+  el("title", { id: id + "t" }, svg).textContent = spec.title;
+  el("desc", { id: id + "d" }, svg).textContent = spec.desc;
+  host.appendChild(svg);
+  if (spec.kind === "grid") return renderGrid(svg, spec, W, H);
+  let [x0, x1] = spec.xlim, [y0, y1] = spec.ylim;
+  if (spec.equal) { const m = Math.max(x1 - x0, y1 - y0), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; x0 = cx - m / 2; x1 = cx + m / 2; y0 = cy - m / 2; y1 = cy + m / 2; }
+  const pw = W - L - R, ph = H - T - B;
+  const X = (v) => L + (v - x0) / (x1 - x0) * pw, Y = (v) => T + ph - (v - y0) / (y1 - y0) * ph;
+  if (spec.cells) {
+    const c = spec.cells, cw = pw / c.nx, ch = ph / c.ny;
+    for (let j = 0; j < c.ny; j++) for (let i = 0; i < c.nx; i++)
+      el("rect", { x: L + i * cw, y: T + ph - (j + 1) * ch, width: cw + .5, height: ch + .5, fill: COLOURS[c.labels[j * c.nx + i] % 6], "fill-opacity": ".22" }, svg);
+  }
+  el("rect", { x: L, y: T, width: pw, height: ph, fill: "none", class: "axis" }, svg);
+  for (let t = 0; t <= 4; t++) {
+    const vx = x0 + (x1 - x0) * t / 4, vy = y0 + (y1 - y0) * t / 4;
+    el("text", { x: X(vx), y: H - 12, "text-anchor": "middle", class: "lbl" }, svg).textContent = vx.toFixed(1);
+    el("text", { x: L - 5, y: Y(vy) + 4, "text-anchor": "end", class: "lbl" }, svg).textContent = vy.toFixed(1);
+  }
+  for (const p of spec.points || []) marker(svg, p.c, X(p.x), Y(p.y), COLOURS[p.c % 6], 3.6, { "fill-opacity": ".85" });
+  for (const ln of spec.lines || []) {
+    el("line", { x1: X(ln.x1), y1: Y(ln.y1), x2: X(ln.x2), y2: Y(ln.y2), stroke: COLOURS[ln.c % 6], "stroke-width": 3 }, svg);
+    el("text", { x: X(ln.x2) + 4, y: Y(ln.y2) - 4, class: "lbl" }, svg).textContent = ln.label;
+  }
+  for (const c of spec.centres || []) {
+    const x = X(c.x), y = Y(c.y);
+    el("path", { d: `M${x - 7},${y - 7}L${x + 7},${y + 7}M${x - 7},${y + 7}L${x + 7},${y - 7}`, stroke: "#000", "stroke-width": 5 }, svg);
+    el("path", { d: `M${x - 7},${y - 7}L${x + 7},${y + 7}M${x - 7},${y + 7}L${x + 7},${y - 7}`, stroke: COLOURS[c.c % 6], "stroke-width": 2.5 }, svg);
+  }
+  (spec.legend || []).forEach((g, i) => {
+    const y = T + 14 + i * 17;
+    el("rect", { x: L + 6, y: y - 11, width: 130, height: 16, fill: "var(--code)", "fill-opacity": ".8" }, svg);
+    marker(svg, g.c, L + 16, y - 3, COLOURS[g.c % 6], 3.6);
+    el("text", { x: L + 26, y: y, class: "lbl" }, svg).textContent = g.label;
+  });
+}
+function renderGrid(svg, spec, W, H) {   // FrozenLake: coloured cell types, letters and arrows
+  const size = 80, ox = (W - 4 * size) / 2, oy = (H - 4 * size) / 2;
+  const fill = { S: "#56B4E9", F: "#dbe9f6", H: "#555", G: "#009E73" };
+  const glyph = { left: "\u2190", down: "\u2193", right: "\u2192", up: "\u2191", "?": "?" };
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+    const t = spec.map[r][c], pol = spec.policy[r * 4 + c], x = ox + c * size, y = oy + r * size;
+    el("rect", { x, y, width: size, height: size, fill: fill[t], stroke: "#222" }, svg);
+    const dark = t === "H" || t === "G";
+    el("text", { x: x + 6, y: y + 16, class: "lbl", style: "font-weight:700;fill:" + (dark ? "#fff" : "#222") }, svg).textContent = t === "H" ? "H hole" : t === "G" ? "G goal" : t === "S" ? "S start" : "";
+    if (t === "S" || t === "F") el("text", { x: x + size / 2, y: y + size / 2 + 16, "text-anchor": "middle", style: "font:34px sans-serif;fill:#222" }, svg).textContent = glyph[pol] || "?";
+  }
+}
 
 function say(text) { statusEl.textContent = text; }
 
@@ -273,7 +589,11 @@ async function runDemo(form) {
     await need(form.dataset.needs);
     say("Running ...");
     const result = await pyodide.runPythonAsync("run_" + name + "(" + JSON.stringify(JSON.stringify(args)) + ")");
-    out.textContent = result;
+    if (form.dataset.plot) {
+      const parsed = JSON.parse(result);
+      out.textContent = parsed.text;
+      renderPlot(document.getElementById("plot-" + name), parsed.plot);
+    } else out.textContent = result;
     say("Done: " + name + ". Runtime ready.");
   } catch (err) {
     const rows = String(err.message || err).trim().split("\n").filter(Boolean);
