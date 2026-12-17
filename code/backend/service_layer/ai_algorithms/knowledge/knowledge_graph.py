@@ -13,6 +13,7 @@ turned into IRIs in the graph's namespace (``"Warszawa"`` ->
 
 ``save`` / ``load`` use any rdflib format (``turtle``, ``xml``, ``json-ld``, ``nt``).
 """
+import re
 from typing import Any, Iterable, List, Optional, Tuple
 
 from .._optional import require
@@ -82,7 +83,14 @@ class KnowledgeGraph:
         return [o for _, _, o in self.triples(subject, predicate)]
 
     def query(self, sparql: str) -> List[dict]:
-        """Run a SPARQL SELECT; rows as {variable: short name or value}."""
+        """Run a SPARQL SELECT; rows as {variable: short name or value}.
+
+        ``SERVICE`` (federated query: an HTTP request made by the engine) and ``FROM`` /
+        ``FROM NAMED`` (load a graph from a URL or file) are refused: the query text may
+        come from a client or a language model, and they turn it into SSRF or file read.
+        """
+        if _SPARQL_EXTERNAL.search(_strip_sparql_literals(sparql)):
+            raise ValueError("SERVICE, FROM and LOAD are not allowed in a SPARQL query")
         result = self.graph.query(sparql, initNs={"kg": self.namespace})
         return [{str(var): self.name(row[var]) for var in result.vars if row[var] is not None}
                 for row in result]
@@ -127,3 +135,13 @@ class KnowledgeGraph:
         """Add the triples of a file (format guessed from the extension if not given)."""
         self.graph.parse(path, format=fmt)
         return self
+
+
+_SPARQL_EXTERNAL = re.compile(r"(?i)(?<![:\w])(SERVICE|FROM|LOAD)\b(?!:)")
+# pylint: disable-next=line-too-long
+_SPARQL_LITERAL = re.compile(r'"""(?:.|\n)*?"""|\'\'\'(?:.|\n)*?\'\'\'|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|<[^<>\s]*>|#[^\n]*')
+
+
+def _strip_sparql_literals(sparql: str) -> str:
+    """Query text without string literals, IRIs and comments (a word inside is no keyword)."""
+    return _SPARQL_LITERAL.sub(" ", sparql)

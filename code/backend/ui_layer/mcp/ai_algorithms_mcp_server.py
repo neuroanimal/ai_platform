@@ -17,6 +17,7 @@ from fastmcp import FastMCP
 from fastmcp.exceptions import ToolError
 
 from ai_platform.backend.service_layer.ai_algorithms import operations
+from ai_platform.common.util.safe_input import redact
 
 mcp = FastMCP("ai-algorithms")
 
@@ -28,7 +29,7 @@ def _run(name: str, func, *args) -> Dict[str, Any]:
     try:
         return func(*args)
     except _EXPECTED_ERRORS as exc:
-        raise ToolError(f"{name}: {type(exc).__name__}: {exc}") from exc
+        raise ToolError(redact(f"{name}: {type(exc).__name__}: {exc}")) from exc
 
 
 @mcp.tool

@@ -27,6 +27,7 @@ import urllib.request
 from typing import Dict, List, Optional, Tuple
 
 from ai_platform.common.util.env import has_key, load_env
+from ai_platform.common.util.safe_input import redact
 
 #: variable -> (url, header builder, description). Headers get the key value.
 CHECKS: Dict[str, Tuple[str, str]] = {
@@ -78,9 +79,9 @@ def _request(url: str, headers: Dict[str, str], timeout: float) -> Tuple[int, st
             detail = detail.get("message", detail) if isinstance(detail, dict) else detail
         except ValueError:
             detail = body
-        return exc.code, str(detail)[:160]
+        return exc.code, redact(str(detail))[:160]   # providers echo (part of) the key
     except (urllib.error.URLError, OSError) as exc:
-        return 0, str(exc)[:160]
+        return 0, redact(str(exc))[:160]
 
 
 def check(name: str, timeout: float = 15.0) -> Dict[str, object]:
@@ -175,9 +176,9 @@ def _post(url: str, headers: Dict[str, str], body: Dict[str, object],
             detail = detail.get("message", detail) if isinstance(detail, dict) else detail
         except ValueError:
             detail = raw
-        return exc.code, str(detail)[:160]
+        return exc.code, redact(str(detail))[:160]   # providers echo (part of) the key
     except (urllib.error.URLError, OSError) as exc:
-        return 0, str(exc)[:160]
+        return 0, redact(str(exc))[:160]
 
 
 def check_live(name: str, timeout: float = 30.0) -> Dict[str, object]:

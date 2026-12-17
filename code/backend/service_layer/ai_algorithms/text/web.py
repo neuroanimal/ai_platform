@@ -10,6 +10,8 @@ import json
 from dataclasses import dataclass
 from typing import Optional
 
+from ai_platform.common.util.safe_input import fetch_bytes, redact
+
 from .._optional import require
 
 USER_AGENT = "ai-platform/1.0 (+text extraction; contact: local)"
@@ -40,15 +42,17 @@ def extract_text(html: str, url: Optional[str] = None) -> WebText:
 def fetch_text(url: str, timeout: float = 15.0) -> WebText:
     """Download ``url`` (``timeout`` seconds, User-Agent set) and extract its text.
 
-    Raises ``ValueError`` for a non-http(s) url and ``RuntimeError`` when the page
+    Raises ``ValueError`` for a non-http(s) url or one that points at a private address and ``RuntimeError`` when the page
     cannot be downloaded.
     """
     if not url.lower().startswith(("http://", "https://")):
         raise ValueError("only http and https urls are supported")
     requests = require("requests")
     try:
-        response = requests.get(url, timeout=timeout, headers={"User-Agent": USER_AGENT})
-        response.raise_for_status()
+        # SSRF guard: private/loopback targets refused, redirects re-checked, size limited
+        _, body, response = fetch_bytes(url, timeout=timeout,
+                                        headers={"User-Agent": USER_AGENT})
     except requests.RequestException as exc:
-        raise RuntimeError(f"cannot download {url}: {exc}") from exc
-    return extract_text(response.text, url=url)
+        raise RuntimeError(f"cannot download {url}: {redact(str(exc))}") from exc
+    html = body.decode(response.encoding or "utf-8", errors="replace")
+    return extract_text(html, url=url)

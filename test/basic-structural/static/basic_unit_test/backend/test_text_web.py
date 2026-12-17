@@ -31,8 +31,11 @@ def test_empty_html_gives_empty_text():
     assert extract_text("<html></html>").text == ""
 
 
-def test_fetch_text_rejects_non_http_and_wraps_errors():
+def test_fetch_text_rejects_non_http_and_wraps_errors(monkeypatch):
     with pytest.raises(ValueError):
         fetch_text("file:///etc/passwd")
+    with pytest.raises(ValueError):          # loopback is refused (SSRF guard) ...
+        fetch_text("http://127.0.0.1:9/", timeout=1)
+    monkeypatch.setenv("AIP_ALLOW_PRIVATE_URLS", "1")   # ... unless explicitly allowed
     with pytest.raises(RuntimeError):
         fetch_text("http://127.0.0.1:9/", timeout=1)

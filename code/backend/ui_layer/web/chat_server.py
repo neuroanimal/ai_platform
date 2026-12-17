@@ -156,7 +156,10 @@ class ChatHandler(BaseHTTPRequestHandler):
         if not self.headers.get("Content-Type", "").startswith("application/json"):
             self._json(415, {"error": "Content-Type must be application/json"})
             return None
-        length = int(self.headers.get("Content-Length") or 0)
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            length = 0          # a non-numeric Content-Length is answered with 413, not a crash
         if length <= 0 or length > MAX_BODY_BYTES:
             self._json(413, {"error": f"body must be 1..{MAX_BODY_BYTES} bytes"})
             return None

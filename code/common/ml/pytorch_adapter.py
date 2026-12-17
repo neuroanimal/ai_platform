@@ -55,7 +55,7 @@ class PyTorchAdapter(MLAdapter):
 
     def load_model(self, path: str) -> None:
         import torch
-        self.model.load_state_dict(torch.load(path))
+        self.model.load_state_dict(torch.load(path, weights_only=True))  # weights only: no pickled code
         self.initialized = True
 
     def shutdown(self) -> None:

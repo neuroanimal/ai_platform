@@ -11,7 +11,9 @@ EVERY request (including ``/docs``) must carry the header ``X-API-Key`` with tha
 value, otherwise it is answered with HTTP 401. The variable is read on each request.
 A key is a minimal protection (no TLS, no rate limit): still do not expose the
 port on a public address without a reverse proxy that terminates TLS.
-Uploaded files are written to a temporary file that is removed after the call;
+Uploads are limited to ``AIP_MAX_UPLOAD_MB`` (default 50, HTTP 413 above) and error
+messages are passed through ``redact``. Uploaded files are written to a temporary file that is
+removed after the call;
 ``/kg-query`` takes the Turtle graph as an upload and never reads a path of the
 server's filesystem.
 
@@ -35,6 +37,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from ai_platform.backend.service_layer.ai_algorithms import operations
+from ai_platform.common.util.safe_input import read_upload, redact
 
 app = FastAPI(
     title="ai_algorithms API",
@@ -63,7 +66,7 @@ def _run(name: str, func: Callable[..., Dict[str, Any]], *args) -> Dict[str, Any
         return func(*args)
     except _EXPECTED_ERRORS as exc:
         raise HTTPException(status_code=422,
-                            detail=f"{name}: {type(exc).__name__}: {exc}") from exc
+                            detail=redact(f"{name}: {type(exc).__name__}: {exc}")) from exc
 
 
 def _run_on_upload(name: str, upload: UploadFile, suffix: str,
@@ -71,8 +74,12 @@ def _run_on_upload(name: str, upload: UploadFile, suffix: str,
     """Save the upload to a temporary file, call ``func(path, *args)``, delete the file."""
     # the name of the client is never used for the path: only its extension
     ext = os.path.splitext(upload.filename or "")[1].lower() or suffix
+    try:
+        data = read_upload(upload.file)      # size limit AIP_MAX_UPLOAD_MB (default 50)
+    except ValueError as exc:
+        raise HTTPException(status_code=413, detail=str(exc)) from exc
     with tempfile.NamedTemporaryFile(suffix=ext, delete=False) as tmp:
-        tmp.write(upload.file.read())
+        tmp.write(data)
         path = tmp.name
     try:
         return _run(name, func, path, *args)
@@ -284,8 +291,12 @@ def clip(images: List[UploadFile] = File(...), labels: str = Form(""), query: st
     try:
         for upload in images:
             ext = os.path.splitext(upload.filename or "")[1].lower() or ".png"
+            try:
+                data = read_upload(upload.file)
+            except ValueError as exc:
+                raise HTTPException(status_code=413, detail=str(exc)) from exc
             with tempfile.NamedTemporaryFile(suffix=ext, delete=False) as tmp:
-                tmp.write(upload.file.read())
+                tmp.write(data)
                 paths.append(tmp.name)
         wanted = [x.strip() for x in labels.split(",") if x.strip()] or None
         return _run("clip", operations.clip, paths, wanted, query or None, top_k, model or None)

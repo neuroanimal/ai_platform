@@ -21,6 +21,8 @@ from urllib.parse import urlparse
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
+from ai_platform.common.util.safe_input import check_public_url
+
 from .._optional import require
 
 USER_AGENT = "ai-platform/0.1 (https://github.com/; ai_platform knowledge tools) python-requests"
@@ -73,6 +75,7 @@ def _get(url: str, params: Dict[str, Any], timeout: float, user_agent: str) -> D
     Spaces requests per host and retries transient failures (see module docstring).
     """
     requests = require("requests")
+    check_public_url(url)          # http(s) only, no private/loopback target (SSRF)
     host = urlparse(url).netloc
     for attempt in range(RETRIES + 1):
         _throttle(host, MIN_INTERVAL)

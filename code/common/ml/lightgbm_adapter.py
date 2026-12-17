@@ -1,4 +1,4 @@
-from typing import Any, Dict
+from typing import Optional, Any, Dict
 import numpy as np
 from ai_platform.common.ml.base import MLAdapter
 
@@ -31,8 +31,11 @@ class LightGBMAdapter(MLAdapter):
             raise RuntimeError("Not initialized")
         joblib.dump(self.model, path)
 
-    def load_model(self, path: str) -> None:
+    def load_model(self, path: str, expected_sha256: Optional[str] = None) -> None:
         import joblib
+        from ai_platform.common.util.safe_input import verify_sha256
+        # joblib is pickle: load only files you saved yourself; optional sha256 pin
+        verify_sha256(path, expected_sha256)
         self.model = joblib.load(path)
         self.initialized = True
 

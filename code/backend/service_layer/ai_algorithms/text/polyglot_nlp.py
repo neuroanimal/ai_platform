@@ -68,6 +68,9 @@ def download_models(packages, download_dir: str = None) -> dict:
     return {p: bool(downloader.download(p, quiet=True)) for p in packages}
 
 
+MAX_PICKLE_MEMBER_BYTES = 512 * 1024 * 1024
+
+
 def pickle_globals(archive: str) -> List[str]:
     """List the GLOBAL references of every pickle in a ``.tar.bz2`` archive WITHOUT unpickling.
 
@@ -79,6 +82,9 @@ def pickle_globals(archive: str) -> List[str]:
     with tarfile.open(archive) as tar:
         for member in tar.getmembers():
             if not member.isfile():
+                continue
+            if member.size > MAX_PICKLE_MEMBER_BYTES:    # decompression-bomb guard
+                found.append(f"OVERSIZE:{member.name}")
                 continue
             data = tar.extractfile(member).read()
             for opcode, arg, _ in pickletools.genops(data):

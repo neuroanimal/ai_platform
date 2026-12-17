@@ -26,6 +26,14 @@ class JuliaDataFrameBuilder:
         return jdf
 
 
+def _jstr(value) -> str:
+    """Julia string literal of ``value``: quotes, backslashes and ``$`` (interpolation) escaped."""
+    text = str(value)
+    for old, new in (("\\", "\\\\"), ('"', '\\"'), ("$", "\\$"), ("\n", "\\n")):
+        text = text.replace(old, new)
+    return f'"{text}"'
+
+
 class JuliaDataFrame(BaseDataFrame):
     def __init__(self):
         # self.df = None
@@ -48,7 +56,7 @@ class JuliaDataFrame(BaseDataFrame):
         Main.eval(f'writecsv("{destination}", df)')
 
     def head(self, n: int = 5):
-        return Main.eval(f'first(df, {n})')
+        return Main.eval(f'first(df, {int(n)})')
 
     def describe(self):
         return Main.eval('describe(df)')
