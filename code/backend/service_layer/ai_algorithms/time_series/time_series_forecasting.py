@@ -2,24 +2,24 @@
 Time Series Forecasting Algorithms - Minimal API wrappers
 """
 import numpy as np
-import pandas as pd
-from typing import Dict, Optional, Tuple
+from typing import TYPE_CHECKING, Dict, Optional, Tuple
 from dataclasses import dataclass
 
 from .._optional import installed, require
 
-try:
-    from prophet import Prophet
-    PROPHET_AVAILABLE = True
-except ImportError:
-    PROPHET_AVAILABLE = False
+if TYPE_CHECKING:  # pandas is only needed for the annotation of prophet(); not imported at runtime
+    import pandas as pd
 
-try:
-    from statsmodels.tsa.arima.model import ARIMA
-    from statsmodels.tsa.statespace.sarimax import SARIMAX
-    STATSMODELS_AVAILABLE = True
-except ImportError:
-    STATSMODELS_AVAILABLE = False
+# Prophet and statsmodels are heavy (Prophet pulls pandas, matplotlib, plotly, cmdstanpy):
+# they are only detected here, without importing them, and imported when a method runs.
+# ``Prophet``, ``ARIMA`` and ``SARIMAX`` stay module attributes (None until first use) so
+# that they can still be replaced, e.g. by tests.
+PROPHET_AVAILABLE = installed("prophet")
+Prophet = None
+
+STATSMODELS_AVAILABLE = installed("statsmodels")
+ARIMA = None
+SARIMAX = None
 
 # TensorFlow is imported only when lstm() / temporal_transformer() run: a
 # module-level import made every import of ai_algorithms slow and made a later
@@ -35,7 +35,7 @@ class ForecastResult:
 class TimeSeriesForecasting:
     """Minimal wrappers for time series forecasting algorithms"""
 
-    def prophet(self, data: pd.DataFrame, periods: int = 30, **kwargs) -> ForecastResult:
+    def prophet(self, data: "pd.DataFrame", periods: int = 30, **kwargs) -> ForecastResult:
         """Facebook Prophet forecasting"""
         if not PROPHET_AVAILABLE:
             raise ImportError("prophet required (pip install prophet)")
@@ -45,7 +45,8 @@ class TimeSeriesForecasting:
             data = data.copy()
             data.columns = ['ds', 'y']
 
-        model = Prophet(**kwargs)
+        prophet_cls = Prophet or require("prophet").Prophet
+        model = prophet_cls(**kwargs)
         model.fit(data)
 
         future = model.make_future_dataframe(periods=periods)
@@ -61,7 +62,8 @@ class TimeSeriesForecasting:
         if not STATSMODELS_AVAILABLE:
             raise ImportError("statsmodels required (pip install statsmodels)")
 
-        model = ARIMA(data, order=order)
+        arima_cls = ARIMA or require("statsmodels.tsa.arima.model").ARIMA
+        model = arima_cls(data, order=order)
         fitted = model.fit()
 
         forecast = fitted.forecast(steps=steps)
@@ -79,7 +81,8 @@ class TimeSeriesForecasting:
         if not STATSMODELS_AVAILABLE:
             raise ImportError("statsmodels required (pip install statsmodels)")
 
-        model = SARIMAX(data, order=order, seasonal_order=seasonal_order)
+        sarimax_cls = SARIMAX or require("statsmodels.tsa.statespace.sarimax").SARIMAX
+        model = sarimax_cls(data, order=order, seasonal_order=seasonal_order)
         fitted = model.fit(disp=False)
 
         forecast = fitted.forecast(steps=steps)
