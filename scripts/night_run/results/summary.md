@@ -60,3 +60,12 @@
 | 57_demo_interactive_pyodide | done | 01:19 | 01:42 | 23 | 0 | 45fbff1 |
 | 58_readme_pages_sync | done | 01:42 | 01:42 | 1 | 0 | 54af4ac |
 | 59_test_all_venvs_refresh | done | 01:42 | 01:52 | 10 | 0 | 2fbcedf |
+| 60_open_points | done | 02:13 | 02:17 | 4 | 0 | 01a83b2 |
+| 61_security_review | done | 02:17 | 02:38 | 22 | 0 | da544a0 |
+| 62_coverage | done | 02:38 | 02:56 | 19 | 0 | 0fa35ba |
+| 63_demo_pyodide_more | done | 02:56 | 03:00 | 4 | 0 | 0352952 |
+| 64_demo_local_mode | done | 03:00 | 03:02 | 2 | 0 | 1d70d9a |
+| 65_rag_agent_benchmark | done | 03:02 | 03:47 | 45 | 0 | 96b1573 |
+| 66_tutorials | done | 03:47 | 04:01 | 15 | 0 | 2fd4715 |
+| 67_import_perf | done | 04:01 | 04:04 | 3 | 0 | 9826de1 |
+| 68_final_refresh | done | 04:04 | 04:22 | 19 | 0 | d54ab56 |
