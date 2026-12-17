@@ -173,9 +173,15 @@ class AutoML:
 
     def shutdown(self) -> None:
         """Stop the H2O cluster and delete temporary files; harmless for other backends."""
-        if self.backend == "h2o" and self.best_model_ is not None:
+        server = getattr(self, "_h2o_server", None)
+        if self.backend == "h2o" and server is not None:
             import h2o
-            h2o.cluster().shutdown(prompt=False)
+            try:
+                h2o.cluster().shutdown(prompt=False)
+            except Exception:  # pylint: disable=broad-exception-caught  # cluster may be gone already
+                pass
+            server.shutdown()  # kills the JVM process H2O launched, if still running
+            self._h2o_server = None
         if self._tmpdir:
             shutil.rmtree(self._tmpdir, ignore_errors=True)
             self._tmpdir = None
@@ -257,6 +263,10 @@ class AutoML:
             port = probe.getsockname()[1]
         h2o.init(ip="127.0.0.1", port=port, nthreads=self.n_jobs, max_mem_size="2G",
                  verbose=False)
+        # Remember the JVM we started: shutdown() must stop it even when fit fails,
+        # and `cluster().shutdown()` alone left a JVM behind per run (nine were found
+        # alive on 2026-12-17, about 3 GB of RAM).
+        self._h2o_server = getattr(h2o.connection(), "local_server", None)
         h2o.no_progress()
         self._h2o_columns = [f"x{i}" for i in range(X.shape[1])]
         frame = h2o.H2OFrame(X.tolist(), column_names=self._h2o_columns)

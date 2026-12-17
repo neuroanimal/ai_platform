@@ -209,8 +209,6 @@ def test_sobel_accepts_a_colour_image():
     assert cv.ComputerVision().sobel_filter(colour).filtered_image.shape == (24, 24)
 
 
-@pytest.mark.xfail(strict=True, reason="sobel_filter casts to uint8 without abs/clip: a falling edge wraps "
-                                       "to a tiny value and a strong edge (1020) wraps to 252")
 def test_sobel_x_treats_rising_and_falling_edges_alike():
     image = np.zeros((24, 24), np.uint8)
     image[:, 8:16] = 200                                        # one rising and one falling edge

@@ -65,8 +65,10 @@ class ComputerVision:
             else:  # both
                 filtered = filters.sobel(image)
 
+        # Magnitude, clipped to the uint8 range: a plain astype(np.uint8) wrapped negative
+        # (falling) edges and strong edges (> 255) around to small values.
         return FilterResult(
-            filtered_image=filtered.astype(np.uint8),
+            filtered_image=np.clip(np.abs(filtered), 0, 255).astype(np.uint8),
             metadata={'direction': direction}
         )
 

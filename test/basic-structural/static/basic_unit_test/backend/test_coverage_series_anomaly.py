@@ -112,9 +112,6 @@ def test_ensemble_ignores_unknown_method_names_and_fails_when_none_is_usable():
         detector.ensemble_anomaly(_series(), methods=["bogus"])
 
 
-@pytest.mark.xfail(strict=True, reason="ensemble_anomaly counts the majority against ALL requested methods, "
-                                       "also against those that were skipped, so one working method of two "
-                                       "can never reach the threshold")
 def test_ensemble_majority_is_taken_over_the_methods_that_ran():
     result = ad.AnomalyDetection().ensemble_anomaly(_series(), methods=["bogus", "statistical"])
     assert 60 in result.anomalies

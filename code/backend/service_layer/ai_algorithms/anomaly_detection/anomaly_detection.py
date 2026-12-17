@@ -231,8 +231,9 @@ class AnomalyDetection:
         for anomalies in all_anomalies:
             anomaly_votes[anomalies] += 1
 
-        # Consider as anomaly if majority of methods agree
-        threshold_votes = len(methods) / 2
+        # Consider as anomaly if majority of methods agree - of the methods that RAN: counting
+        # skipped methods (unknown or library missing) made a majority impossible to reach.
+        threshold_votes = len(all_anomalies) / 2
         ensemble_anomalies = np.nonzero(anomaly_votes > threshold_votes)[0]
 
         return AnomalyResult(
