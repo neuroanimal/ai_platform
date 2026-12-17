@@ -67,3 +67,21 @@ def test_prefect_flow_failure_is_reported_not_raised():
                                           ("after", lambda x: x)], initial=1)
     assert not result.success
     assert result.states["boom"] == "Failed" and "after" not in result.results
+
+
+def test_great_expectations_backend_matches_pandas_if_installed():
+    pytest.importorskip("great_expectations")
+    frame = pd.DataFrame({"a": [1, 2, 2, None], "b": ["x", "yy", "x", None]})
+    checker = DataQualityChecker([
+        Expectation("a", "not_null"), Expectation("a", "unique"),
+        Expectation("a", "range", min=1, max=1), Expectation("b", "regex", pattern="x"),
+        Expectation("zzz", "not_null")])
+    own = checker.check(frame)
+    gx_report = checker.check(frame, backend="great_expectations")
+    assert [r["success"] for r in gx_report["results"]] == [r["success"] for r in own["results"]]
+    assert [r["failed"] for r in gx_report["results"]] == [r["failed"] for r in own["results"]]
+
+
+def test_unknown_backend_rejected():
+    with pytest.raises(ValueError):
+        DataQualityChecker([]).check(_frame(), backend="nope")

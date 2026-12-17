@@ -107,10 +107,9 @@ Kept for later (Greg, 2026-12-14); nothing of this is being done now.
   (worked around in the adapter): report upstream.
 - [x] `ragas_adapter.py` docstring corrected (task 60).
 - [x] n8n adapter `delete_workflow` added (task 60; tested with the fake server, not live; `deactivate` stays internal to it).
-- Data frames: pin `duckdb<2` when ibis is used; [x] Dask `_require_df` now returns the frame, [x] pyspark `head`/`describe` return pandas (task 60); still open: pyspark `save` writes a directory; add the new
+- Data frames: [x] `duckdb<2` pinned in the `ibis` extra (task 72); [x] Dask `_require_df` now returns the frame, [x] pyspark `head`/`describe` return pandas (task 60); still open: pyspark `save` writes a directory; add the new
   engines to `code/common/engine/df/README.md`; R and Julia adapters untested.
-- Optional great-expectations backend for the data quality checker; `fetch_text` was never
-  run against a real site.
+- [x] Optional great-expectations backend (`check(frame, backend="great_expectations")`, only when installed) and a live `fetch_text` test (task 72).
 - [x] `catboost_info/` git-ignored and untracked (task 60).
 - An orphan H2O JVM (pid 154323, from the killed task 13) was still running on 2026-12-14
   (task 38 checked, did not kill it): kill it by PID yourself.
@@ -132,7 +131,7 @@ Kept for later (Greg, 2026-12-14); nothing of this is being done now.
 - CLIP verified only on synthetic colour images; SimCLR: bigger images, other augmentations.
 - PII: [x] `detect(merge_overlaps=True)` merges overlaps (opt-in, task 60); Polish phone has no checksum; REGON 9
   digits collides about 1 in 11; construction takes about 20 s.
-- Corpora: SJP odmiany are raw lines (parse into base form plus forms); `clarin-pl/polemo2-official`
+- Corpora: [x] SJP odmiany parser and lookup (`load_sjp_odmiany`; format assumed, real odm.txt not checked, task 72); `clarin-pl/polemo2-official`
   not run live.
 - Ontology: Pellet, `infer_property_values`, remote-IRI `Ontology.load`, persistent Oxigraph
   `path=` not tested.

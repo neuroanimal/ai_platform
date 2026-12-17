@@ -15,6 +15,8 @@ and label). Loaders:
 - ``from_folder(path)``: local ``*.txt`` / ``*.md`` files (UTF-8).
 - ``from_sjp(path)``: the SJP.pl Polish word list, only when the file is present,
   see ``SJP_SOURCES``. It is never downloaded by this module.
+- ``parse_sjp_odmiany(lines)`` / ``load_sjp_odmiany(path)``: the SJP "odmiany" list as
+  ``(base form, forms)`` entries with a ``SJPInflections`` lookup.
 
 The corpus converts to what the text-mining functions take with ``texts()``.
 """
@@ -26,7 +28,7 @@ import zipfile
 from datetime import datetime
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Optional, Sequence, Union
+from typing import Any, Dict, Iterable, Iterator, List, Optional, Sequence, Tuple, Union
 
 from .._optional import require
 
@@ -216,3 +218,69 @@ def from_sjp(path: Union[str, Path], limit: Optional[int] = None) -> Optional[Co
             if limit is not None and len(documents) >= limit:
                 break
     return Corpus("sjp.pl", documents)
+
+
+@dataclass
+class SJPInflections:
+    """Lookup over SJP "odmiany" entries: base form -> forms, and form -> base forms."""
+    entries: Dict[str, List[str]] = field(default_factory=dict)
+    _by_form: Dict[str, List[str]] = field(default_factory=dict, repr=False)
+
+    def __post_init__(self) -> None:
+        """Build the reverse index (form -> base forms) from ``entries``."""
+        for base, forms in self.entries.items():
+            for form in {base, *forms}:
+                self._by_form.setdefault(form, []).append(base)
+
+    def __len__(self) -> int:
+        """Number of entries (base forms)."""
+        return len(self.entries)
+
+    def forms(self, base: str) -> List[str]:
+        """Inflected forms of a base form (empty list when unknown)."""
+        return list(self.entries.get(base, []))
+
+    def bases(self, form: str) -> List[str]:
+        """Base forms that list ``form`` (a lemma lookup); a form may have several."""
+        return list(self._by_form.get(form, []))
+
+
+def parse_sjp_odmiany(lines: Iterable[str]) -> List[Tuple[str, List[str]]]:
+    """Parse raw SJP odmiany lines into ``(base form, forms)``.
+
+    A line is the base form followed by its forms, separated by commas
+    (``abakus, abakusa, abakusowi``); the format is the one documented on sjp.pl and
+    was NOT checked against the real ``odm.txt`` (not cached here). Blank lines are
+    skipped, spaces around items are stripped, empty items and repeated forms are
+    dropped (order kept) and the base form is not repeated in its own forms.
+    """
+    entries: List[Tuple[str, List[str]]] = []
+    for line in lines:
+        items = [item.strip() for item in line.split(",")]
+        items = [item for item in items if item]
+        if not items:
+            continue
+        base, seen = items[0], {items[0]}
+        forms = []
+        for item in items[1:]:
+            if item not in seen:
+                seen.add(item)
+                forms.append(item)
+        entries.append((base, forms))
+    return entries
+
+
+def load_sjp_odmiany(path: Union[str, Path]) -> Optional[SJPInflections]:
+    """``SJPInflections`` from a downloaded odmiany ``.zip`` or ``.txt``; ``None`` if absent.
+
+    Reuses ``from_sjp`` for reading, so nothing is downloaded. When a base form
+    appears on several lines (homographs) their forms are merged.
+    """
+    corpus = from_sjp(path)
+    if corpus is None:
+        return None
+    merged: Dict[str, List[str]] = {}
+    for base, forms in parse_sjp_odmiany(corpus.texts()):
+        known = merged.setdefault(base, [])
+        known.extend(f for f in forms if f not in known)
+    return SJPInflections(merged)
