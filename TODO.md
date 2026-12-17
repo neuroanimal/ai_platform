@@ -12,6 +12,9 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
 
 ## Next, in this order (agreed 2026-12-12)
 
+- **Venv refresh** (night run 59, 2026-12-17): `make test-all-venvs` green in all four venvs, no regressions;
+  [x] done. ai311 runs without xdist (17 s); ai313 takes about 3.5 min.
+
 - **Polyglot pl/en** (night run 55, 2026-12-17): sentiment works (`polyglot_nlp.py`, source and pickle check in its
   docstring). NER, morphology, transliteration, POS for pl and en: no model source exists (checked 2026-12-17:
   Stony Brook 403, GCS bucket 403 billing, Wayback empty, polyglot3 HF mirror has 25 other languages); use spaCy /
