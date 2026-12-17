@@ -69,3 +69,10 @@
 | 66_tutorials | done | 03:47 | 04:01 | 15 | 0 | 2fd4715 |
 | 67_import_perf | done | 04:01 | 04:04 | 3 | 0 | 9826de1 |
 | 68_final_refresh | done | 04:04 | 04:22 | 19 | 0 | d54ab56 |
+| 69_chat_tools_all | done | 10:56 | 11:01 | 5 | 0 | 1b09c73 |
+| 70_rest_hardening | done | 11:01 | 11:05 | 4 | 0 | 0b0a555 |
+| 71_streamlit_pages | done | 11:05 | 11:14 | 9 | 0 | 10323f7 |
+| 72_data_and_corpora | done | 11:14 | 11:20 | 6 | 0 | 51812ee |
+| 73_pii_regon_phone | done | 11:20 | 11:24 | 4 | 0 | 28f6f35 |
+| 74_ontology_rest | done | 11:24 | 11:27 | 4 | 0 | 729bfe4 |
+| 75_day_refresh | stopped: machine slept, no result file | 11:27 | 13:20 | 113 | 125 | 729bfe4 |
