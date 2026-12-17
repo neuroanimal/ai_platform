@@ -129,7 +129,9 @@ Kept for later (Greg, 2026-12-14); nothing of this is being done now.
 - Hub downloads in `.venv.ai313` fail on gzip-encoded small files and stall on xet-backed big
   files (`httpx2`): fix or replace the download path (curl worked).
 - CLIP verified only on synthetic colour images; SimCLR: bigger images, other augmentations.
-- PII: [x] `detect(merge_overlaps=True)` merges overlaps (opt-in, task 60); Polish phone has no checksum; REGON 9
+- PII: [x] `detect(merge_overlaps=True)` merges overlaps (opt-in, task 60); Polish phone has no checksum, so `valid_phone_pl`
+  now applies the number plan (mobile prefixes, landline area codes, 800/801/70x; task 73); REGON 9 and 14
+  checked against constructed vectors (task 73); REGON 9
   digits collides about 1 in 11; construction takes about 20 s.
 - Corpora: [x] SJP odmiany parser and lookup (`load_sjp_odmiany`; format assumed, real odm.txt not checked, task 72); `clarin-pl/polemo2-official`
   not run live.

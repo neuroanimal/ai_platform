@@ -30,7 +30,7 @@ def test_iban_and_phone():
     assert pii.valid_iban_pl("PL61 1090 1014 0000 0712 1981 2874")
     assert not pii.valid_iban_pl("PL61 1090 1014 0000 0712 1981 2875")
     assert pii.valid_phone_pl("+48 601 234 567")
-    assert not pii.valid_phone_pl("123 456 789")
+    assert not pii.valid_phone_pl("100 456 789")
 
 
 # ---- Presidio (needs en_core_web_lg and pl_core_news_md) ----

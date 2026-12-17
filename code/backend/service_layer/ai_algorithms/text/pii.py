@@ -83,14 +83,33 @@ def valid_iban_pl(value: str) -> bool:
     return int(compact[2:] + "2521" + compact[:2]) % 97 == 1
 
 
+# Polish number plan (national 9 digits). Mobile: first two digits; landline: area code.
+MOBILE_PREFIXES = frozenset({"45", "50", "51", "53", "57", "60", "66", "69", "72", "73",
+                             "78", "79", "88"})
+LANDLINE_AREA_CODES = frozenset({
+    "12", "13", "14", "15", "16", "17", "18", "22", "23", "24", "25", "29", "32", "33",
+    "34", "41", "42", "43", "44", "46", "48", "52", "54", "55", "56", "58", "59", "61",
+    "62", "63", "65", "67", "68", "71", "74", "75", "76", "77", "81", "82", "83", "84",
+    "85", "86", "87", "89", "91", "94", "95"})
+SPECIAL_PREFIXES = frozenset({"800", "801", "700", "701", "702", "703", "704"})
+
+
 def valid_phone_pl(value: str) -> bool:
-    """Polish phone: 9 national digits, first digit 2-8 (landline 2-8, mobile 4-8)."""
+    """Polish phone: 9 national digits that fit the number plan (no checksum exists).
+
+    The number must start with a mobile prefix (45, 50, 51, 53, 57, 60, 66, 69, 72, 73,
+    78, 79, 88), a landline area code (12 ... 95) or a toll-free / premium prefix
+    (800, 801, 70x). Anything else (e.g. 10x, 19x, 20x, 90x) is not a number.
+    """
     digits = _digits(value)
     for prefix in ("0048", "48"):
         if digits.startswith(prefix) and len(digits) == len(prefix) + 9:
             digits = digits[len(prefix):]
             break
-    return len(digits) == 9 and digits[0] in "2345678"
+    if len(digits) != 9:
+        return False
+    return (digits[:2] in MOBILE_PREFIXES or digits[:2] in LANDLINE_AREA_CODES
+            or digits[:3] in SPECIAL_PREFIXES)
 
 
 # entity -> (regex, validator, score). Context-free numbers score 0.85 after a
