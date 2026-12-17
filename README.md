@@ -777,6 +777,16 @@ streamlit run code/backend/ui_layer/web/streamlit_app/ai_algorithms_app.py
 
 Checked by starting it headless and reading `/_stcore/health`, which answered `ok`; the pages themselves were not clicked through.
 
+## Tutorials
+
+Four short walk-throughs in [doc/tutorials/](doc/tutorials/). Each one was run top to bottom by
+`scripts/run_tutorial.py`, which writes the real output under every code block.
+
+1. [Tabular classification end to end](doc/tutorials/01_tabular_classification.md): split, cross-validation, grid and Optuna search, AutoML comparison, SHAP.
+2. [A Polish text pipeline](doc/tutorials/02_polish_text_pipeline.md): document to Markdown, PII anonymisation, keywords, zero-shot, spaCy and Morfeusz.
+3. [RAG with a local model](doc/tutorials/03_rag_local_model.md): ingest, retrieve, answer, evaluate with RAGAS and DeepEval and a local judge.
+4. [Knowledge](doc/tutorials/04_knowledge.md): graph, SPARQL, OWL reasoning, SHACL validation.
+
 ## What exists (details)
 
 Commands are run from the repository root with the package importable

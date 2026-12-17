@@ -67,6 +67,10 @@ class ExplainableAI:
         # Handle multi-class case
         if isinstance(shap_values, list):
             shap_values = shap_values[0]
+        elif getattr(shap_values, "ndim", 2) == 3:
+            # newer SHAP returns one array (samples, features, classes); take the first class,
+            # as for the list form above
+            shap_values = shap_values[:, :, 0]
 
         # Calculate feature importance
         feature_importance = np.mean(np.abs(shap_values), axis=0)
