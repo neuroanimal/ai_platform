@@ -80,7 +80,7 @@ Kept for later (Greg, 2026-12-14); nothing of this is being done now.
 - `LiteLLMAdapter` is in the chat_service providers and the llm_benchmark provider maps (task 34),
   but only against a stand-in `completion`: not run through the chat UI or a benchmark against
   a real Ollama / hosted model via LiteLLM (set `AIP_LITELLM_MODELS`).
-- Streamlit: OCR page run with AppTest on a generated PNG with real Tesseract (task 42). Not driven: the other upload pages (documents), real browser rendering, the engine options easyocr/paddleocr/TrOCR.
+- Streamlit: OCR page run with AppTest on a generated PNG with real Tesseract (task 42); the documents page with AppTest (HTML upload, task 71); all eight pages clicked through in real Chromium with `scripts/streamlit_browser_tour.py` (task 71, screenshots in `scripts/night_run/results/71_screenshots/`). Not driven: the engine options easyocr/paddleocr/TrOCR, other upload formats (pdf, docx), headed or other browsers.
 
 ### LLM, agents, RAG
 - `instructor` was installed with `--no-deps` (needs `jiter<0.19`, the Back-End pins 0.19.0);
