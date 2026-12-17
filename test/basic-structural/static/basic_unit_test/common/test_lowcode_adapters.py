@@ -78,3 +78,15 @@ def test_langflow_flow_and_run():
 def test_refusing_lowcode_adapters(cls):
     with pytest.raises(NotImplementedError, match="N8nAdapter"):
         cls().connect({})
+
+
+def test_n8n_delete_workflow_deactivates_then_deletes():
+    routes = {("POST", "/api/v1/workflows/w1/deactivate"): {"active": False},
+              ("DELETE", "/api/v1/workflows/w1"): {"id": "w1"}}
+    with FakeJsonServer(routes) as server:
+        n8n = N8nAdapter()
+        n8n.connect({"url": server.url, "api_key": "k"})
+        n8n.webhook_paths["w1"] = "echo"
+        n8n.delete_workflow("w1")
+    assert [(r["method"], r["path"]) for r in server.requests][-1] == ("DELETE", "/api/v1/workflows/w1")
+    assert "w1" not in n8n.webhook_paths

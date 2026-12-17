@@ -117,6 +117,15 @@ class PIIFinding:
     text: str
 
 
+def merge_overlapping_findings(findings: List[PIIFinding]) -> List[PIIFinding]:
+    """Keep the best of every group of overlapping findings (higher score, then longer span)."""
+    kept: List[PIIFinding] = []
+    for finding in sorted(findings, key=lambda f: (-f.score, -(f.end - f.start), f.start)):
+        if all(finding.end <= other.start or finding.start >= other.end for other in kept):
+            kept.append(finding)
+    return sorted(kept, key=lambda f: (f.start, -f.end))
+
+
 class PIIDetector:
     """Presidio-based PII detector and anonymiser for English and Polish."""
 
@@ -166,14 +175,21 @@ class PIIDetector:
                         supported_language=lang, name=f"{entity}_{lang}_recognizer")
 
     def detect(self, text: str, language: str = "en",
-               entities: Optional[List[str]] = None) -> List[PIIFinding]:
-        """Return the PII spans of ``text``, in text order. Failed checksums are dropped."""
+               entities: Optional[List[str]] = None,
+               merge_overlaps: bool = False) -> List[PIIFinding]:
+        """Return the PII spans of ``text``, in text order. Failed checksums are dropped.
+
+        With ``merge_overlaps`` a span overlapping a better one (higher score, then longer)
+        is dropped, so one phone number is reported once instead of by two recognizers.
+        """
         if language not in self.languages:
             raise ValueError(f"language must be one of {self.languages}, got {language!r}")
         results = self._analyzer.analyze(text=text, language=language, entities=entities,
                                          score_threshold=self.score_threshold)
         findings = [PIIFinding(r.entity_type, r.start, r.end, r.score, text[r.start:r.end])
                     for r in results if r.score > 0]
+        if merge_overlaps:
+            findings = merge_overlapping_findings(findings)
         return sorted(findings, key=lambda f: (f.start, -f.end))
 
     def anonymize(self, text: str, language: str = "en", operator: str = "replace",

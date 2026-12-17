@@ -16,6 +16,8 @@ Adapters accept an injectable ``runner`` (same signature as ``run_tool``)
 so their command construction can be unit-tested without the tool.
 """
 
+import glob
+import os
 import shutil
 import subprocess
 from dataclasses import dataclass
@@ -63,6 +65,12 @@ def find_tool(candidates: Sequence[str], hint: str = "") -> str:
         path = shutil.which(name)
         if path:
             return path
+    # TinyTeX installs outside PATH: look in its bin directories too
+    for tex_dir in sorted(glob.glob(os.path.expanduser("~/.TinyTeX/bin/*"))):
+        for name in candidates:
+            path = shutil.which(name, path=tex_dir)
+            if path:
+                return path
     raise ToolNotFoundError(candidates, hint)
 
 

@@ -221,3 +221,6 @@ config/test_env/results/
 
 # Langroid chat logs written to the working directory by tests
 /logs/
+
+# CatBoost writes training logs into the working directory
+catboost_info/

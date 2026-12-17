@@ -23,8 +23,8 @@ and collections metrics can be mixed in one list; ``llm`` and ``embeddings`` app
 the old-style ones only.
 
 Result: ``{"tool": "RAGAS", "n", "metrics": {name: mean}, "per_example": {...}}``.
-Not verified against an installed RAGAS here (the package was not installed
-when this was written); RAGAS changed its API between 0.1 and 0.2, and this
+Verified live against an installed RAGAS with an Ollama judge (night runs 09 and
+30, see doc/VERIFIED.md); RAGAS changed its API between 0.1 and 0.2, and this
 adapter targets 0.2+. Previously a stub returning constant metrics; the
 class name and the EvaluationAdapter methods are unchanged.
 """

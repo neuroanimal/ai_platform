@@ -39,6 +39,7 @@ class DaskDataFrame(BaseDataFrame):
         df = self.df
         if df is None:
             raise RuntimeError("DataFrame not loaded")
+        return df
 
     def load(self, source: str, **kwargs):
         self.df = dd.read_csv(source, blocksize=self.chunksize, **kwargs)

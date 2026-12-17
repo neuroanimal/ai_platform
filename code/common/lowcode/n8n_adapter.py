@@ -68,6 +68,16 @@ class N8nAdapter(LowCodeBase):
             self._call("POST", f"/api/v1/workflows/{workflow_id}/activate", {})
         return workflow_id
 
+    def delete_workflow(self, workflow_id: str) -> None:
+        """Deactivate (when it is active) and delete the workflow."""
+        workflow_id = str(workflow_id)
+        try:
+            self._call("POST", f"/api/v1/workflows/{workflow_id}/deactivate", {})
+        except LowCodeError:
+            pass  # not active: deleting is still what the caller wants
+        self._call("DELETE", f"/api/v1/workflows/{workflow_id}")
+        self.webhook_paths.pop(workflow_id, None)
+
     def execute_workflow(self, workflow_id: str, inputs: Dict[str, Any]) -> Dict[str, Any]:
         """Trigger the workflow's webhook with ``inputs``."""
         inputs = dict(inputs or {})

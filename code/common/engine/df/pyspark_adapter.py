@@ -79,12 +79,12 @@ class PySparkDataFrame(BaseDataFrame):
         self.df.write.csv(destination, header=True, **kwargs)
 
     def head(self, n: int = 5):
-        """Return first n rows"""
-        return self.df.show(n)
+        """Return first n rows as a pandas DataFrame (``show`` only printed and returned None)"""
+        return self.df.limit(n).toPandas()
 
     def describe(self):
-        """Return summary statistics"""
-        return self.df.describe().show()
+        """Return summary statistics as a pandas DataFrame (``show`` only printed and returned None)"""
+        return self.df.describe().toPandas()
 
     def select(self, columns):
         """Select columns"""

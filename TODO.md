@@ -101,21 +101,20 @@ Kept for later (Greg, 2026-12-14); nothing of this is being done now.
   skipped: port it to `/api/public/v2/observations` and `/v3/scores`; `.env` `LANGFUSE_HOST`
   holds an unexpanded `${LANGFUSE_BASE_URL}`. The SDK 5.x silently drops scores on a v3 server
   (worked around in the adapter): report upstream.
-- `ragas_adapter.py` docstring still says "not verified against an installed RAGAS".
-- n8n adapter has no `delete_workflow`/`deactivate` (the test uses `_call`).
-- Data frames: pin `duckdb<2` when ibis is used; existing `_require_df` returns `None`,
-  pyspark `head`/`describe` return `None`, pyspark `save` writes a directory; add the new
+- [x] `ragas_adapter.py` docstring corrected (task 60).
+- [x] n8n adapter `delete_workflow` added (task 60; tested with the fake server, not live; `deactivate` stays internal to it).
+- Data frames: pin `duckdb<2` when ibis is used; [x] Dask `_require_df` now returns the frame, [x] pyspark `head`/`describe` return pandas (task 60); still open: pyspark `save` writes a directory; add the new
   engines to `code/common/engine/df/README.md`; R and Julia adapters untested.
 - Optional great-expectations backend for the data quality checker; `fetch_text` was never
   run against a real site.
-- Tests regenerate the tracked `catboost_info/` files: git-ignore them or redirect `train_dir`.
+- [x] `catboost_info/` git-ignored and untracked (task 60).
 - An orphan H2O JVM (pid 154323, from the killed task 13) was still running on 2026-12-14
   (task 38 checked, did not kill it): kill it by PID yourself.
 
 ### Charts, LaTeX
 - Plotly PNG/SVG needs kaleido (needs Chrome); ggplot2 needs R; Asymptote and MetaPost are not
   installed.
-- `latex_toolchain_support.find_tool` should also look in `~/.TinyTeX`.
+- [x] `find_tool` (util/cli_runner) also looks in `~/.TinyTeX/bin/*` (task 60).
 
 ### Text, NLP, knowledge, models
 - spaCy provider: named entities live in `analysis.metadata["named_entities"]` because the
@@ -127,7 +126,7 @@ Kept for later (Greg, 2026-12-14); nothing of this is being done now.
 - Hub downloads in `.venv.ai313` fail on gzip-encoded small files and stall on xet-backed big
   files (`httpx2`): fix or replace the download path (curl worked).
 - CLIP verified only on synthetic colour images; SimCLR: bigger images, other augmentations.
-- PII: Presidio overlaps are not merged in `detect()`; Polish phone has no checksum; REGON 9
+- PII: [x] `detect(merge_overlaps=True)` merges overlaps (opt-in, task 60); Polish phone has no checksum; REGON 9
   digits collides about 1 in 11; construction takes about 20 s.
 - Corpora: SJP odmiany are raw lines (parse into base form plus forms); `clarin-pl/polemo2-official`
   not run live.
