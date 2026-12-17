@@ -70,8 +70,9 @@ Kept for later (Greg, 2026-12-14); nothing of this is being done now.
 ### Interfaces and access
 - MCP server: spawned over stdio and called (list tools, keywords, available_methods) with the official `mcp` 2.3 client (task 42). Registration in a real kiro-cli session was still never done (non-interactive mode disables MCP).
 - Chat tools: `qwen3:4b-instruct` drove the agent to `extract_keywords` (task 42); only keywords tried, not translate/classify/analyze/ocr.
-- REST API: the optional `AIP_REST_API_KEY` / `X-API-Key` check exists (task 34) but is a bare
-  shared secret: no TLS, no rate limit, no per-user keys. Not yet tried by a real client over HTTP.
+- REST API: the optional `AIP_REST_API_KEY` / `X-API-Key` check exists (task 34) but is a shared
+  secret (task 70 added multi-key, 401/403, rate limit, body limit, CORS off; tested with
+  TestClient). Still: no TLS, no per-user keys, not tried by a real client over HTTP.
 - Wired in task 34 (CLI, MCP, REST; Streamlit: PII and documents) and tested with fakes or tiny
   real inputs only: `algorithms/`, perceptron, RNN, CLIP, SimCLR, PII, documents. Never run
   through a real kiro-cli session, a real CLIP model or a real PDF; the Streamlit documents
