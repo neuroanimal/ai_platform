@@ -67,7 +67,7 @@ def parse():
     """Parse README scenarios into [(group, intro, [card])]; card = (title, [("p"|"code"|"out", text)])."""
     lines = README.read_text(encoding="utf-8").split("\n")
     start = next(i for i, ln in enumerate(lines) if ln.startswith("### Classic machine learning"))
-    end = next(i for i, ln in enumerate(lines) if ln.startswith("## What exists"))
+    end = next(i for i, ln in enumerate(lines) if ln.startswith("## Tutorials") or ln.startswith("## What exists"))
     groups, group, card, fence, buf = [], None, None, None, []
     for ln in lines[start:end]:
         if fence:

@@ -15,15 +15,16 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
 - Import time: make scikit-learn/scipy/pandas lazy in ai_algorithms (PEP 562 `__getattr__` in `__init__.py`); about 1 s of 1.35 s remains (night run 67).
 
 - **Venv refresh** (night run 59, 2026-12-17): `make test-all-venvs` green in all four venvs, no regressions;
-  [x] done. ai311 runs without xdist (17 s); ai313 takes about 3.5 min.
+  [x] done. ai311 runs without xdist (17 s); ai313 takes about 3.5 min. Run again in night run 68 after tasks 60 to 67:
+  5 tests failed (`shutil.which` fakes without the `path` argument, since the TinyTeX lookup); fixed, all green.
 
 - **Polyglot pl/en** (night run 55, 2026-12-17): sentiment works (`polyglot_nlp.py`, source and pickle check in its
   docstring). NER, morphology, transliteration, POS for pl and en: no model source exists (checked 2026-12-17:
   Stony Brook 403, GCS bucket 403 billing, Wayback empty, polyglot3 HF mirror has 25 other languages); use spaCy /
   Morfeusz 2 / Stanza instead. Optional, NOT downloaded: embeddings mirror `Word2vec/polyglot_words_embeddings_pol` (65 MB).
 
-- **GitHub Pages demo** (Greg, 2026-12-14): a demo subpage for ai_platform on neuroanimal.github.io
-  (today only links to docs and repo), built from the README scenarios of night task 53.
+- [x] **GitHub Pages demo** (Greg, 2026-12-14): done in night runs 54, 56, 57, 63, 64 (static page, interactive Pyodide
+  page with 11 demos, local-mode page). Commits are in `neuroanimal.github.io`, NOT pushed (Greg pushes after review).
 
 0. **Zero-shot follow-ups** (night runs 47, 50): done: `onnx-fp32` recommended, quantization variants tried
    (none beats int8 19/20). Open: harder test set; quantize only selected layers (keep attention and the
