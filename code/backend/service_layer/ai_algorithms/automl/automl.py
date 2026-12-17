@@ -133,6 +133,7 @@ class AutoML:
         self.best_model_: Any = None
         self._task = ""
         self._h2o_columns: List[str] = []
+        self._h2o_server = None  # H2OLocalServer started by fit, stopped by shutdown
         self._tmpdir: Optional[str] = None
 
     def __enter__(self) -> "AutoML":
@@ -173,7 +174,7 @@ class AutoML:
 
     def shutdown(self) -> None:
         """Stop the H2O cluster and delete temporary files; harmless for other backends."""
-        server = getattr(self, "_h2o_server", None)
+        server = self._h2o_server
         if self.backend == "h2o" and server is not None:
             import h2o
             try:
