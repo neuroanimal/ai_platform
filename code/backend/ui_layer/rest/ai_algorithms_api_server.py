@@ -6,10 +6,16 @@
 SECURITY: by default THERE IS NO AUTHENTICATION. Anyone who can reach the port
 can run OCR, translation and the other operations on this machine and use its
 CPU and models. The server therefore binds to 127.0.0.1 by default.
-Optional API key: when the environment variable ``AIP_REST_API_KEY`` is set,
-EVERY request (including ``/docs``) must carry the header ``X-API-Key`` with that
-value, otherwise it is answered with HTTP 401. The variable is read on each request.
-A key is a minimal protection (no TLS, no rate limit): still do not expose the
+Optional API keys: when ``AIP_REST_API_KEY`` is set (one key, or several separated by commas),
+EVERY request (including ``/docs``) must carry the header ``X-API-Key``: no header gives HTTP
+401 (with ``WWW-Authenticate``), a wrong key gives HTTP 403. Keys are compared in constant
+time and the variable is read on each request.
+Rate limit: an in-memory token bucket per client address, ``AIP_REST_RATE_LIMIT`` requests per
+minute (default 600, 0 = off) with a burst of ``AIP_REST_RATE_BURST`` (default min(rate, 60));
+beyond it HTTP 429 with ``Retry-After``. Request bodies above ``AIP_MAX_UPLOAD_MB`` plus 1 MB
+are refused with 413 before they are read; chunked bodies with 411.
+CORS is OFF unless ``AIP_REST_CORS_ORIGINS`` lists origins (``*`` is refused).
+A key is a minimal protection (no TLS): still do not expose the
 port on a public address without a reverse proxy that terminates TLS.
 Uploads are limited to ``AIP_MAX_UPLOAD_MB`` (default 50, HTTP 413 above) and error
 messages are passed through ``redact``. Uploaded files are written to a temporary file that is
@@ -28,16 +34,20 @@ or library, bad file) is answered with HTTP 422 and a message, not a crash.
 
 import argparse
 import hmac
+import math
 import os
 import tempfile
+import threading
+import time
 from typing import Any, Callable, Dict, List, Optional
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from ai_platform.backend.service_layer.ai_algorithms import operations
-from ai_platform.common.util.safe_input import read_upload, redact
+from ai_platform.common.util.safe_input import max_upload_bytes, read_upload, redact
 
 app = FastAPI(
     title="ai_algorithms API",
@@ -49,15 +59,131 @@ _EXPECTED_ERRORS = (ValueError, ImportError, OSError, RuntimeError)
 API_KEY_ENV = "AIP_REST_API_KEY"
 
 
+RATE_LIMIT_ENV = "AIP_REST_RATE_LIMIT"      # requests per minute and client; 0 switches it off
+RATE_BURST_ENV = "AIP_REST_RATE_BURST"      # bucket size (default: the per-minute rate, at most 60)
+DEFAULT_RATE_LIMIT = 600.0
+CORS_ENV = "AIP_REST_CORS_ORIGINS"          # comma-separated origins; unset = CORS off
+BODY_OVERHEAD_BYTES = 1024 * 1024           # multipart framing and form fields on top of the file limit
+
+
+def configured_keys() -> List[str]:
+    """Keys accepted from ``AIP_REST_API_KEY``: comma-separated, blanks ignored (read on each call)."""
+    return [k.strip() for k in os.environ.get(API_KEY_ENV, "").split(",") if k.strip()]
+
+
+def key_is_valid(given: str, keys: List[str]) -> bool:
+    """Constant-time check of ``given`` against every key (no early exit on the first match)."""
+    given_bytes = given.encode("utf-8")
+    matched = False
+    for key in keys:
+        matched |= hmac.compare_digest(given_bytes, key.encode("utf-8"))
+    return matched
+
+
+class TokenBucket:
+    """In-memory token bucket: ``rate`` tokens per second, at most ``burst`` stored."""
+
+    def __init__(self, rate: float, burst: float, now: float):
+        """Start full at time ``now`` (seconds, any monotonic origin)."""
+        self.rate = rate
+        self.burst = burst
+        self.tokens = burst
+        self.stamp = now
+
+    def take(self, now: float) -> float:
+        """Take one token; return 0.0 when granted, else the seconds to wait for the next one."""
+        self.tokens = min(self.burst, self.tokens + (now - self.stamp) * self.rate)
+        self.stamp = now
+        if self.tokens >= 1.0:
+            self.tokens -= 1.0
+            return 0.0
+        return (1.0 - self.tokens) / self.rate
+
+
+_BUCKETS: Dict[str, TokenBucket] = {}
+_BUCKETS_LOCK = threading.Lock()
+_MAX_CLIENTS = 10000        # bound the memory: forget idle clients above this
+
+
+def _env_float(name: str, default: float) -> float:
+    """A non-negative float from the environment; the default on a missing or bad value."""
+    try:
+        value = float(os.environ.get(name, default))
+    except ValueError:
+        return default
+    return value if value >= 0 else default
+
+
+def rate_limit_wait(client: str, now: Optional[float] = None) -> float:
+    """Seconds the client must wait (0.0 = allowed). The limit is read from the environment."""
+    per_minute = _env_float(RATE_LIMIT_ENV, DEFAULT_RATE_LIMIT)
+    if per_minute <= 0:
+        return 0.0
+    rate = per_minute / 60.0
+    burst = max(1.0, _env_float(RATE_BURST_ENV, min(per_minute, 60.0)))
+    now = time.monotonic() if now is None else now
+    with _BUCKETS_LOCK:
+        bucket = _BUCKETS.get(client)
+        if bucket is None or bucket.rate != rate or bucket.burst != burst:
+            if len(_BUCKETS) >= _MAX_CLIENTS:
+                _BUCKETS.clear()
+            bucket = _BUCKETS[client] = TokenBucket(rate, burst, now)
+        return bucket.take(now)
+
+
 @app.middleware("http")
-async def require_api_key(request: Request, call_next):
-    """With ``AIP_REST_API_KEY`` set, reject every request without the matching ``X-API-Key``."""
-    expected = os.environ.get(API_KEY_ENV)
-    if expected:
+async def guard_request(request: Request, call_next):  # pylint: disable=too-many-return-statements
+    """Rate limit, then body size limit, then the API key (401 missing, 403 wrong).
+
+    The rate limit comes first so that guessing keys is throttled too. The size check uses
+    ``Content-Length`` (chunked bodies are refused with 411): it is the limit of
+    ``AIP_MAX_UPLOAD_MB`` plus a megabyte for the multipart framing, so it agrees with
+    ``read_upload``, which still counts the file itself.
+    """
+    client = request.client.host if request.client else "unknown"
+    wait = rate_limit_wait(client)
+    if wait > 0:
+        return JSONResponse({"detail": "rate limit exceeded"}, status_code=429,
+                            headers={"Retry-After": str(max(1, math.ceil(wait)))})
+    if request.method in ("POST", "PUT", "PATCH"):
+        length = request.headers.get("content-length")
+        if length is None and "chunked" in request.headers.get("transfer-encoding", "").lower():
+            return JSONResponse({"detail": "chunked request bodies are not accepted"},
+                                status_code=411)
+        if length is not None:
+            try:
+                size = int(length)
+            except ValueError:
+                return JSONResponse({"detail": "bad Content-Length"}, status_code=400)
+            if size > max_upload_bytes() + BODY_OVERHEAD_BYTES:
+                return JSONResponse({"detail": "request body too large"}, status_code=413)
+    keys = configured_keys()
+    if keys:
         given = request.headers.get("x-api-key", "")
-        if not hmac.compare_digest(given.encode("utf-8"), expected.encode("utf-8")):
-            return JSONResponse({"detail": "missing or wrong X-API-Key"}, status_code=401)
+        if not given:
+            return JSONResponse({"detail": "missing X-API-Key"}, status_code=401,
+                                headers={"WWW-Authenticate": "ApiKey"})
+        if not key_is_valid(given, keys):
+            return JSONResponse({"detail": "wrong X-API-Key"}, status_code=403)
     return await call_next(request)
+
+
+def configure_cors(target: FastAPI, origins_text: Optional[str]) -> bool:
+    """Add CORS to ``target`` for the listed origins only; none listed means CORS stays off.
+
+    ``*`` is refused: a wildcard would let any web page the user visits call this local server.
+    """
+    origins = [o.strip() for o in (origins_text or "").split(",") if o.strip()]
+    if not origins:
+        return False
+    if "*" in origins:
+        raise ValueError(f"{CORS_ENV}: '*' is not accepted, list the origins")
+    target.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=False,
+                          allow_methods=["GET", "POST"], allow_headers=["X-API-Key", "Content-Type"])
+    return True
+
+
+configure_cors(app, os.environ.get(CORS_ENV))
 
 
 def _run(name: str, func: Callable[..., Dict[str, Any]], *args) -> Dict[str, Any]:

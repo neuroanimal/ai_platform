@@ -35,7 +35,18 @@ Shared helpers: `code/common/util/safe_input.py` (`check_public_url`, `fetch_byt
   algorithm tools resolve the path and refuse anything outside the root (symlinks included).
 - **Chat server**: loopback only unless `--allow-remote`, Host and Origin checked (DNS
   rebinding), JSON content type required, 1 MB body limit, CSP and `nosniff` headers.
-- **REST key**: compared with `hmac.compare_digest`.
+- **REST key**: `AIP_REST_API_KEY` holds one key or several separated by commas; each request is
+  compared with every key using `hmac.compare_digest` (no early exit). No `X-API-Key` header gives
+  401 (with `WWW-Authenticate: ApiKey`), a wrong key gives 403.
+- **REST rate limit**: in-memory token bucket per client address, `AIP_REST_RATE_LIMIT` requests per
+  minute (default 600, `0` = off), burst `AIP_REST_RATE_BURST` (default min(rate, 60)); 429 with
+  `Retry-After`. It runs before the key check, so key guessing is throttled. Buckets are per
+  process and lost on restart; behind a reverse proxy all clients share the proxy's address.
+- **REST body size**: `Content-Length` above `AIP_MAX_UPLOAD_MB` + 1 MB is refused with 413 before
+  the body is read (the file itself is still counted by `read_upload`); chunked bodies get 411.
+- **REST CORS**: off. `AIP_REST_CORS_ORIGINS` (comma-separated origins, read at start) enables it
+  for those origins only, GET and POST, no credentials; `*` is refused. Tests:
+  `test_ai_algorithms_rest_hardening.py`.
 - **Polyglot models**: `pickle_globals` inspects with `pickletools.genops` without unpickling;
   `STACK_GLOBAL` is never treated as clean.
 - **Timeouts**: every outgoing request in `code/` sets one (`requests`, `urlopen`, subprocess).

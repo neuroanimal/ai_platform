@@ -284,7 +284,7 @@ def test_rest_with_key_variable_every_request_needs_the_header(client, monkeypat
     for method, url in (("get", "/methods"), ("get", "/docs"), ("get", "/openapi.json"),
                         ("post", "/lcs")):
         assert getattr(client, method)(url).status_code == 401
-    assert client.get("/methods", headers={"X-API-Key": "wrong"}).status_code == 401
+    assert client.get("/methods", headers={"X-API-Key": "wrong"}).status_code == 403
     assert client.get("/methods", headers={"X-API-Key": ""}).status_code == 401
     ok = client.post("/lcs", json={"a": "ab", "b": "ab"}, headers={"X-API-Key": "s3cret"})
     assert ok.status_code == 200 and ok.json()["lcs"] == "ab"
