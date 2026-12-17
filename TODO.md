@@ -12,6 +12,11 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
 
 ## Next, in this order (agreed 2026-12-12)
 
+- **Polyglot pl/en** (night run 55, 2026-12-17): sentiment works (`polyglot_nlp.py`, source and pickle check in its
+  docstring). NER, morphology, transliteration, POS for pl and en: no model source exists (checked 2026-12-17:
+  Stony Brook 403, GCS bucket 403 billing, Wayback empty, polyglot3 HF mirror has 25 other languages); use spaCy /
+  Morfeusz 2 / Stanza instead. Optional, NOT downloaded: embeddings mirror `Word2vec/polyglot_words_embeddings_pol` (65 MB).
+
 - **GitHub Pages demo** (Greg, 2026-12-14): a demo subpage for ai_platform on neuroanimal.github.io
   (today only links to docs and repo), built from the README scenarios of night task 53.
 
