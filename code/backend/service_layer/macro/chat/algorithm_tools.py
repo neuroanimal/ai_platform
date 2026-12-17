@@ -1,8 +1,8 @@
 """
 Chat-agent tools for the ai_algorithms operations (same functions as the CLI).
 
-Text tools (translate, zero-shot, keywords, analyze) take only text. The two
-tools that read a file (ocr, kg_query) are given only when a ``root`` directory
+Text tools (translate, zero-shot, keywords, analyze, PII) take only text. The
+tools that read a file (ocr, documents, kg_query) are given only when a ``root`` directory
 is set, and refuse any path that resolves outside it, so the model cannot read
 arbitrary files. None of the tools writes anything (no side effects).
 """
@@ -52,6 +52,10 @@ def algorithm_tools(root: Optional[str] = None) -> List[Tool]:
              "Morfeusz for Polish).",
              _object({"text": text, "language": {"type": "string"}}, ["text"]),
              lambda text, language="pl": operations.analyze(text, language)),
+        Tool("detect_pii",
+             "Find personal data (e-mail, phone, PESEL, NIP, IBAN, names) in a text.",
+             _object({"text": text, "language": {"type": "string"}}, ["text"]),
+             lambda text, language="pl": operations.pii(text, language)),
     ]
     if root:
         base = Path(root).resolve()
@@ -60,6 +64,11 @@ def algorithm_tools(root: Optional[str] = None) -> List[Tool]:
                  _object({"image": text, "handwriting": {"type": "boolean"}}, ["image"]),
                  lambda image, handwriting=False: operations.ocr(
                      _inside(base, image), handwriting=handwriting)),
+            Tool("document_to_markdown",
+                 "Convert a document file in the workspace (PDF, DOCX, XLSX, PPTX, HTML) "
+                 "to Markdown.",
+                 _object({"path": text}, ["path"]),
+                 lambda path: operations.documents(_inside(base, path))),
             Tool("kg_query", "Run a SPARQL SELECT on a Turtle file in the workspace.",
                  _object({"ttl": text, "sparql": text}, ["ttl", "sparql"]),
                  lambda ttl, sparql: operations.kg_query(_inside(base, ttl), sparql)),

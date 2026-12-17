@@ -69,7 +69,8 @@ def test_kg_query_real(tmp_path):
 
 def test_tools_without_root_have_no_file_access():
     names = {t.name for t in algorithm_tools()}
-    assert names == {"translate_text", "classify_text", "extract_keywords", "analyze_text"}
+    assert names == {"translate_text", "classify_text", "extract_keywords", "analyze_text",
+                     "detect_pii"}
 
 
 def test_file_tools_confined_to_root(tmp_path):
