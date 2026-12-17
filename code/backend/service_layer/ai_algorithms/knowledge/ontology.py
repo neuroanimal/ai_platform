@@ -100,14 +100,19 @@ class Ontology:
         return entity
 
     # ------------------------------------------------------------ reasoning
-    def reason(self, reasoner: str = "hermit") -> bool:
+    def reason(self, reasoner: str = "hermit",
+               infer_property_values: Optional[bool] = None) -> bool:
         """Run ``hermit`` or ``pellet``; returns consistency and stores it.
 
         An inconsistent ontology is reported as ``False``, not as an exception.
+        ``infer_property_values`` also writes inferred object property values (e.g. the
+        inverse of a stated one) into the world; default: on for Pellet, off for HermiT.
         """
         owl = self._owl
         run = owl.sync_reasoner_hermit if reasoner == "hermit" else owl.sync_reasoner_pellet
-        kwargs = {"infer_property_values": True} if reasoner == "pellet" else {}
+        if infer_property_values is None:
+            infer_property_values = reasoner == "pellet"
+        kwargs = {"infer_property_values": True} if infer_property_values else {}
         try:
             with self.onto:
                 run(self.world, debug=0, **kwargs)

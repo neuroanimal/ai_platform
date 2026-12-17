@@ -135,8 +135,9 @@ Kept for later (Greg, 2026-12-14); nothing of this is being done now.
   digits collides about 1 in 11; construction takes about 20 s.
 - Corpora: [x] SJP odmiany parser and lookup (`load_sjp_odmiany`; format assumed, real odm.txt not checked, task 72); `clarin-pl/polemo2-official`
   not run live.
-- Ontology: Pellet, `infer_property_values`, remote-IRI `Ontology.load`, persistent Oxigraph
-  `path=` not tested.
+- Ontology: [x] persistent Oxigraph `path=` (write, reopen, query), remote-IRI `Ontology.load` (FOAF, 44 KB), HermiT
+  `infer_property_values` (new `reason(..., infer_property_values=)`) tested (task 74). Pellet NOT run: owlready2 0.51's
+  `jena-arq-fixed2.10.0.jar` has class files of version 69 (Java 25), installed Java is 21; tests skip. Needs a JDK 25.
 - CFG Back-End venv (not ours to change): sentencepiece 0.2.3 needs protobuf >= 7 but the venv
   pins 6.33.6, so SentencePiece tokenizers fail there; `.venv.ai313` uses its own 0.2.1.
 - (z8) proprioception: only Gymnasium/MuJoCo body-state environments are close; probably out
