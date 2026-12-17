@@ -55,3 +55,8 @@
 | 52_api_consistency | done | 21:38 | 21:51 | 14 | 0 | 6f9c83f |
 | 53_readme_scenarios | done | 21:51 | 22:09 | 18 | 0 | ea80c9c |
 | 54_demo_page_static | done | 00:54 | 00:58 | 5 | 0 | 3d3549c |
+| 55_polyglot_sentiment | done | 01:15 | 01:17 | 2 | 0 | fe3836b |
+| 56_demo_page_review | done | 01:17 | 01:19 | 3 | 0 | dce1826 |
+| 57_demo_interactive_pyodide | done | 01:19 | 01:42 | 23 | 0 | 45fbff1 |
+| 58_readme_pages_sync | done | 01:42 | 01:42 | 1 | 0 | 54af4ac |
+| 59_test_all_venvs_refresh | done | 01:42 | 01:52 | 10 | 0 | 2fbcedf |
