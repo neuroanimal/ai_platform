@@ -1,0 +1,876 @@
+{
+  "schema": "ai_platform.agent_rag_benchmark.report/1",
+  "task_set": "agent_rag",
+  "created_at_utc": "2026-12-17T02:38:53.813020+00:00",
+  "models": [
+    "auto"
+  ],
+  "variants": [
+    "orchestrator"
+  ],
+  "top_k": 3,
+  "agent_mode": "auto",
+  "max_steps": 5,
+  "min_score": 0.6,
+  "prompt": "v2",
+  "summary": [
+    {
+      "model": "auto",
+      "variant": "orchestrator",
+      "tasks": 11,
+      "correct": 10,
+      "correct_lookup": "4/4",
+      "correct_lookup_calc": "4/5",
+      "correct_general": "2/2",
+      "retrieval_hit": "9/9",
+      "mean_model_calls": 2.55,
+      "mean_seconds": 49.1,
+      "not_answered": 0
+    }
+  ],
+  "results": [
+    {
+      "model": "auto",
+      "variant": "orchestrator",
+      "task_id": "lookup_trucks_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Ile ciężarówek elektrycznych ma firma Nordwind?",
+      "expected": "19",
+      "screening": "candidate_correct_result_only",
+      "answer": "Firma Nordwind posiada 19 ciężarówek elektrycznych. Są one ładowane nocą w Gdyni. [1]",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [
+        "fleet_en"
+      ],
+      "elapsed_seconds": 55.71,
+      "plan": {
+        "steps": [
+          {
+            "kind": "search",
+            "input": "Nordwind elektryczne ciężarówki"
+          },
+          {
+            "kind": "answer",
+            "input": ""
+          }
+        ],
+        "source": "planner",
+        "repairs": [
+          "a single step instead of a list",
+          "appended the missing answer step"
+        ]
+      },
+      "models_used": [
+        "gemma3:12b",
+        "bielik-minitron-7b-v3:q4_k_m"
+      ],
+      "trace": [
+        {
+          "kind": "plan",
+          "input": "Ile ciężarówek elektrycznych ma firma Nordwind?",
+          "model": "gemma3:12b",
+          "output": "```json\n{\"steps\": [{\"kind\": \"search\", \"input\": \"Nordwind elektryczne ciężarówki\"}, {\"kind\": \"answer\": \"Nie udało mi się znaleźć informacji o liczbie ciężarówek elektrycznych firmy Nordwind.\"}]}\n```",
+          "seconds": 39.09,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "search",
+          "input": "Nordwind elektryczne ciężarówki",
+          "model": "",
+          "output": "fleet_en",
+          "seconds": 0.18,
+          "tools_used": [],
+          "model_calls": 0,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "answer",
+          "input": "Ile ciężarówek elektrycznych ma firma Nordwind?",
+          "model": "bielik-minitron-7b-v3:q4_k_m",
+          "output": "Firma Nordwind posiada 19 ciężarówek elektrycznych. Są one ładowane nocą w Gdyni. [1]",
+          "seconds": 14.96,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        }
+      ]
+    },
+    {
+      "model": "auto",
+      "variant": "orchestrator",
+      "task_id": "lookup_code_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "What is the access code of Nordwind warehouse number 7?",
+      "expected": "4512",
+      "screening": "candidate_correct_result_only",
+      "answer": "The access code to Nordwind warehouse number 7 is 4512, and it changes every quarter. [1]",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [
+        "code_pl"
+      ],
+      "elapsed_seconds": 26.4,
+      "plan": {
+        "steps": [
+          {
+            "kind": "search",
+            "input": "Nordwind warehouse 7 access code"
+          },
+          {
+            "kind": "answer",
+            "input": ""
+          }
+        ],
+        "source": "planner",
+        "repairs": [
+          "a single step instead of a list",
+          "appended the missing answer step"
+        ]
+      },
+      "models_used": [
+        "gemma3:12b",
+        "bielik-minitron-7b-v3:q4_k_m"
+      ],
+      "trace": [
+        {
+          "kind": "plan",
+          "input": "What is the access code of Nordwind warehouse number 7?",
+          "model": "gemma3:12b",
+          "output": "```json\n{\"steps\": [{\"kind\": \"search\", \"input\": \"Nordwind warehouse 7 access code\"}, {\"kind\": \"answer\":}]}\n```",
+          "seconds": 15.45,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "search",
+          "input": "Nordwind warehouse 7 access code",
+          "model": "",
+          "output": "code_pl",
+          "seconds": 0.22,
+          "tools_used": [],
+          "model_calls": 0,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "answer",
+          "input": "What is the access code of Nordwind warehouse number 7?",
+          "model": "bielik-minitron-7b-v3:q4_k_m",
+          "output": "The access code to Nordwind warehouse number 7 is 4512, and it changes every quarter. [1]",
+          "seconds": 10.36,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        }
+      ]
+    },
+    {
+      "model": "auto",
+      "variant": "orchestrator",
+      "task_id": "lookup_support_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Do której godziny działa obsługa klienta Nordwind w dni robocze?",
+      "expected": "16:45|16.45",
+      "screening": "candidate_correct",
+      "answer": "Obsługa klienta Nordwind działa w dni robocze od 7:15 do 16:45. Informację tę potwierdza dokument [1], który precyzuje godziny pracy centrum wsparcia.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [
+        "support_en"
+      ],
+      "elapsed_seconds": 45.92,
+      "plan": {
+        "steps": [
+          {
+            "kind": "search",
+            "input": "godziny pracy obsługa klienta Nordwind"
+          },
+          {
+            "kind": "answer",
+            "input": "Przepraszam, nie mam dostępu do informacji o godzinach pracy obsługi klienta Nordwind."
+          }
+        ],
+        "source": "planner",
+        "repairs": []
+      },
+      "models_used": [
+        "gemma3:12b",
+        "bielik-minitron-7b-v3:q4_k_m"
+      ],
+      "trace": [
+        {
+          "kind": "plan",
+          "input": "Do której godziny działa obsługa klienta Nordwind w dni robocze?",
+          "model": "gemma3:12b",
+          "output": "```json\n{\"steps\": [{\"kind\": \"search\", \"input\": \"godziny pracy obsługa klienta Nordwind\"}, {\"kind\": \"answer\", \"input\": \"Przepraszam, nie mam dostępu do informacji o godzinach pracy obsługi klienta Nordwind.\"}]}\n```",
+          "seconds": 29.7,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "search",
+          "input": "godziny pracy obsługa klienta Nordwind",
+          "model": "",
+          "output": "support_en",
+          "seconds": 0.2,
+          "tools_used": [],
+          "model_calls": 0,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "answer",
+          "input": "Do której godziny działa obsługa klienta Nordwind w dni robocze?",
+          "model": "bielik-minitron-7b-v3:q4_k_m",
+          "output": "Obsługa klienta Nordwind działa w dni robocze od 7:15 do 16:45. Informację tę potwierdza dokument [1], który precyzuje godziny pracy centrum wsparcia.",
+          "seconds": 15.66,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        }
+      ]
+    },
+    {
+      "model": "auto",
+      "variant": "orchestrator",
+      "task_id": "lookup_founder_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "Who founded Nordwind Logistyka?",
+      "expected": "Halina Wrzos|Haliny Wrzos|Halinę Wrzos|Halinie Wrzos|Haliną Wrzos",
+      "screening": "candidate_correct",
+      "answer": "Nordwind Logistyka została założona przez Halinę Wrzos w 2011 roku. Jest to fikcyjna firma przewozowa z siedzibą w Gdyni. [1]",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [
+        "nordwind_pl"
+      ],
+      "elapsed_seconds": 29.18,
+      "plan": {
+        "steps": [
+          {
+            "kind": "search",
+            "input": "Nordwind Logistyka founder"
+          },
+          {
+            "kind": "answer",
+            "input": ""
+          }
+        ],
+        "source": "planner",
+        "repairs": [
+          "a single step instead of a list",
+          "appended the missing answer step"
+        ]
+      },
+      "models_used": [
+        "gemma3:12b",
+        "bielik-minitron-7b-v3:q4_k_m"
+      ],
+      "trace": [
+        {
+          "kind": "plan",
+          "input": "Who founded Nordwind Logistyka?",
+          "model": "gemma3:12b",
+          "output": "{\"steps\": [{\"kind\": \"search\", \"input\": \"Nordwind Logistyka founder\"}, {\"kind\": \"answer\":}]}",
+          "seconds": 13.27,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "search",
+          "input": "Nordwind Logistyka founder",
+          "model": "",
+          "output": "nordwind_pl",
+          "seconds": 0.2,
+          "tools_used": [],
+          "model_calls": 0,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "answer",
+          "input": "Who founded Nordwind Logistyka?",
+          "model": "bielik-minitron-7b-v3:q4_k_m",
+          "output": "Nordwind Logistyka została założona przez Halinę Wrzos w 2011 roku. Jest to fikcyjna firma przewozowa z siedzibą w Gdyni. [1]",
+          "seconds": 15.36,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        }
+      ]
+    },
+    {
+      "model": "auto",
+      "variant": "orchestrator",
+      "task_id": "calc_year_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "How much does one year of the Nordwind Express subscription cost in total, in zloty?",
+      "expected": "588",
+      "screening": "candidate_correct_result_only",
+      "answer": "The cost of one year of the Nordwind Express subscription is 49 zł miesięcznie. To find the total cost for a year, we multiply the monthly cost by 12. \n\n49 zł/miesiąc * 12 miesięcy = 588 zł.\n\nTherefore, one year of the Nordwind Express subscription costs 588 zł in total. [1]",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [
+        "tariff_pl"
+      ],
+      "elapsed_seconds": 38.25,
+      "plan": {
+        "steps": [
+          {
+            "kind": "search",
+            "input": "Nordwind Express subscription price"
+          },
+          {
+            "kind": "answer",
+            "input": ""
+          }
+        ],
+        "source": "planner",
+        "repairs": [
+          "a single step instead of a list",
+          "appended the missing answer step"
+        ]
+      },
+      "models_used": [
+        "gemma3:12b",
+        "bielik-minitron-7b-v3:q4_k_m"
+      ],
+      "trace": [
+        {
+          "kind": "plan",
+          "input": "How much does one year of the Nordwind Express subscription cost in total, in zloty?",
+          "model": "gemma3:12b",
+          "output": "```json\n{\"steps\": [{\"kind\": \"search\", \"input\": \"Nordwind Express subscription price\"}, {\"kind\": \"calculate\", \"input\": \"Convert the price to zloty\"}, {\"kind\": \"answer\":}]}\n```",
+          "seconds": 17.93,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "search",
+          "input": "Nordwind Express subscription price",
+          "model": "",
+          "output": "tariff_pl",
+          "seconds": 0.28,
+          "tools_used": [],
+          "model_calls": 0,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "answer",
+          "input": "How much does one year of the Nordwind Express subscription cost in total, in zloty?",
+          "model": "bielik-minitron-7b-v3:q4_k_m",
+          "output": "The cost of one year of the Nordwind Express subscription is 49 zł miesięcznie. To find the total cost for a year, we multiply the monthly cost by 12. \n\n49 zł/miesiąc * 12 miesięcy = 588 zł.\n\nTherefore, one year of the Nordwind Express subscription costs 588 zł in total. [1]",
+          "seconds": 19.71,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        }
+      ]
+    },
+    {
+      "model": "auto",
+      "variant": "orchestrator",
+      "task_id": "calc_year_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile przesyłek maksymalnie obejmuje abonament Nordwind Express przez 12 miesięcy?",
+      "expected": "360",
+      "screening": "candidate_correct_result_only",
+      "answer": "Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek miesięcznie. Zakładając, że limit przesyłek jest stały w każdym miesiącu, przez 12 miesięcy można wysłać maksymalnie 30 przesyłek × 12 miesięcy = 360 przesyłek. [1]",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [
+        "tariff_pl"
+      ],
+      "elapsed_seconds": 38.21,
+      "plan": {
+        "steps": [
+          {
+            "kind": "search",
+            "input": "Nordwind Express abonament liczba przesyłek"
+          },
+          {
+            "kind": "answer",
+            "input": ""
+          }
+        ],
+        "source": "planner",
+        "repairs": [
+          "a single step instead of a list",
+          "appended the missing answer step"
+        ]
+      },
+      "models_used": [
+        "gemma3:12b",
+        "bielik-minitron-7b-v3:q4_k_m"
+      ],
+      "trace": [
+        {
+          "kind": "plan",
+          "input": "Ile przesyłek maksymalnie obejmuje abonament Nordwind Express przez 12 miesięcy?",
+          "model": "gemma3:12b",
+          "output": "```json\n{\"steps\": [{\"kind\": \"search\", \"input\": \"Nordwind Express abonament liczba przesyłek\"}, {\"kind\": \"answer\": \"Zgodnie z dokumentami, abonament Nordwind Express obejmuje maksymalnie 120 przesyłek przez 12 miesięcy.\"}]}\n```",
+          "seconds": 21.4,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "search",
+          "input": "Nordwind Express abonament liczba przesyłek",
+          "model": "",
+          "output": "tariff_pl",
+          "seconds": 0.3,
+          "tools_used": [],
+          "model_calls": 0,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "answer",
+          "input": "Ile przesyłek maksymalnie obejmuje abonament Nordwind Express przez 12 miesięcy?",
+          "model": "bielik-minitron-7b-v3:q4_k_m",
+          "output": "Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek miesięcznie. Zakładając, że limit przesyłek jest stały w każdym miesiącu, przez 12 miesięcy można wysłać maksymalnie 30 przesyłek × 12 miesięcy = 360 przesyłek. [1]",
+          "seconds": 16.17,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        }
+      ]
+    },
+    {
+      "model": "auto",
+      "variant": "orchestrator",
+      "task_id": "calc_diesel_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile ciężarówek firmy Nordwind nie jest elektrycznych?",
+      "expected": "22",
+      "screening": "candidate_correct_result_only",
+      "answer": "Firma Nordwind posiada łącznie 41 ciężarówek, z czego 19 jest elektrycznych. Aby obliczyć liczbę ciężarówek nieelektrycznych, należy odjąć liczbę ciężarówek elektrycznych od całkowitej liczby ciężarówek: 41 - 19 = 22. Zatem 22 ciężarówki firmy Nordwind nie są elektryczne. [1]",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents",
+        "search_documents",
+        "calculator"
+      ],
+      "model_calls": 4,
+      "retrieval_hit": true,
+      "retrieved": [
+        "fleet_en"
+      ],
+      "elapsed_seconds": 83.5,
+      "plan": {
+        "steps": [
+          {
+            "kind": "search",
+            "input": "ile ciężarówek ma firma Nordwind"
+          },
+          {
+            "kind": "search",
+            "input": "ile ciężarówek elektrycznych ma firma Nordwind"
+          },
+          {
+            "kind": "calculate",
+            "input": "liczba ciężarówek - liczba ciężarówek elektrycznych"
+          },
+          {
+            "kind": "answer",
+            "input": ""
+          }
+        ],
+        "source": "planner",
+        "repairs": []
+      },
+      "models_used": [
+        "gemma3:12b",
+        "bielik-minitron-7b-v3:q4_k_m"
+      ],
+      "trace": [
+        {
+          "kind": "plan",
+          "input": "Ile ciężarówek firmy Nordwind nie jest elektrycznych?",
+          "model": "gemma3:12b",
+          "output": "```json\n{\"steps\": [{\"kind\": \"search\", \"input\": \"ile ciężarówek ma firma Nordwind\"}, {\"kind\": \"search\", \"input\": \"ile ciężarówek elektrycznych ma firma Nordwind\"}, {\"kind\": \"calculate\", \"input\": \"liczba ciężarówek - liczba ciężarówek elektrycznych\"}, {\"kind\": \"answer\"}]}\n```",
+          "seconds": 25.54,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "search",
+          "input": "ile ciężarówek ma firma Nordwind",
+          "model": "",
+          "output": "fleet_en",
+          "seconds": 0.2,
+          "tools_used": [],
+          "model_calls": 0,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "search",
+          "input": "ile ciężarówek elektrycznych ma firma Nordwind",
+          "model": "",
+          "output": "fleet_en",
+          "seconds": 0.11,
+          "tools_used": [],
+          "model_calls": 0,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "calculate",
+          "input": "liczba ciężarówek - liczba ciężarówek elektrycznych",
+          "model": "gemma3:12b",
+          "output": "22",
+          "seconds": 31.65,
+          "tools_used": [
+            "calculator"
+          ],
+          "model_calls": 2,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "answer",
+          "input": "Ile ciężarówek firmy Nordwind nie jest elektrycznych?",
+          "model": "bielik-minitron-7b-v3:q4_k_m",
+          "output": "Firma Nordwind posiada łącznie 41 ciężarówek, z czego 19 jest elektrycznych. Aby obliczyć liczbę ciężarówek nieelektrycznych, należy odjąć liczbę ciężarówek elektrycznych od całkowitej liczby ciężarówek: 41 - 19 = 22. Zatem 22 ciężarówki firmy Nordwind nie są elektryczne. [1]",
+          "seconds": 25.47,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        }
+      ]
+    },
+    {
+      "model": "auto",
+      "variant": "orchestrator",
+      "task_id": "calc_minutes_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "For how many minutes per working day is Nordwind customer support available?",
+      "expected": "570",
+      "screening": "manual_review",
+      "answer": "Nordwind customer support is available for 1440 minutes per working day. This was calculated by converting the start and end times (7:15 and 16:45) into decimal hours and then multiplying by 60. [1]",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents",
+        "calculator"
+      ],
+      "model_calls": 4,
+      "retrieval_hit": true,
+      "retrieved": [
+        "support_en",
+        "code_pl"
+      ],
+      "elapsed_seconds": 79.78,
+      "plan": {
+        "steps": [
+          {
+            "kind": "search",
+            "input": "Nordwind customer support hours"
+          },
+          {
+            "kind": "calculate",
+            "input": "convert Nordwind customer support hours to minutes"
+          },
+          {
+            "kind": "answer",
+            "input": ""
+          }
+        ],
+        "source": "planner",
+        "repairs": []
+      },
+      "models_used": [
+        "gemma3:12b",
+        "bielik-minitron-7b-v3:q4_k_m"
+      ],
+      "trace": [
+        {
+          "kind": "plan",
+          "input": "For how many minutes per working day is Nordwind customer support available?",
+          "model": "gemma3:12b",
+          "output": "```json\n{\"steps\": [{\"kind\": \"search\", \"input\": \"Nordwind customer support hours\"}, {\"kind\": \"calculate\", \"input\": \"convert Nordwind customer support hours to minutes\"}, {\"kind\": \"answer\"}]}\n```",
+          "seconds": 18.62,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "search",
+          "input": "Nordwind customer support hours",
+          "model": "",
+          "output": "support_en, code_pl",
+          "seconds": 0.25,
+          "tools_used": [],
+          "model_calls": 0,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "calculate",
+          "input": "convert Nordwind customer support hours to minutes",
+          "model": "gemma3:12b",
+          "output": "{\"answer\": \"Nordwind customer support is available for 1440 minutes per working day.\nThis was calculated by converting the start and end times (7:15 and 16:45) into decimal hours and then multiplying by 60.\"}",
+          "seconds": 40.46,
+          "tools_used": [
+            "calculator"
+          ],
+          "model_calls": 2,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "answer",
+          "input": "For how many minutes per working day is Nordwind customer support available?",
+          "model": "bielik-minitron-7b-v3:q4_k_m",
+          "output": "Nordwind customer support is available for 1440 minutes per working day. This was calculated by converting the start and end times (7:15 and 16:45) into decimal hours and then multiplying by 60. [1]",
+          "seconds": 19.93,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        }
+      ]
+    },
+    {
+      "model": "auto",
+      "variant": "orchestrator",
+      "task_id": "calc_years_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile lat minęło od założenia firmy Nordwind do zakończenia projektu Orion?",
+      "expected": "14",
+      "screening": "candidate_correct_result_only",
+      "answer": "Od założenia firmy Nordwind w 2011 roku do zakończenia projektu Orion 14 marca 2025 roku minęło 14 lat. Projekt został ukończony z dwumiesięcznym opóźnieniem w stosunku do planowanego terminu. [1], [2]",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents",
+        "search_documents",
+        "calculator"
+      ],
+      "model_calls": 4,
+      "retrieval_hit": true,
+      "retrieved": [
+        "nordwind_pl",
+        "orion_en"
+      ],
+      "elapsed_seconds": 84.86,
+      "plan": {
+        "steps": [
+          {
+            "kind": "search",
+            "input": "kiedy założono firmę Nordwind"
+          },
+          {
+            "kind": "search",
+            "input": "kiedy zakończono projekt Orion"
+          },
+          {
+            "kind": "calculate",
+            "input": "oblicz różnicę między datą zakończenia projektu Orion a datą założenia firmy Nordwind"
+          },
+          {
+            "kind": "answer",
+            "input": ""
+          }
+        ],
+        "source": "planner",
+        "repairs": []
+      },
+      "models_used": [
+        "gemma3:12b",
+        "bielik-minitron-7b-v3:q4_k_m"
+      ],
+      "trace": [
+        {
+          "kind": "plan",
+          "input": "Ile lat minęło od założenia firmy Nordwind do zakończenia projektu Orion?",
+          "model": "gemma3:12b",
+          "output": "```json\n{\"steps\": [{\"kind\": \"search\", \"input\": \"kiedy założono firmę Nordwind\"}, {\"kind\": \"search\", \"input\": \"kiedy zakończono projekt Orion\"}, {\"kind\": \"calculate\", \"input\": \"oblicz różnicę między datą zakończenia projektu Orion a datą założenia firmy Nordwind\"}, {\"kind\": \"answer\"}]}\n```",
+          "seconds": 26.94,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "search",
+          "input": "kiedy założono firmę Nordwind",
+          "model": "",
+          "output": "nordwind_pl",
+          "seconds": 0.26,
+          "tools_used": [],
+          "model_calls": 0,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "search",
+          "input": "kiedy zakończono projekt Orion",
+          "model": "",
+          "output": "orion_en",
+          "seconds": 0.09,
+          "tools_used": [],
+          "model_calls": 0,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "calculate",
+          "input": "oblicz różnicę między datą zakończenia projektu Orion a datą założenia firmy Nordwind",
+          "model": "gemma3:12b",
+          "output": "Minęło 14 lat.",
+          "seconds": 33.51,
+          "tools_used": [
+            "calculator"
+          ],
+          "model_calls": 2,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "answer",
+          "input": "Ile lat minęło od założenia firmy Nordwind do zakończenia projektu Orion?",
+          "model": "bielik-minitron-7b-v3:q4_k_m",
+          "output": "Od założenia firmy Nordwind w 2011 roku do zakończenia projektu Orion 14 marca 2025 roku minęło 14 lat. Projekt został ukończony z dwumiesięcznym opóźnieniem w stosunku do planowanego terminu. [1], [2]",
+          "seconds": 23.46,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        }
+      ]
+    },
+    {
+      "model": "auto",
+      "variant": "orchestrator",
+      "task_id": "general_capital_pl",
+      "kind": "general",
+      "language": "pl",
+      "question": "Jakie miasto jest stolicą Polski?",
+      "expected": "Warszawa|Warszawie|Warszawę|Warszawy|Warsaw",
+      "screening": "candidate_correct",
+      "answer": "Stolicą Polski jest Warszawa. Jest to największe miasto w kraju pod względem liczby ludności i powierzchni. Warszawa jest również ważnym ośrodkiem politycznym, gospodarczym i kulturalnym, gdzie znajdują się siedziby wielu instytucji rządowych, parlamentu oraz liczne zabytki i muzea.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 2,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 32.49,
+      "plan": {
+        "steps": [
+          {
+            "kind": "answer",
+            "input": "Warszawa jest stolicą Polski."
+          }
+        ],
+        "source": "planner",
+        "repairs": []
+      },
+      "models_used": [
+        "gemma3:12b",
+        "bielik-minitron-7b-v3:q4_k_m"
+      ],
+      "trace": [
+        {
+          "kind": "plan",
+          "input": "Jakie miasto jest stolicą Polski?",
+          "model": "gemma3:12b",
+          "output": "{\"steps\": [{\"kind\": \"answer\", \"input\": \"Warszawa jest stolicą Polski.\"}]}",
+          "seconds": 12.77,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "answer",
+          "input": "Jakie miasto jest stolicą Polski?",
+          "model": "bielik-minitron-7b-v3:q4_k_m",
+          "output": "Stolicą Polski jest Warszawa. Jest to największe miasto w kraju pod względem liczby ludności i powierzchni. Warszawa jest również ważnym ośrodkiem politycznym, gospodarczym i kulturalnym, gdzie znajdują się siedziby wielu instytucji rządowych, parlamentu oraz liczne zabytki i muzea.",
+          "seconds": 19.37,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        }
+      ]
+    },
+    {
+      "model": "auto",
+      "variant": "orchestrator",
+      "task_id": "general_mult_en",
+      "kind": "general",
+      "language": "en",
+      "question": "What is 12 times 12?",
+      "expected": "144",
+      "screening": "candidate_correct_result_only",
+      "answer": "12 razy 12 wynosi **144**.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 2,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 26.23,
+      "plan": {
+        "steps": [
+          {
+            "kind": "answer",
+            "input": "12 times 12 is 144."
+          }
+        ],
+        "source": "planner",
+        "repairs": []
+      },
+      "models_used": [
+        "gemma3:12b",
+        "bielik-4.5b-v3:q8_0"
+      ],
+      "trace": [
+        {
+          "kind": "plan",
+          "input": "What is 12 times 12?",
+          "model": "gemma3:12b",
+          "output": "{\"steps\": [{\"kind\": \"answer\", \"input\": \"12 times 12 is 144.\"}]}",
+          "seconds": 13.4,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        },
+        {
+          "kind": "answer",
+          "input": "What is 12 times 12?",
+          "model": "bielik-4.5b-v3:q8_0",
+          "output": "12 razy 12 wynosi **144**.",
+          "seconds": 12.48,
+          "tools_used": [],
+          "model_calls": 1,
+          "stop_reason": "done"
+        }
+      ]
+    }
+  ]
+}

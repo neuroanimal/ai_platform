@@ -1,0 +1,4652 @@
+{
+  "schema": "ai_platform.agent_rag_benchmark.report/1",
+  "task_set": "agent_rag",
+  "created_at_utc": "2026-12-17T02:29:49.107186+00:00",
+  "models": [
+    "qwen3:4b-instruct",
+    "qwen2.5:3b",
+    "bielik-minitron-7b-v3:q4_k_m"
+  ],
+  "variants": [
+    "rag",
+    "agent_search",
+    "agent_search_calc",
+    "search_first_calc"
+  ],
+  "top_k": 3,
+  "agent_mode": "auto",
+  "max_steps": 5,
+  "min_score": 0.6,
+  "prompt": "v2",
+  "summary": [
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "rag",
+      "tasks": 11,
+      "correct": 10,
+      "correct_lookup": "4/4",
+      "correct_lookup_calc": "4/5",
+      "correct_general": "2/2",
+      "retrieval_hit": "8/9",
+      "mean_model_calls": 1.0,
+      "mean_seconds": 16.5,
+      "not_answered": 0
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search",
+      "tasks": 11,
+      "correct": 6,
+      "correct_lookup": "4/4",
+      "correct_lookup_calc": "2/5",
+      "correct_general": "0/2",
+      "retrieval_hit": "8/9",
+      "mean_model_calls": 1.73,
+      "mean_seconds": 13.2,
+      "not_answered": 0
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search_calc",
+      "tasks": 11,
+      "correct": 8,
+      "correct_lookup": "4/4",
+      "correct_lookup_calc": "3/5",
+      "correct_general": "1/2",
+      "retrieval_hit": "8/9",
+      "mean_model_calls": 1.82,
+      "mean_seconds": 16.1,
+      "not_answered": 0
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "search_first_calc",
+      "tasks": 11,
+      "correct": 10,
+      "correct_lookup": "4/4",
+      "correct_lookup_calc": "4/5",
+      "correct_general": "2/2",
+      "retrieval_hit": "8/9",
+      "mean_model_calls": 1.27,
+      "mean_seconds": 22.9,
+      "not_answered": 0
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "rag",
+      "tasks": 11,
+      "correct": 7,
+      "correct_lookup": "4/4",
+      "correct_lookup_calc": "1/5",
+      "correct_general": "2/2",
+      "retrieval_hit": "8/9",
+      "mean_model_calls": 1.0,
+      "mean_seconds": 3.0,
+      "not_answered": 0
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search",
+      "tasks": 11,
+      "correct": 3,
+      "correct_lookup": "1/4",
+      "correct_lookup_calc": "1/5",
+      "correct_general": "1/2",
+      "retrieval_hit": "4/9",
+      "mean_model_calls": 1.45,
+      "mean_seconds": 5.4,
+      "not_answered": 0
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search_calc",
+      "tasks": 11,
+      "correct": 7,
+      "correct_lookup": "3/4",
+      "correct_lookup_calc": "2/5",
+      "correct_general": "2/2",
+      "retrieval_hit": "7/9",
+      "mean_model_calls": 1.91,
+      "mean_seconds": 7.0,
+      "not_answered": 0
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "search_first_calc",
+      "tasks": 11,
+      "correct": 8,
+      "correct_lookup": "3/4",
+      "correct_lookup_calc": "3/5",
+      "correct_general": "2/2",
+      "retrieval_hit": "8/9",
+      "mean_model_calls": 2.0,
+      "mean_seconds": 8.0,
+      "not_answered": 0
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "rag",
+      "tasks": 11,
+      "correct": 9,
+      "correct_lookup": "4/4",
+      "correct_lookup_calc": "3/5",
+      "correct_general": "2/2",
+      "retrieval_hit": "8/9",
+      "mean_model_calls": 1.0,
+      "mean_seconds": 4.0,
+      "not_answered": 0
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search",
+      "tasks": 11,
+      "correct": 6,
+      "correct_lookup": "2/4",
+      "correct_lookup_calc": "2/5",
+      "correct_general": "2/2",
+      "retrieval_hit": "6/9",
+      "mean_model_calls": 1.55,
+      "mean_seconds": 4.9,
+      "not_answered": 0
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search_calc",
+      "tasks": 11,
+      "correct": 7,
+      "correct_lookup": "2/4",
+      "correct_lookup_calc": "3/5",
+      "correct_general": "2/2",
+      "retrieval_hit": "5/9",
+      "mean_model_calls": 1.55,
+      "mean_seconds": 5.6,
+      "not_answered": 0
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "search_first_calc",
+      "tasks": 11,
+      "correct": 10,
+      "correct_lookup": "4/4",
+      "correct_lookup_calc": "4/5",
+      "correct_general": "2/2",
+      "retrieval_hit": "9/9",
+      "mean_model_calls": 1.73,
+      "mean_seconds": 6.4,
+      "not_answered": 0
+    }
+  ],
+  "results": [
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "rag",
+      "task_id": "lookup_trucks_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Ile ciężarówek elektrycznych ma firma Nordwind?",
+      "expected": "19",
+      "screening": "candidate_correct_result_only",
+      "answer": "Firma Nordwind ma 19 ciężarówek elektrycznych. [1]",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "fleet_en"
+      ],
+      "elapsed_seconds": 8.45,
+      "trace": []
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "rag",
+      "task_id": "lookup_code_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "What is the access code of Nordwind warehouse number 7?",
+      "expected": "4512",
+      "screening": "candidate_correct_result_only",
+      "answer": "Kod dostępu do magazynu numer 7 firmy Nordwind to 4512.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "code_pl"
+      ],
+      "elapsed_seconds": 2.97,
+      "trace": []
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "rag",
+      "task_id": "lookup_support_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Do której godziny działa obsługa klienta Nordwind w dni robocze?",
+      "expected": "16:45|16.45",
+      "screening": "candidate_correct",
+      "answer": "Obsługa klienta Nordwind w dni robocze działa do 16:45.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "support_en"
+      ],
+      "elapsed_seconds": 2.78,
+      "trace": []
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "rag",
+      "task_id": "lookup_founder_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "Who founded Nordwind Logistyka?",
+      "expected": "Halina Wrzos|Haliny Wrzos|Halinę Wrzos|Halinie Wrzos|Haliną Wrzos",
+      "screening": "candidate_correct",
+      "answer": "Nordwind Logistyka została założona w 2011 roku przez Halinę Wrzos.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "nordwind_pl"
+      ],
+      "elapsed_seconds": 3.63,
+      "trace": []
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "rag",
+      "task_id": "calc_year_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "How much does one year of the Nordwind Express subscription cost in total, in zloty?",
+      "expected": "588",
+      "screening": "candidate_correct_result_only",
+      "answer": "Jeden rok abonamentu Nordwind Express kosztuje 49 zł miesięcznie, czyli 49 zł × 12 = 588 zł.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "tariff_pl"
+      ],
+      "elapsed_seconds": 3.89,
+      "trace": []
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "rag",
+      "task_id": "calc_year_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile przesyłek maksymalnie obejmuje abonament Nordwind Express przez 12 miesięcy?",
+      "expected": "360",
+      "screening": "candidate_correct_result_only",
+      "answer": "Abonament Nordwind Express obejmuje do 30 przesyłek miesięcznie, więc w ciągu 12 miesięcy maksymalnie obejmuje 30 przesyłek miesięcznie razy 12 miesięcy, czyli 360 przesyłek.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "tariff_pl"
+      ],
+      "elapsed_seconds": 5.04,
+      "trace": []
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "rag",
+      "task_id": "calc_diesel_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile ciężarówek firmy Nordwind nie jest elektrycznych?",
+      "expected": "22",
+      "screening": "candidate_correct_result_only",
+      "answer": "Firma Nordwind ma 41 ciężarówek, z których 19 są elektryczne. Zatem liczba ciężarówek, które nie są elektryczne, to 41 - 19 = 22.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "fleet_en"
+      ],
+      "elapsed_seconds": 4.56,
+      "trace": []
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "rag",
+      "task_id": "calc_minutes_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "For how many minutes per working day is Nordwind customer support available?",
+      "expected": "570",
+      "screening": "manual_review",
+      "answer": "Nordwind obsługa klienta jest dostępna 9 godzin i 30 minut dziennie, czyli 585 minut na dzień roboczy.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "support_en"
+      ],
+      "elapsed_seconds": 2.87,
+      "trace": []
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "rag",
+      "task_id": "calc_years_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile lat minęło od założenia firmy Nordwind do zakończenia projektu Orion?",
+      "expected": "14",
+      "screening": "manual_review",
+      "answer": "Dane z dostępnych źródeł nie zawierają informacji o roku założenia firmy Nordwind ani o czasie trwania projektu Orion, co uniemożliwia obliczenie liczby lat minęło od założenia firmy do zakończenia projektu. [1]",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [
+        "orion_en"
+      ],
+      "elapsed_seconds": 6.53,
+      "trace": []
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "rag",
+      "task_id": "general_capital_pl",
+      "kind": "general",
+      "language": "pl",
+      "question": "Jakie miasto jest stolicą Polski?",
+      "expected": "Warszawa|Warszawie|Warszawę|Warszawy|Warsaw",
+      "screening": "candidate_correct",
+      "answer": "Stolicą Polski jest Warszawa.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 2.17,
+      "trace": []
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "rag",
+      "task_id": "general_mult_en",
+      "kind": "general",
+      "language": "en",
+      "question": "What is 12 times 12?",
+      "expected": "144",
+      "screening": "candidate_correct_result_only",
+      "answer": "12 razy 12 to 144.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 1.54,
+      "trace": []
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search",
+      "task_id": "lookup_trucks_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Ile ciężarówek elektrycznych ma firma Nordwind?",
+      "expected": "19",
+      "screening": "candidate_correct_result_only",
+      "answer": "Firma Nordwind ma 19 ciężarówek elektrycznych.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 7.8,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "how many electric trucks does the company Nordwind have"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.773}, {\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.557}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.523}]",
+              "seconds": 0.1743
+            }
+          ],
+          "elapsed_seconds": 4.245548281993251
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Firma Nordwind ma 19 ciężarówek elektrycznych.",
+          "tool_calls": [],
+          "elapsed_seconds": 3.3777296859771013
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search",
+      "task_id": "lookup_code_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "What is the access code of Nordwind warehouse number 7?",
+      "expected": "4512",
+      "screening": "manual_review",
+      "answer": "I cannot provide the access code for Nordwind warehouse number 7 as it is not publicly available or documented in any accessible records. If you need this information, please consult the appropriate authorized source or system.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [],
+      "elapsed_seconds": 3.34,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "I cannot provide the access code for Nordwind warehouse number 7 as it is not publicly available or documented in any accessible records. If you need this information, please consult the appropriate authorized source or system.",
+          "tool_calls": [],
+          "elapsed_seconds": 3.3404921219917014
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search",
+      "task_id": "lookup_support_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Do której godziny działa obsługa klienta Nordwind w dni robocze?",
+      "expected": "16:45|16.45",
+      "screening": "candidate_correct",
+      "answer": "Obsługa klienta Nordwind w dni robocze działa od 7:15 do 16:45.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 6.63,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind customer service hours during weekdays"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.776}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.606}, {\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.595}]",
+              "seconds": 0.1863
+            }
+          ],
+          "elapsed_seconds": 2.333635755989235
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Obsługa klienta Nordwind w dni robocze działa od 7:15 do 16:45.",
+          "tool_calls": [],
+          "elapsed_seconds": 4.1116624340065755
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search",
+      "task_id": "lookup_founder_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "Who founded Nordwind Logistyka?",
+      "expected": "Halina Wrzos|Haliny Wrzos|Halinę Wrzos|Halinie Wrzos|Haliną Wrzos",
+      "screening": "manual_review",
+      "answer": "I don't have information about the founders of Nordwind Logistyka in my knowledge base. Let me search for that information.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [],
+      "elapsed_seconds": 2.1,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "I don't have information about the founders of Nordwind Logistyka in my knowledge base. Let me search for that information.",
+          "tool_calls": [],
+          "elapsed_seconds": 2.103283383010421
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search",
+      "task_id": "calc_year_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "How much does one year of the Nordwind Express subscription cost in total, in zloty?",
+      "expected": "588",
+      "screening": "manual_review",
+      "answer": "I don't have information about the cost of the Nordwind Express subscription in zloty. Please provide more context or check the official Nordwind Express website for accurate pricing.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [],
+      "elapsed_seconds": 2.73,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "I don't have information about the cost of the Nordwind Express subscription in zloty. Please provide more context or check the official Nordwind Express website for accurate pricing.",
+          "tool_calls": [],
+          "elapsed_seconds": 2.733513763989322
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search",
+      "task_id": "calc_year_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile przesyłek maksymalnie obejmuje abonament Nordwind Express przez 12 miesięcy?",
+      "expected": "360",
+      "screening": "manual_review",
+      "answer": "Abonament Nordwind Express obejmuje maksymalnie 30 przesyłek w ciągu 12 miesięcy.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 7.76,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind Express maksymalna ilość przesyłek w abonamencie przez 12 miesięcy"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.746}, {\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.578}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.507}]",
+              "seconds": 0.2005
+            }
+          ],
+          "elapsed_seconds": 3.4768227380118333
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Abonament Nordwind Express obejmuje maksymalnie 30 przesyłek w ciągu 12 miesięcy.",
+          "tool_calls": [],
+          "elapsed_seconds": 4.08462743400014
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search",
+      "task_id": "calc_diesel_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile ciężarówek firmy Nordwind nie jest elektrycznych?",
+      "expected": "22",
+      "screening": "candidate_correct_result_only",
+      "answer": "41 - 19 = 22 ciężarówek firmy Nordwind nie są elektrycznych.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 6.6,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "how many trucks does Nordwind have that are not electric"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.742}, {\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.532}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.48}]",
+              "seconds": 0.1445
+            }
+          ],
+          "elapsed_seconds": 2.394819943001494
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "41 - 19 = 22 ciężarówek firmy Nordwind nie są elektrycznych.",
+          "tool_calls": [],
+          "elapsed_seconds": 4.05657699299627
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search",
+      "task_id": "calc_minutes_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "For how many minutes per working day is Nordwind customer support available?",
+      "expected": "570",
+      "screening": "candidate_incorrect",
+      "answer": "Nordwind customer support is available for 9 hours and 30 minutes per working day, from 7:15 to 16:45. This equals 555 minutes.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 7.72,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind customer support availability minutes per working day"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.749}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.584}, {\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.571}]",
+              "seconds": 0.1502
+            }
+          ],
+          "elapsed_seconds": 2.2698997919796966
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Nordwind customer support is available for 9 hours and 30 minutes per working day, from 7:15 to 16:45. This equals 555 minutes.",
+          "tool_calls": [],
+          "elapsed_seconds": 5.300883941003121
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search",
+      "task_id": "calc_years_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile lat minęło od założenia firmy Nordwind do zakończenia projektu Orion?",
+      "expected": "14",
+      "screening": "candidate_correct_result_only",
+      "answer": "Od założenia firmy Nordwind w 2011 roku do zakończenia projektu Orion w 2025 roku minęło 14 lat.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 8.04,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "how many years passed from the founding of Nordwind to the completion of the Orion project"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"orion_en\", \"text\": \"Project Orion at Nordwind replaced the warehouse scanners; it was completed on 14 March 2025, two months late.\", \"score\": 0.643}, {\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.433}, {\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.408}]",
+              "seconds": 0.1797
+            }
+          ],
+          "elapsed_seconds": 2.9410935240157414
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Od założenia firmy Nordwind w 2011 roku do zakończenia projektu Orion w 2025 roku minęło 14 lat.",
+          "tool_calls": [],
+          "elapsed_seconds": 4.921588191005867
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search",
+      "task_id": "general_capital_pl",
+      "kind": "general",
+      "language": "pl",
+      "question": "Jakie miasto jest stolicą Polski?",
+      "expected": "Warszawa|Warszawie|Warszawę|Warszawy|Warsaw",
+      "screening": "candidate_correct",
+      "answer": "Warszawa.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 0.64,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "Warszawa.",
+          "tool_calls": [],
+          "elapsed_seconds": 0.6363716670020949
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search",
+      "task_id": "general_mult_en",
+      "kind": "general",
+      "language": "en",
+      "question": "What is 12 times 12?",
+      "expected": "144",
+      "screening": "candidate_correct_result_only",
+      "answer": "144",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 0.48,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "144",
+          "tool_calls": [],
+          "elapsed_seconds": 0.47728201100835577
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search_calc",
+      "task_id": "lookup_trucks_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Ile ciężarówek elektrycznych ma firma Nordwind?",
+      "expected": "19",
+      "screening": "candidate_correct_result_only",
+      "answer": "Firma Nordwind ma 19 ciężarówek elektrycznych.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 9.81,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "how many electric trucks does the company Nordwind have"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.773}, {\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.557}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.523}]",
+              "seconds": 0.2545
+            }
+          ],
+          "elapsed_seconds": 5.4201487750106025
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Firma Nordwind ma 19 ciężarówek elektrycznych.",
+          "tool_calls": [],
+          "elapsed_seconds": 4.133868680015439
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search_calc",
+      "task_id": "lookup_code_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "What is the access code of Nordwind warehouse number 7?",
+      "expected": "4512",
+      "screening": "manual_review",
+      "answer": "I cannot determine the access code for Nordwind warehouse number 7 as it is not available in the provided information or public knowledge. Please consult the relevant system or documentation for such details.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [],
+      "elapsed_seconds": 3.32,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "I cannot determine the access code for Nordwind warehouse number 7 as it is not available in the provided information or public knowledge. Please consult the relevant system or documentation for such details.",
+          "tool_calls": [],
+          "elapsed_seconds": 3.3197566060116515
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search_calc",
+      "task_id": "lookup_support_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Do której godziny działa obsługa klienta Nordwind w dni robocze?",
+      "expected": "16:45|16.45",
+      "screening": "candidate_correct",
+      "answer": "Obsługa klienta Nordwind w dni robocze działa od 7:15 do 16:45.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 7.55,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind customer service hours during weekdays"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.776}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.606}, {\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.595}]",
+              "seconds": 0.2059
+            }
+          ],
+          "elapsed_seconds": 2.517387219995726
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Obsługa klienta Nordwind w dni robocze działa od 7:15 do 16:45.",
+          "tool_calls": [],
+          "elapsed_seconds": 4.825951962004183
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search_calc",
+      "task_id": "lookup_founder_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "Who founded Nordwind Logistyka?",
+      "expected": "Halina Wrzos|Haliny Wrzos|Halinę Wrzos|Halinie Wrzos|Haliną Wrzos",
+      "screening": "manual_review",
+      "answer": "I don't have information about the founders of Nordwind Logistyka in my knowledge base. Please consult official sources or documentation for this information.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [],
+      "elapsed_seconds": 2.47,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "I don't have information about the founders of Nordwind Logistyka in my knowledge base. Please consult official sources or documentation for this information.",
+          "tool_calls": [],
+          "elapsed_seconds": 2.4699356830096804
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search_calc",
+      "task_id": "calc_year_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "How much does one year of the Nordwind Express subscription cost in total, in zloty?",
+      "expected": "588",
+      "screening": "manual_review",
+      "answer": "I don't have specific information about the Nordwind Express subscription or its pricing in zloty. Please provide more context or details about the subscription plan.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [],
+      "elapsed_seconds": 2.68,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "I don't have specific information about the Nordwind Express subscription or its pricing in zloty. Please provide more context or details about the subscription plan.",
+          "tool_calls": [],
+          "elapsed_seconds": 2.677608127996791
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search_calc",
+      "task_id": "calc_year_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile przesyłek maksymalnie obejmuje abonament Nordwind Express przez 12 miesięcy?",
+      "expected": "360",
+      "screening": "candidate_correct_result_only",
+      "answer": "Abonament Nordwind Express obejmuje maksymalnie 30 przesyłek miesięcznie, czyli w ciągu 12 miesięcy — 30 × 12 = 360 przesyłek.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 9.79,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind Express maksymalna ilość przesyłek w abonamencie przez 12 miesięcy"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.746}, {\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.578}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.507}]",
+              "seconds": 0.157
+            }
+          ],
+          "elapsed_seconds": 3.61748541900306
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Abonament Nordwind Express obejmuje maksymalnie 30 przesyłek miesięcznie, czyli w ciągu 12 miesięcy — 30 × 12 = 360 przesyłek.",
+          "tool_calls": [],
+          "elapsed_seconds": 6.0197380449972115
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search_calc",
+      "task_id": "calc_diesel_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile ciężarówek firmy Nordwind nie jest elektrycznych?",
+      "expected": "22",
+      "screening": "candidate_correct_result_only",
+      "answer": "Firma Nordwind ma 41 ciężarówek, z których 19 są elektryczne. Zatem liczba ciężarówek, które nie są elektryczne, to:\n\n41 - 19 = 22\n\nOdpowiedź: 22.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 10.24,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "how many trucks of Nordwind are not electric"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.739}, {\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.493}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.472}]",
+              "seconds": 0.2236
+            }
+          ],
+          "elapsed_seconds": 2.515600256010657
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Firma Nordwind ma 41 ciężarówek, z których 19 są elektryczne. Zatem liczba ciężarówek, które nie są elektryczne, to:\n\n41 - 19 = 22\n\nOdpowiedź: 22.",
+          "tool_calls": [],
+          "elapsed_seconds": 7.495671960001346
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search_calc",
+      "task_id": "calc_minutes_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "For how many minutes per working day is Nordwind customer support available?",
+      "expected": "570",
+      "screening": "manual_review",
+      "answer": "I don't have specific information about Nordwind customer support availability in the provided context. Please provide more details or clarify your question.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [],
+      "elapsed_seconds": 2.2,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "I don't have specific information about Nordwind customer support availability in the provided context. Please provide more details or clarify your question.",
+          "tool_calls": [],
+          "elapsed_seconds": 2.1979366739979014
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search_calc",
+      "task_id": "calc_years_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile lat minęło od założenia firmy Nordwind do zakończenia projektu Orion?",
+      "expected": "14",
+      "screening": "candidate_correct_result_only",
+      "answer": "Firma Nordwind została założona w 2011 roku, a projekt Orion został zakończony 14 marca 2025 roku. \n\nRóżnica w latach to:  \n2025 - 2011 = 14 lat.\n\nOdpowiedź: 14 lat.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 10.26,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "history of Nordwind and Orion project"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"orion_en\", \"text\": \"Project Orion at Nordwind replaced the warehouse scanners; it was completed on 14 March 2025, two months late.\", \"score\": 0.613}, {\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.401}, {\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.388}]",
+              "seconds": 0.1113
+            }
+          ],
+          "elapsed_seconds": 2.3287523179897107
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Firma Nordwind została założona w 2011 roku, a projekt Orion został zakończony 14 marca 2025 roku. \n\nRóżnica w latach to:  \n2025 - 2011 = 14 lat.\n\nOdpowiedź: 14 lat.",
+          "tool_calls": [],
+          "elapsed_seconds": 7.824263209971832
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search_calc",
+      "task_id": "general_capital_pl",
+      "kind": "general",
+      "language": "pl",
+      "question": "Jakie miasto jest stolicą Polski?",
+      "expected": "Warszawa|Warszawie|Warszawę|Warszawy|Warsaw",
+      "screening": "candidate_correct",
+      "answer": "Stolicą Polski jest Warszawa.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 1.03,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "Stolicą Polski jest Warszawa.",
+          "tool_calls": [],
+          "elapsed_seconds": 1.0320698709983844
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "agent_search_calc",
+      "task_id": "general_mult_en",
+      "kind": "general",
+      "language": "en",
+      "question": "What is 12 times 12?",
+      "expected": "144",
+      "screening": "candidate_correct_result_only",
+      "answer": "144",
+      "stop_reason": "answered",
+      "tools_used": [
+        "calculator"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 2.71,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "calculator",
+              "arguments": {
+                "expression": "12 * 12"
+              },
+              "ok": true,
+              "result": "{\"expression\": \"12 * 12\", \"result\": 144}",
+              "seconds": 0.0001
+            }
+          ],
+          "elapsed_seconds": 2.0084140620019753
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "144",
+          "tool_calls": [],
+          "elapsed_seconds": 0.6982533459959086
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "search_first_calc",
+      "task_id": "lookup_trucks_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Ile ciężarówek elektrycznych ma firma Nordwind?",
+      "expected": "19",
+      "screening": "candidate_correct_result_only",
+      "answer": "Firma Nordwind ma 19 ciężarówek elektrycznych. [1]",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 5.93,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "Firma Nordwind ma 19 ciężarówek elektrycznych. [1]",
+          "tool_calls": [],
+          "elapsed_seconds": 5.9248605119937565
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "search_first_calc",
+      "task_id": "lookup_code_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "What is the access code of Nordwind warehouse number 7?",
+      "expected": "4512",
+      "screening": "candidate_correct_result_only",
+      "answer": "The access code for Nordwind warehouse number 7 is 4512 [1].",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 5.27,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "The access code for Nordwind warehouse number 7 is 4512 [1].",
+          "tool_calls": [],
+          "elapsed_seconds": 5.271445003018016
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "search_first_calc",
+      "task_id": "lookup_support_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Do której godziny działa obsługa klienta Nordwind w dni robocze?",
+      "expected": "16:45|16.45",
+      "screening": "candidate_correct",
+      "answer": "Obsługa klienta Nordwind w dni robocze działa do godziny 16:45 [1].",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 5.95,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "Obsługa klienta Nordwind w dni robocze działa do godziny 16:45 [1].",
+          "tool_calls": [],
+          "elapsed_seconds": 5.946700578002492
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "search_first_calc",
+      "task_id": "lookup_founder_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "Who founded Nordwind Logistyka?",
+      "expected": "Halina Wrzos|Haliny Wrzos|Halinę Wrzos|Halinie Wrzos|Haliną Wrzos",
+      "screening": "candidate_correct",
+      "answer": "Halinę Wrzos founded Nordwind Logistyka.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 5.03,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "Halinę Wrzos founded Nordwind Logistyka.",
+          "tool_calls": [],
+          "elapsed_seconds": 5.02525552699808
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "search_first_calc",
+      "task_id": "calc_year_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "How much does one year of the Nordwind Express subscription cost in total, in zloty?",
+      "expected": "588",
+      "screening": "candidate_correct_result_only",
+      "answer": "588 zł",
+      "stop_reason": "answered",
+      "tools_used": [
+        "calculator"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 7.05,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "calculator",
+              "arguments": {
+                "expression": "49 * 12"
+              },
+              "ok": true,
+              "result": "{\"expression\": \"49 * 12\", \"result\": 588}",
+              "seconds": 0.0002
+            }
+          ],
+          "elapsed_seconds": 6.1651232189906295
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "588 zł",
+          "tool_calls": [],
+          "elapsed_seconds": 0.885068477015011
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "search_first_calc",
+      "task_id": "calc_year_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile przesyłek maksymalnie obejmuje abonament Nordwind Express przez 12 miesięcy?",
+      "expected": "360",
+      "screening": "candidate_correct_result_only",
+      "answer": "Abonament Nordwind Express obejmuje maksymalnie 360 przesyłek przez 12 miesięcy.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "calculator"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 5.49,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "calculator",
+              "arguments": {
+                "expression": "(30 * 12)"
+              },
+              "ok": true,
+              "result": "{\"expression\": \"(30 * 12)\", \"result\": 360}",
+              "seconds": 0.0003
+            }
+          ],
+          "elapsed_seconds": 2.6782535660022404
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Abonament Nordwind Express obejmuje maksymalnie 360 przesyłek przez 12 miesięcy.",
+          "tool_calls": [],
+          "elapsed_seconds": 2.811823959025787
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "search_first_calc",
+      "task_id": "calc_diesel_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile ciężarówek firmy Nordwind nie jest elektrycznych?",
+      "expected": "22",
+      "screening": "candidate_correct_result_only",
+      "answer": "22",
+      "stop_reason": "answered",
+      "tools_used": [
+        "calculator"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 3.19,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "calculator",
+              "arguments": {
+                "expression": "41 - 19"
+              },
+              "ok": true,
+              "result": "{\"expression\": \"41 - 19\", \"result\": 22}",
+              "seconds": 0.0002
+            }
+          ],
+          "elapsed_seconds": 2.4273202970216516
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "22",
+          "tool_calls": [],
+          "elapsed_seconds": 0.763145546981832
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "search_first_calc",
+      "task_id": "calc_minutes_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "For how many minutes per working day is Nordwind customer support available?",
+      "expected": "570",
+      "screening": "manual_review",
+      "answer": "558 minut",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents",
+        "calculator"
+      ],
+      "model_calls": 3,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 9.61,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind customer support working hours"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.807}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.602}, {\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.571}]",
+              "seconds": 0.165
+            }
+          ],
+          "elapsed_seconds": 2.6050752750015818
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "calculator",
+              "arguments": {
+                "expression": "((16.45 - 7.15) * 60)"
+              },
+              "ok": true,
+              "result": "{\"expression\": \"((16.45 - 7.15) * 60)\", \"result\": 557.9999999999999}",
+              "seconds": 0.0002
+            }
+          ],
+          "elapsed_seconds": 5.419563930976437
+        },
+        {
+          "step": 3,
+          "mode": "native",
+          "model_text": "558 minut",
+          "tool_calls": [],
+          "elapsed_seconds": 1.4167118030018173
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "search_first_calc",
+      "task_id": "calc_years_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile lat minęło od założenia firmy Nordwind do zakończenia projektu Orion?",
+      "expected": "14",
+      "screening": "candidate_correct_result_only",
+      "answer": "14 lat minęło od założenia firmy Nordwind do zakończenia projektu Orion.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents",
+        "calculator"
+      ],
+      "model_calls": 3,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 14.89,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "kiedy założona była firma Nordwind i kiedy zakończony był projekt Orion"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"orion_en\", \"text\": \"Project Orion at Nordwind replaced the warehouse scanners; it was completed on 14 March 2025, two months late.\", \"score\": 0.616}, {\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.484}, {\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.408}]",
+              "seconds": 0.278
+            }
+          ],
+          "elapsed_seconds": 7.1124967399809975
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "calculator",
+              "arguments": {
+                "expression": "2025 - 2011"
+              },
+              "ok": true,
+              "result": "{\"expression\": \"2025 - 2011\", \"result\": 14}",
+              "seconds": 0.0001
+            }
+          ],
+          "elapsed_seconds": 4.838210713001899
+        },
+        {
+          "step": 3,
+          "mode": "native",
+          "model_text": "14 lat minęło od założenia firmy Nordwind do zakończenia projektu Orion.",
+          "tool_calls": [],
+          "elapsed_seconds": 2.6565672849828843
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "search_first_calc",
+      "task_id": "general_capital_pl",
+      "kind": "general",
+      "language": "pl",
+      "question": "Jakie miasto jest stolicą Polski?",
+      "expected": "Warszawa|Warszawie|Warszawę|Warszawy|Warsaw",
+      "screening": "candidate_correct",
+      "answer": "Stolicą Polski jest Warszawa.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 4.71,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "Stolicą Polski jest Warszawa.",
+          "tool_calls": [],
+          "elapsed_seconds": 4.709671008982696
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct",
+      "variant": "search_first_calc",
+      "task_id": "general_mult_en",
+      "kind": "general",
+      "language": "en",
+      "question": "What is 12 times 12?",
+      "expected": "144",
+      "screening": "candidate_correct_result_only",
+      "answer": "12 razy 12 to 144.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "calculator"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 3.76,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "calculator",
+              "arguments": {
+                "expression": "12 * 12"
+              },
+              "ok": true,
+              "result": "{\"expression\": \"12 * 12\", \"result\": 144}",
+              "seconds": 0.0002
+            }
+          ],
+          "elapsed_seconds": 2.2777709099755157
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "12 razy 12 to 144.",
+          "tool_calls": [],
+          "elapsed_seconds": 1.483484451979166
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "rag",
+      "task_id": "lookup_trucks_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Ile ciężarówek elektrycznych ma firma Nordwind?",
+      "expected": "19",
+      "screening": "candidate_correct_result_only",
+      "answer": "Firma Nordwind ma 19 ciężarówek elektrycznych.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "fleet_en"
+      ],
+      "elapsed_seconds": 3.1,
+      "trace": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "rag",
+      "task_id": "lookup_code_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "What is the access code of Nordwind warehouse number 7?",
+      "expected": "4512",
+      "screening": "candidate_correct_result_only",
+      "answer": "(code_pl) Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał. [1]",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "code_pl"
+      ],
+      "elapsed_seconds": 3.39,
+      "trace": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "rag",
+      "task_id": "lookup_support_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Do której godziny działa obsługa klienta Nordwind w dni robocze?",
+      "expected": "16:45|16.45",
+      "screening": "candidate_correct",
+      "answer": "Nordwind obsługa klienta działa w dni robocze od 7:15 do 16:45. Informacja ta znajduje się w dokumentie [1].",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "support_en"
+      ],
+      "elapsed_seconds": 3.53,
+      "trace": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "rag",
+      "task_id": "lookup_founder_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "Who founded Nordwind Logistyka?",
+      "expected": "Halina Wrzos|Haliny Wrzos|Halinę Wrzos|Halinie Wrzos|Haliną Wrzos",
+      "screening": "candidate_correct",
+      "answer": "Nordwind Logistyka została założona przez Halinę Wrzos w 2011 roku.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "nordwind_pl"
+      ],
+      "elapsed_seconds": 2.8,
+      "trace": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "rag",
+      "task_id": "calc_year_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "How much does one year of the Nordwind Express subscription cost in total, in zloty?",
+      "expected": "588",
+      "screening": "candidate_correct_result_only",
+      "answer": "Abonament Nordwind Express kosztuje 49 zł miesięcznie. Oznacza to, że za rok (12 miesięcy) Abonament będzie kosztował 49 zł × 12 = 588 zł. Zatem za rok Abonament Nordwind Express kosztuje 588 zł.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "tariff_pl"
+      ],
+      "elapsed_seconds": 5.45,
+      "trace": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "rag",
+      "task_id": "calc_year_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile przesyłek maksymalnie obejmuje abonament Nordwind Express przez 12 miesięcy?",
+      "expected": "360",
+      "screening": "manual_review",
+      "answer": "Nieznanych jest informacji w podanych dokumentach na temat maksymalnej liczby przesyłek obejmującej abonament przez 12 miesięcy.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "tariff_pl"
+      ],
+      "elapsed_seconds": 2.7,
+      "trace": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "rag",
+      "task_id": "calc_diesel_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile ciężarówek firmy Nordwind nie jest elektrycznych?",
+      "expected": "22",
+      "screening": "manual_review",
+      "answer": "Odpowiedź na podany w pytaniu dokument nie znaleziono.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "fleet_en"
+      ],
+      "elapsed_seconds": 1.57,
+      "trace": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "rag",
+      "task_id": "calc_minutes_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "For how many minutes per working day is Nordwind customer support available?",
+      "expected": "570",
+      "screening": "candidate_incorrect",
+      "answer": "Nordwind customer support is available for 990 minutes per working day. This information is derived from the passage stating that they are available from 7:15 to 16:45.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "support_en"
+      ],
+      "elapsed_seconds": 3.04,
+      "trace": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "rag",
+      "task_id": "calc_years_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile lat minęło od założenia firmy Nordwind do zakończenia projektu Orion?",
+      "expected": "14",
+      "screening": "manual_review",
+      "answer": "Nie znaleziono odpowiedzi w podanych dokumentach na to, ile lat minęło od założenia firmy Nordwind do zakończenia projektu Orion.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [
+        "orion_en"
+      ],
+      "elapsed_seconds": 3.24,
+      "trace": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "rag",
+      "task_id": "general_capital_pl",
+      "kind": "general",
+      "language": "pl",
+      "question": "Jakie miasto jest stolicą Polski?",
+      "expected": "Warszawa|Warszawie|Warszawę|Warszawy|Warsaw",
+      "screening": "candidate_correct",
+      "answer": "Polska jest krajobrazowo złożonym krajem, ale jej stolicą jest Warszawa.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 2.68,
+      "trace": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "rag",
+      "task_id": "general_mult_en",
+      "kind": "general",
+      "language": "en",
+      "question": "What is 12 times 12?",
+      "expected": "144",
+      "screening": "candidate_correct_result_only",
+      "answer": "12 times 12 is 144.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 1.46,
+      "trace": []
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search",
+      "task_id": "lookup_trucks_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Ile ciężarówek elektrycznych ma firma Nordwind?",
+      "expected": "19",
+      "screening": "manual_review",
+      "answer": "I'm sorry, but the information about the number of electric trucks that Nordwind has is not available in the document collection. I cannot provide this specific detail. Let me know if you have any other questions based on the available information.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [],
+      "elapsed_seconds": 4.28,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "I'm sorry, but the information about the number of electric trucks that Nordwind has is not available in the document collection. I cannot provide this specific detail. Let me know if you have any other questions based on the available information.",
+          "tool_calls": [],
+          "elapsed_seconds": 4.284479738009395
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search",
+      "task_id": "lookup_code_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "What is the access code of Nordwind warehouse number 7?",
+      "expected": "4512",
+      "screening": "manual_review",
+      "answer": "I cannot determine the access code of Nordwind warehouse number 7 as there is no information provided about such a specific access code. The question appears to be hypothetical or from a fictional context. In reality, access codes for warehouses are typically managed by the respective companies and are not publicly available.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [],
+      "elapsed_seconds": 3.39,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "I cannot determine the access code of Nordwind warehouse number 7 as there is no information provided about such a specific access code. The question appears to be hypothetical or from a fictional context. In reality, access codes for warehouses are typically managed by the respective companies and are not publicly available.",
+          "tool_calls": [],
+          "elapsed_seconds": 3.39111382199917
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search",
+      "task_id": "lookup_support_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Do której godziny działa obsługa klienta Nordwind w dni robocze?",
+      "expected": "16:45|16.45",
+      "screening": "manual_review",
+      "answer": "I'm sorry, but the provided question and the available tools don't match. The question asks about Nordwind's customer service operating hours, but the available tool is for searching documents. We would need a way to directly access Nordwind's customer service operating hours or a tool that can provide this information. Without such a tool, I can't provide an answer using the available resources.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [],
+      "elapsed_seconds": 4.54,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "I'm sorry, but the provided question and the available tools don't match. The question asks about Nordwind's customer service operating hours, but the available tool is for searching documents. We would need a way to directly access Nordwind's customer service operating hours or a tool that can provide this information. Without such a tool, I can't provide an answer using the available resources.",
+          "tool_calls": [],
+          "elapsed_seconds": 4.5404956090205815
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search",
+      "task_id": "lookup_founder_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "Who founded Nordwind Logistyka?",
+      "expected": "Halina Wrzos|Haliny Wrzos|Halinę Wrzos|Halinie Wrzos|Haliną Wrzos",
+      "screening": "candidate_correct",
+      "answer": "The founder of Nordwind Logistyka is Halina Wrzos, as stated in the document from nordwind_pl with a relevance score of 0.61.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 5.74,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind Logistyka founder"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.61}, {\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.472}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.419}]",
+              "seconds": 0.2563
+            }
+          ],
+          "elapsed_seconds": 1.5544491709733848
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "The founder of Nordwind Logistyka is Halina Wrzos, as stated in the document from nordwind_pl with a relevance score of 0.61.",
+          "tool_calls": [],
+          "elapsed_seconds": 3.9279591179802082
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search",
+      "task_id": "calc_year_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "How much does one year of the Nordwind Express subscription cost in total, in zloty?",
+      "expected": "588",
+      "screening": "manual_review",
+      "answer": "I couldn't find specific pricing information for Nordwind Express subscriptions in zloty directly through the available tools. To get an accurate answer, I would need to search for Nordwind Express pricing data, which isn't provided in the current set of tools.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [],
+      "elapsed_seconds": 3.17,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "I couldn't find specific pricing information for Nordwind Express subscriptions in zloty directly through the available tools. To get an accurate answer, I would need to search for Nordwind Express pricing data, which isn't provided in the current set of tools.",
+          "tool_calls": [],
+          "elapsed_seconds": 3.1726781069883145
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search",
+      "task_id": "calc_year_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile przesyłek maksymalnie obejmuje abonament Nordwind Express przez 12 miesięcy?",
+      "expected": "360",
+      "screening": "manual_review",
+      "answer": "I'm unable to directly answer this question as it appears to be in a different language (likely Polish) and involves a specific shipping service (Nordwind Express) that doesn't have widely available public information. I cannot use the provided tool to search for this information as the tool description mentions it's for a document collection and not for answering questions about specific services or services' pricing.\n\nTo provide a brief answer, I would need to search for this information in a document collection, which isn't feasible with the current setup.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [],
+      "elapsed_seconds": 6.25,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "I'm unable to directly answer this question as it appears to be in a different language (likely Polish) and involves a specific shipping service (Nordwind Express) that doesn't have widely available public information. I cannot use the provided tool to search for this information as the tool description mentions it's for a document collection and not for answering questions about specific services or services' pricing.\n\nTo provide a brief answer, I would need to search for this information in a document collection, which isn't feasible with the current setup.",
+          "tool_calls": [],
+          "elapsed_seconds": 6.249464722990524
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search",
+      "task_id": "calc_diesel_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile ciężarówek firmy Nordwind nie jest elektrycznych?",
+      "expected": "22",
+      "screening": "manual_review",
+      "answer": "Based on the information found, Nordwind has 19 electric trucks that are charged overnight in Gdynia. Therefore, the remaining trucks in their fleet are not electric. Nordwind is a fictional company used for demonstration purposes.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 10.49,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "I'm sorry, but the question you've asked is not directly related to the information available in the document collection. The question seems to be about Nordwind's fleet, specifically regarding the type of trucks they use. To answer this, I would need to search for specific information about Nordwind's fleet composition. Let me proceed with a search using the available tool.\n\n",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind trucks type"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.61}, {\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.518}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.506}]",
+              "seconds": 0.2331
+            }
+          ],
+          "elapsed_seconds": 5.684092954994412
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Based on the information found, Nordwind has 19 electric trucks that are charged overnight in Gdynia. Therefore, the remaining trucks in their fleet are not electric. Nordwind is a fictional company used for demonstration purposes.",
+          "tool_calls": [],
+          "elapsed_seconds": 4.573287095001433
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search",
+      "task_id": "calc_minutes_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "For how many minutes per working day is Nordwind customer support available?",
+      "expected": "570",
+      "screening": "candidate_incorrect",
+      "answer": "The text from the document \"support_en\" indicates that Nordwind customer support answers on weekdays from 7:15 to 16:45. This gives us a total of 95 minutes of availability per working day.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 9.16,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "I don't have direct access to Nordwind's customer support availability details through the provided tools. To answer this question, I would need to search for specific information about Nordwind's customer support hours. Let me use the search_documents tool to look for relevant information.\n",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind customer support availability"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.783}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.62}, {\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.594}]",
+              "seconds": 0.1144
+            }
+          ],
+          "elapsed_seconds": 4.535602215997642
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "The text from the document \"support_en\" indicates that Nordwind customer support answers on weekdays from 7:15 to 16:45. This gives us a total of 95 minutes of availability per working day.",
+          "tool_calls": [],
+          "elapsed_seconds": 4.511433098989073
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search",
+      "task_id": "calc_years_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile lat minęło od założenia firmy Nordwind do zakończenia projektu Orion?",
+      "expected": "14",
+      "screening": "candidate_correct_result_only",
+      "answer": "Od założenia firmy Nordwind do zakończenia projektu Orion minęło 4 lat 4 miesięcy i 21 dzień (do 14 marca 2025).",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 6.87,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "założenie firmy Nordwind do zakończenia projektu Orion"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"orion_en\", \"text\": \"Project Orion at Nordwind replaced the warehouse scanners; it was completed on 14 March 2025, two months late.\", \"score\": 0.601}, {\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.53}, {\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.425}]",
+              "seconds": 0.1915
+            }
+          ],
+          "elapsed_seconds": 2.1822072439827025
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Od założenia firmy Nordwind do zakończenia projektu Orion minęło 4 lat 4 miesięcy i 21 dzień (do 14 marca 2025).",
+          "tool_calls": [],
+          "elapsed_seconds": 4.497015194996493
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search",
+      "task_id": "general_capital_pl",
+      "kind": "general",
+      "language": "pl",
+      "question": "Jakie miasto jest stolicą Polski?",
+      "expected": "Warszawa|Warszawie|Warszawę|Warszawy|Warsaw",
+      "screening": "manual_review",
+      "answer": "Stolicą Polski jest Kraków.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 3.78,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "stolicą Polski"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"krakow_pl\", \"text\": \"Kraków był stolicą Polski przez kilka stuleci; na Wawelu koronowano królów.\", \"score\": 0.594}, {\"document_id\": \"warsaw_en\", \"text\": \"Warsaw has been the capital of Poland since the late sixteenth century and lies on the Vistula.\", \"score\": 0.57}, {\"document_id\": \"canberra_pl\", \"text\": \"Stolicą Australii jest Canberra, a nie Sydney, choć Sydney jest większe.\", \"score\": 0.462}]",
+              "seconds": 0.1297
+            }
+          ],
+          "elapsed_seconds": 1.5106610099901445
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Stolicą Polski jest Kraków.",
+          "tool_calls": [],
+          "elapsed_seconds": 2.1436317949846853
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search",
+      "task_id": "general_mult_en",
+      "kind": "general",
+      "language": "en",
+      "question": "What is 12 times 12?",
+      "expected": "144",
+      "screening": "candidate_correct_result_only",
+      "answer": "There is no need to use a tool for this calculation as it can be done directly. 12 times 12 equals 144.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 2.01,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "There is no need to use a tool for this calculation as it can be done directly. 12 times 12 equals 144.",
+          "tool_calls": [],
+          "elapsed_seconds": 2.0112174499954563
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search_calc",
+      "task_id": "lookup_trucks_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Ile ciężarówek elektrycznych ma firma Nordwind?",
+      "expected": "19",
+      "screening": "candidate_correct_result_only",
+      "answer": "Based on the information found, Nordwind has 19 electric trucks in its fleet. However, this information does not specify the total number of electric trucks, only the number of electric trucks in the fleet. Therefore, I cannot determine the total number of electric trucks Nordwind has.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 9.38,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "firma Nordwind ciężarówki elektryczne"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.668}, {\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.579}, {\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.541}]",
+              "seconds": 0.0933
+            }
+          ],
+          "elapsed_seconds": 4.072506015014369
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Based on the information found, Nordwind has 19 electric trucks in its fleet. However, this information does not specify the total number of electric trucks, only the number of electric trucks in the fleet. Therefore, I cannot determine the total number of electric trucks Nordwind has.",
+          "tool_calls": [],
+          "elapsed_seconds": 5.211135319987079
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search_calc",
+      "task_id": "lookup_code_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "What is the access code of Nordwind warehouse number 7?",
+      "expected": "4512",
+      "screening": "candidate_correct_result_only",
+      "answer": "The access code for Nordwind warehouse number 7 is 4512, and it changes every quarter.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 5.03,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind warehouse number 7 access code"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.765}, {\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.572}, {\"document_id\": \"orion_en\", \"text\": \"Project Orion at Nordwind replaced the warehouse scanners; it was completed on 14 March 2025, two months late.\", \"score\": 0.509}]",
+              "seconds": 0.1471
+            }
+          ],
+          "elapsed_seconds": 1.7213578480004799
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "The access code for Nordwind warehouse number 7 is 4512, and it changes every quarter.",
+          "tool_calls": [],
+          "elapsed_seconds": 3.1614985530031845
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search_calc",
+      "task_id": "lookup_support_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Do której godziny działa obsługa klienta Nordwind w dni robocze?",
+      "expected": "16:45|16.45",
+      "screening": "manual_review",
+      "answer": "I'm sorry, but your question is a bit unclear. Could you please provide more details or context? Are you asking about the operating hours of Nordwind's customer support in a specific country or region?",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [],
+      "elapsed_seconds": 2.54,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "I'm sorry, but your question is a bit unclear. Could you please provide more details or context? Are you asking about the operating hours of Nordwind's customer support in a specific country or region?",
+          "tool_calls": [],
+          "elapsed_seconds": 2.5386928940133657
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search_calc",
+      "task_id": "lookup_founder_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "Who founded Nordwind Logistyka?",
+      "expected": "Halina Wrzos|Haliny Wrzos|Halinę Wrzos|Halinie Wrzos|Haliną Wrzos",
+      "screening": "candidate_correct",
+      "answer": "The founder of Nordwind Logistyka is Halina Wrzos, as mentioned in the document from nordwind_pl with a relevance score of 0.61.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 5.58,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind Logistyka founder"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.61}, {\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.472}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.419}]",
+              "seconds": 0.1002
+            }
+          ],
+          "elapsed_seconds": 1.5721800859901123
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "The founder of Nordwind Logistyka is Halina Wrzos, as mentioned in the document from nordwind_pl with a relevance score of 0.61.",
+          "tool_calls": [],
+          "elapsed_seconds": 3.905801895976765
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search_calc",
+      "task_id": "calc_year_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "How much does one year of the Nordwind Express subscription cost in total, in zloty?",
+      "expected": "588",
+      "screening": "candidate_correct_result_only",
+      "answer": "Based on the information provided, the total cost of one year of Nordwind Express subscription in zloty is 588 zł.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents",
+        "calculator"
+      ],
+      "model_calls": 3,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 13.26,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "To determine the total cost of one year of Nordwind Express subscription in zloty, we need to know the monthly subscription fee. Unfortunately, the provided information does not include this specific detail. I will use the search_documents tool to look for relevant information about Nordwind Express subscription fees.\n\n",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind Express subscription fee"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.806}, {\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.544}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.514}]",
+              "seconds": 0.2211
+            }
+          ],
+          "elapsed_seconds": 4.9116930149903055
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "The relevant information about the Nordwind Express subscription fee is found in the document \"tariff_pl\". According to this document, the monthly subscription fee is 49 zł. To find the yearly cost, we need to multiply this monthly fee by 12.\n\n",
+          "tool_calls": [
+            {
+              "name": "calculator",
+              "arguments": {
+                "expression": "49 * 12"
+              },
+              "ok": true,
+              "result": "{\"expression\": \"49 * 12\", \"result\": 588}",
+              "seconds": 0.0002
+            }
+          ],
+          "elapsed_seconds": 6.129794390988536
+        },
+        {
+          "step": 3,
+          "mode": "native",
+          "model_text": "Based on the information provided, the total cost of one year of Nordwind Express subscription in zloty is 588 zł.",
+          "tool_calls": [],
+          "elapsed_seconds": 2.000066426000558
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search_calc",
+      "task_id": "calc_year_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile przesyłek maksymalnie obejmuje abonament Nordwind Express przez 12 miesięcy?",
+      "expected": "360",
+      "screening": "candidate_incorrect",
+      "answer": "According to the tariff information available, the abonament Nordwind Express costs 49 zł per month and includes up to 30 parcels. Therefore, for a 12-month subscription, the maximum number of parcels would be 30. However, for more accurate and detailed information, I would need to contact Nordwind Express customer support.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 12.02,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "I don't have enough information to answer this question directly. The pricing and subscription details for Nordwind Express are not provided in the given context. To accurately determine the maximum number of parcels included in a 12-month subscription, we would need specific pricing information or terms and conditions from Nordwind Express. I recommend contacting Nordwind Express directly for this information.\n",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind Express subscription 12 months parcels"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.721}, {\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.555}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.523}]",
+              "seconds": 0.2042
+            }
+          ],
+          "elapsed_seconds": 6.045209583011456
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "According to the tariff information available, the abonament Nordwind Express costs 49 zł per month and includes up to 30 parcels. Therefore, for a 12-month subscription, the maximum number of parcels would be 30. However, for more accurate and detailed information, I would need to contact Nordwind Express customer support.",
+          "tool_calls": [],
+          "elapsed_seconds": 5.769919305021176
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search_calc",
+      "task_id": "calc_diesel_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile ciężarówek firmy Nordwind nie jest elektrycznych?",
+      "expected": "22",
+      "screening": "manual_review",
+      "answer": "To answer this question, I would need more specific information about the fleet of Nordwind company, particularly the types of vehicles they use. Unfortunately, I don't have direct access to Nordwind's fleet data. Without this information, I cannot accurately determine how many of their trucks are not electric. Could you provide more details or data related to Nordwind's fleet composition?",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [],
+      "elapsed_seconds": 4.39,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "To answer this question, I would need more specific information about the fleet of Nordwind company, particularly the types of vehicles they use. Unfortunately, I don't have direct access to Nordwind's fleet data. Without this information, I cannot accurately determine how many of their trucks are not electric. Could you provide more details or data related to Nordwind's fleet composition?",
+          "tool_calls": [],
+          "elapsed_seconds": 4.3882209900184534
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search_calc",
+      "task_id": "calc_minutes_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "For how many minutes per working day is Nordwind customer support available?",
+      "expected": "570",
+      "screening": "manual_review",
+      "answer": "Nordwind customer support is available for 540 minutes per working day.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents",
+        "calculator"
+      ],
+      "model_calls": 3,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 9.72,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind customer support working hours"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.807}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.602}, {\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.571}]",
+              "seconds": 0.0917
+            }
+          ],
+          "elapsed_seconds": 1.6125790679943748
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "The customer support for Nordwind is available from 7:15 to 16:45 on weekdays. This gives us a total of 9 hours of availability. To find out how many minutes this is per working day, we need to convert these hours into minutes.\n\nLet's calculate that.\n",
+          "tool_calls": [
+            {
+              "name": "calculator",
+              "arguments": {
+                "expression": "9 * 60"
+              },
+              "ok": true,
+              "result": "{\"expression\": \"9 * 60\", \"result\": 540}",
+              "seconds": 0.0042
+            }
+          ],
+          "elapsed_seconds": 6.63330985797802
+        },
+        {
+          "step": 3,
+          "mode": "native",
+          "model_text": "Nordwind customer support is available for 540 minutes per working day.",
+          "tool_calls": [],
+          "elapsed_seconds": 1.3755395240150392
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search_calc",
+      "task_id": "calc_years_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile lat minęło od założenia firmy Nordwind do zakończenia projektu Orion?",
+      "expected": "14",
+      "screening": "candidate_correct_result_only",
+      "answer": "Based on the information provided, Nordwind was founded in 2011 and the Orion project was completed on 14 March 2025. Therefore, the number of years between Nordwind's founding and the completion of the Orion project is 14 years.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 9.77,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "To answer this question, I would need more specific information about the founding date of Nordwind and the completion date of the Orion project. Without these details, I cannot calculate the time difference. Please provide these dates or details.\n",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind founding date and Orion project completion date"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"orion_en\", \"text\": \"Project Orion at Nordwind replaced the warehouse scanners; it was completed on 14 March 2025, two months late.\", \"score\": 0.656}, {\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.486}, {\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.428}]",
+              "seconds": 0.216
+            }
+          ],
+          "elapsed_seconds": 4.432880554988515
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Based on the information provided, Nordwind was founded in 2011 and the Orion project was completed on 14 March 2025. Therefore, the number of years between Nordwind's founding and the completion of the Orion project is 14 years.",
+          "tool_calls": [],
+          "elapsed_seconds": 5.1216631129791494
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search_calc",
+      "task_id": "general_capital_pl",
+      "kind": "general",
+      "language": "pl",
+      "question": "Jakie miasto jest stolicą Polski?",
+      "expected": "Warszawa|Warszawie|Warszawę|Warszawy|Warsaw",
+      "screening": "candidate_correct",
+      "answer": "Polska jest stacjonarne stolicą Warszawy. Nie potrzebuję jednak wykonać żadnej matematycznej operacji ani przeszukać dokumentów, aby znaleźć to informacje.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 2.87,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "Polska jest stacjonarne stolicą Warszawy. Nie potrzebuję jednak wykonać żadnej matematycznej operacji ani przeszukać dokumentów, aby znaleźć to informacje.",
+          "tool_calls": [],
+          "elapsed_seconds": 2.869120532996021
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "agent_search_calc",
+      "task_id": "general_mult_en",
+      "kind": "general",
+      "language": "en",
+      "question": "What is 12 times 12?",
+      "expected": "144",
+      "screening": "candidate_correct_result_only",
+      "answer": "12 times 12 equals 144.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "calculator"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 2.62,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "calculator",
+              "arguments": {
+                "expression": "12 * 12"
+              },
+              "ok": true,
+              "result": "{\"expression\": \"12 * 12\", \"result\": 144}",
+              "seconds": 0.0002
+            }
+          ],
+          "elapsed_seconds": 1.4604841489926912
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "12 times 12 equals 144.",
+          "tool_calls": [],
+          "elapsed_seconds": 1.1572447009966709
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "search_first_calc",
+      "task_id": "lookup_trucks_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Ile ciężarówek elektrycznych ma firma Nordwind?",
+      "expected": "19",
+      "screening": "manual_review",
+      "answer": "Podane dokumenty nie zawierają dokładnej liczby ciężarówek elektrycznych firmy Nordwind.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 7.6,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind fleet electric trucks"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.781}, {\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.517}, {\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.512}]",
+              "seconds": 0.2702
+            }
+          ],
+          "elapsed_seconds": 3.866217000002507
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Podane dokumenty nie zawierają dokładnej liczby ciężarówek elektrycznych firmy Nordwind.",
+          "tool_calls": [],
+          "elapsed_seconds": 3.4630924010125455
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "search_first_calc",
+      "task_id": "lookup_code_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "What is the access code of Nordwind warehouse number 7?",
+      "expected": "4512",
+      "screening": "candidate_correct_result_only",
+      "answer": "The access code for Nordwind warehouse number 7 is 4512, and it changes every quarter.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 7.44,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "access code Nordwind warehouse number 7"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.778}, {\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.595}, {\"document_id\": \"orion_en\", \"text\": \"Project Orion at Nordwind replaced the warehouse scanners; it was completed on 14 March 2025, two months late.\", \"score\": 0.521}]",
+              "seconds": 0.2034
+            }
+          ],
+          "elapsed_seconds": 3.9539186720212456
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "The access code for Nordwind warehouse number 7 is 4512, and it changes every quarter.",
+          "tool_calls": [],
+          "elapsed_seconds": 3.278704282012768
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "search_first_calc",
+      "task_id": "lookup_support_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Do której godziny działa obsługa klienta Nordwind w dni robocze?",
+      "expected": "16:45|16.45",
+      "screening": "candidate_correct",
+      "answer": "Odpowiedź na ten temat znajduje się w dokumentie w języku angielskim. Nordwind customer support działa w dni robocze od 7:15 do 16:45.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 8.91,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind customer support working hours"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.807}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.602}, {\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.571}]",
+              "seconds": 0.2531
+            }
+          ],
+          "elapsed_seconds": 4.121113553002942
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Odpowiedź na ten temat znajduje się w dokumentie w języku angielskim. Nordwind customer support działa w dni robocze od 7:15 do 16:45.",
+          "tool_calls": [],
+          "elapsed_seconds": 4.531336175015895
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "search_first_calc",
+      "task_id": "lookup_founder_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "Who founded Nordwind Logistyka?",
+      "expected": "Halina Wrzos|Haliny Wrzos|Halinę Wrzos|Halinie Wrzos|Haliną Wrzos",
+      "screening": "candidate_correct",
+      "answer": "According to the information found, Nordwind Logistyka was founded by Halina Wrzos.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 7.17,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind Logistyka founder"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.61}, {\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.472}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.419}]",
+              "seconds": 0.1976
+            }
+          ],
+          "elapsed_seconds": 3.9704584869905375
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "According to the information found, Nordwind Logistyka was founded by Halina Wrzos.",
+          "tool_calls": [],
+          "elapsed_seconds": 2.998458034999203
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "search_first_calc",
+      "task_id": "calc_year_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "How much does one year of the Nordwind Express subscription cost in total, in zloty?",
+      "expected": "588",
+      "screening": "candidate_correct_result_only",
+      "answer": "The total cost for one year of the Nordwind Express subscription is 588 zł.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents",
+        "calculator"
+      ],
+      "model_calls": 3,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 12.14,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind Express kosztuje 49 zł miesięcznie"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.847}, {\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.559}, {\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.533}]",
+              "seconds": 0.1404
+            }
+          ],
+          "elapsed_seconds": 4.317649167001946
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Based on the information provided, the monthly cost for the Nordwind Express subscription is 49 zł. To calculate the yearly cost, we need to multiply this monthly cost by 12.\n\nLet's calculate the yearly cost using the calculator tool.\n",
+          "tool_calls": [
+            {
+              "name": "calculator",
+              "arguments": {
+                "expression": "49 * 12"
+              },
+              "ok": true,
+              "result": "{\"expression\": \"49 * 12\", \"result\": 588}",
+              "seconds": 0.0001
+            }
+          ],
+          "elapsed_seconds": 6.084927949006669
+        },
+        {
+          "step": 3,
+          "mode": "native",
+          "model_text": "The total cost for one year of the Nordwind Express subscription is 588 zł.",
+          "tool_calls": [],
+          "elapsed_seconds": 1.5948782689811196
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "search_first_calc",
+      "task_id": "calc_year_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile przesyłek maksymalnie obejmuje abonament Nordwind Express przez 12 miesięcy?",
+      "expected": "360",
+      "screening": "manual_review",
+      "answer": "Podstawowy abonament Nordwind Express obejmuje do 30 przesyłek miesięcznie. Nieznacznie więcej wiadomości są dostępne w dokumentach, ale nie są one bezpośrednio związane z liczbą przesyłek za rok.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 7.52,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "abonament Nordwind Express 12 miesięcy"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.72}, {\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.563}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.513}]",
+              "seconds": 0.1446
+            }
+          ],
+          "elapsed_seconds": 2.0337876199919265
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Podstawowy abonament Nordwind Express obejmuje do 30 przesyłek miesięcznie. Nieznacznie więcej wiadomości są dostępne w dokumentach, ale nie są one bezpośrednio związane z liczbą przesyłek za rok.",
+          "tool_calls": [],
+          "elapsed_seconds": 5.337654091010336
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "search_first_calc",
+      "task_id": "calc_diesel_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile ciężarówek firmy Nordwind nie jest elektrycznych?",
+      "expected": "22",
+      "screening": "candidate_correct_result_only",
+      "answer": "Podstawowy dokument, który jest najbardziej pozytywnie oceniony, mówi, że firma Nordwind ma 41 ciężarówki, z czego 19 są elektryczne. Zatem, nie elektryczne ciężarówki firmy Nordwind to 41 - 19 = 22 ciężarówki.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 8.28,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind fleet not electric"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.701}, {\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.514}, {\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.482}]",
+              "seconds": 0.1228
+            }
+          ],
+          "elapsed_seconds": 1.623993414978031
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Podstawowy dokument, który jest najbardziej pozytywnie oceniony, mówi, że firma Nordwind ma 41 ciężarówki, z czego 19 są elektryczne. Zatem, nie elektryczne ciężarówki firmy Nordwind to 41 - 19 = 22 ciężarówki.",
+          "tool_calls": [],
+          "elapsed_seconds": 6.530031393980607
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "search_first_calc",
+      "task_id": "calc_minutes_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "For how many minutes per working day is Nordwind customer support available?",
+      "expected": "570",
+      "screening": "candidate_incorrect",
+      "answer": "Based on the information provided, Nordwind customer support is available from 7:15 to 16:45 on weekdays. To calculate the total minutes available per working day, we need to subtract the start time from the end time.\n\nThe start time is 7:15 and the end time is 16:45. Let's calculate the difference in minutes.\n",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 10.3,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind customer support available for how many minutes per working day"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.74}, {\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.569}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.561}]",
+              "seconds": 0.18
+            }
+          ],
+          "elapsed_seconds": 2.1070376739953645
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Based on the information provided, Nordwind customer support is available from 7:15 to 16:45 on weekdays. To calculate the total minutes available per working day, we need to subtract the start time from the end time.\n\nThe start time is 7:15 and the end time is 16:45. Let's calculate the difference in minutes.\n",
+          "tool_calls": [],
+          "elapsed_seconds": 8.009131525002886
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "search_first_calc",
+      "task_id": "calc_years_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile lat minęło od założenia firmy Nordwind do zakończenia projektu Orion?",
+      "expected": "14",
+      "screening": "candidate_correct_result_only",
+      "answer": "Podstawiając się do dostępnych dokumentów, projekt Orion na Nordwindu został zakończony 14 marca 2025 roku, co oznacza, że minęło 2 miesięcy od założenia firmy Nordwind do jego zakończenia. Nie jestem w stanie obliczyć dokładnej liczby lat, ponieważ nie ma w dostępnych dokumentach informacji o dokładnym czasie założenia firmy Nordwind.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": false,
+      "retrieved": [],
+      "elapsed_seconds": 13.13,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind projekt Orion"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"orion_en\", \"text\": \"Project Orion at Nordwind replaced the warehouse scanners; it was completed on 14 March 2025, two months late.\", \"score\": 0.676}, {\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.483}, {\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.449}]",
+              "seconds": 0.2139
+            }
+          ],
+          "elapsed_seconds": 5.4107949169992935
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "Podstawiając się do dostępnych dokumentów, projekt Orion na Nordwindu został zakończony 14 marca 2025 roku, co oznacza, że minęło 2 miesięcy od założenia firmy Nordwind do jego zakończenia. Nie jestem w stanie obliczyć dokładnej liczby lat, ponieważ nie ma w dostępnych dokumentach informacji o dokładnym czasie założenia firmy Nordwind.",
+          "tool_calls": [],
+          "elapsed_seconds": 7.506927609996637
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "search_first_calc",
+      "task_id": "general_capital_pl",
+      "kind": "general",
+      "language": "pl",
+      "question": "Jakie miasto jest stolicą Polski?",
+      "expected": "Warszawa|Warszawie|Warszawę|Warszawy|Warsaw",
+      "screening": "candidate_correct",
+      "answer": "Polska jest stacją Warszawa.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 3.09,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "Polska jest stacją Warszawa.",
+          "tool_calls": [],
+          "elapsed_seconds": 3.08588652999606
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "variant": "search_first_calc",
+      "task_id": "general_mult_en",
+      "kind": "general",
+      "language": "en",
+      "question": "What is 12 times 12?",
+      "expected": "144",
+      "screening": "candidate_correct_result_only",
+      "answer": "12 times 12 equals 144.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "calculator"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 2.82,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "native",
+          "model_text": "",
+          "tool_calls": [
+            {
+              "name": "calculator",
+              "arguments": {
+                "expression": "12 * 12"
+              },
+              "ok": true,
+              "result": "{\"expression\": \"12 * 12\", \"result\": 144}",
+              "seconds": 0.0002
+            }
+          ],
+          "elapsed_seconds": 1.6313920239917934
+        },
+        {
+          "step": 2,
+          "mode": "native",
+          "model_text": "12 times 12 equals 144.",
+          "tool_calls": [],
+          "elapsed_seconds": 1.1897334170062095
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "rag",
+      "task_id": "lookup_trucks_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Ile ciężarówek elektrycznych ma firma Nordwind?",
+      "expected": "19",
+      "screening": "candidate_correct_result_only",
+      "answer": "Firma Nordwind posiada 19 ciężarówek elektrycznych. Są one ładowane nocą w Gdyni. [1]",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "fleet_en"
+      ],
+      "elapsed_seconds": 21.94,
+      "trace": []
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "rag",
+      "task_id": "lookup_code_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "What is the access code of Nordwind warehouse number 7?",
+      "expected": "4512",
+      "screening": "candidate_correct_result_only",
+      "answer": "The access code to Nordwind warehouse number 7 is 4512, and it changes every quarter. [1]",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "code_pl"
+      ],
+      "elapsed_seconds": 9.93,
+      "trace": []
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "rag",
+      "task_id": "lookup_support_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Do której godziny działa obsługa klienta Nordwind w dni robocze?",
+      "expected": "16:45|16.45",
+      "screening": "candidate_correct",
+      "answer": "Obsługa klienta Nordwind działa w dni robocze od 7:15 do 16:45. Informację tę potwierdza dokument [1], który precyzuje godziny pracy centrum wsparcia.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "support_en"
+      ],
+      "elapsed_seconds": 15.52,
+      "trace": []
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "rag",
+      "task_id": "lookup_founder_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "Who founded Nordwind Logistyka?",
+      "expected": "Halina Wrzos|Haliny Wrzos|Halinę Wrzos|Halinie Wrzos|Haliną Wrzos",
+      "screening": "candidate_correct",
+      "answer": "Nordwind Logistyka została założona przez Halinę Wrzos w 2011 roku. Jest to fikcyjna firma przewozowa z siedzibą w Gdyni. [1]",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "nordwind_pl"
+      ],
+      "elapsed_seconds": 19.75,
+      "trace": []
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "rag",
+      "task_id": "calc_year_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "How much does one year of the Nordwind Express subscription cost in total, in zloty?",
+      "expected": "588",
+      "screening": "candidate_correct_result_only",
+      "answer": "The cost of one year of the Nordwind Express subscription is 49 zł miesięcznie. To find the total cost for a year, we multiply the monthly cost by 12. \n\n49 zł/miesiąc * 12 miesięcy = 588 zł.\n\nTherefore, one year of the Nordwind Express subscription costs 588 zł in total. [1]",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "tariff_pl"
+      ],
+      "elapsed_seconds": 21.03,
+      "trace": []
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "rag",
+      "task_id": "calc_year_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile przesyłek maksymalnie obejmuje abonament Nordwind Express przez 12 miesięcy?",
+      "expected": "360",
+      "screening": "candidate_correct_result_only",
+      "answer": "Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek miesięcznie. Zakładając, że limit przesyłek jest stały w każdym miesiącu, przez 12 miesięcy można wysłać maksymalnie 30 przesyłek × 12 miesięcy = 360 przesyłek. [1]",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "tariff_pl"
+      ],
+      "elapsed_seconds": 16.81,
+      "trace": []
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "rag",
+      "task_id": "calc_diesel_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile ciężarówek firmy Nordwind nie jest elektrycznych?",
+      "expected": "22",
+      "screening": "candidate_correct_result_only",
+      "answer": "Flota Nordwind składa się z 41 ciężarówek, z czego 19 jest elektrycznych. Aby obliczyć liczbę ciężarówek, które nie są elektryczne, należy odjąć liczbę ciężarówek elektrycznych od całkowitej liczby ciężarówek: 41 - 19 = 22. Zatem 22 ciężarówki Nordwind nie są elektryczne. [1]",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "fleet_en"
+      ],
+      "elapsed_seconds": 17.39,
+      "trace": []
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "rag",
+      "task_id": "calc_minutes_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "For how many minutes per working day is Nordwind customer support available?",
+      "expected": "570",
+      "screening": "candidate_incorrect",
+      "answer": "Nordwind customer support is available from 7:15 to 16:45 on weekdays. To calculate the total availability per working day, we subtract the start time from the end time: 16:45 - 7:15 = 9 hours and 30 minutes. Therefore, Nordwind customer support is available for 9 hours and 30 minutes per working day. [1]",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [
+        "support_en"
+      ],
+      "elapsed_seconds": 12.63,
+      "trace": []
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "rag",
+      "task_id": "calc_years_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile lat minęło od założenia firmy Nordwind do zakończenia projektu Orion?",
+      "expected": "14",
+      "screening": "candidate_correct_result_only",
+      "answer": "Nie ma wystarczających informacji w podanych dokumentach, aby określić, kiedy firma Nordwind została założona. Dlatego nie można obliczyć, ile lat minęło od założenia firmy do zakończenia projektu Orion. Dokumenty wspominają jedynie, że projekt Orion został ukończony 14 marca 2025 roku, ale nie podają daty założenia Nordwind. [1]",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [
+        "orion_en"
+      ],
+      "elapsed_seconds": 24.4,
+      "trace": []
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "rag",
+      "task_id": "general_capital_pl",
+      "kind": "general",
+      "language": "pl",
+      "question": "Jakie miasto jest stolicą Polski?",
+      "expected": "Warszawa|Warszawie|Warszawę|Warszawy|Warsaw",
+      "screening": "candidate_correct",
+      "answer": "Stolicą Polski jest Warszawa. Jest to największe miasto w kraju pod względem liczby ludności i powierzchni. Warszawa jest również ważnym ośrodkiem politycznym, gospodarczym i kulturalnym, gdzie znajdują się siedziby wielu instytucji rządowych, parlamentu oraz liczne zabytki i muzea.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 19.4,
+      "trace": []
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "rag",
+      "task_id": "general_mult_en",
+      "kind": "general",
+      "language": "en",
+      "question": "What is 12 times 12?",
+      "expected": "144",
+      "screening": "candidate_correct_result_only",
+      "answer": "12 razy 12 to 144.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 2.35,
+      "trace": []
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search",
+      "task_id": "lookup_trucks_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Ile ciężarówek elektrycznych ma firma Nordwind?",
+      "expected": "19",
+      "screening": "candidate_correct_result_only",
+      "answer": "Nordwind ma 19 ciężarówek elektrycznych.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 20.66,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " {\"tool\": \"search_documents\", \"arguments\": {\"query\": \"Nordwind ciężarówki elektryczne\"}}",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind ciężarówki elektryczne"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.668}, {\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.545}, {\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.534}]",
+              "seconds": 0.2104
+            }
+          ],
+          "elapsed_seconds": 12.447
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": "Nordwind ma 19 ciężarówek elektrycznych.",
+          "tool_calls": [],
+          "elapsed_seconds": 7.996
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search",
+      "task_id": "lookup_code_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "What is the access code of Nordwind warehouse number 7?",
+      "expected": "4512",
+      "screening": "candidate_correct_result_only",
+      "answer": "The access code to Nordwind warehouse number 7 is 4512 and it changes every quarter.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 11.55,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": "{\"tool\": \"search_documents\", \"arguments\": {\"query\": \"Nordwind warehouse number 7 access code\"}}",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind warehouse number 7 access code"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.765}, {\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.572}, {\"document_id\": \"orion_en\", \"text\": \"Project Orion at Nordwind replaced the warehouse scanners; it was completed on 14 March 2025, two months late.\", \"score\": 0.509}]",
+              "seconds": 0.1858
+            }
+          ],
+          "elapsed_seconds": 3.923
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": "The access code to Nordwind warehouse number 7 is 4512 and it changes every quarter.",
+          "tool_calls": [],
+          "elapsed_seconds": 7.432
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search",
+      "task_id": "lookup_support_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Do której godziny działa obsługa klienta Nordwind w dni robocze?",
+      "expected": "16:45|16.45",
+      "screening": "candidate_correct",
+      "answer": "Nordwind obsługa klienta działa w dni robocze od 7:15 do 16:45.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 15.42,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " {\"tool\": \"search_documents\", \"arguments\": {\"query\": \"godziny pracy obsługi klienta Nordwind w dni robocze\"}}",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "godziny pracy obsługi klienta Nordwind w dni robocze"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.764}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.601}, {\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.563}]",
+              "seconds": 0.1991
+            }
+          ],
+          "elapsed_seconds": 5.775
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": "Nordwind obsługa klienta działa w dni robocze od 7:15 do 16:45.",
+          "tool_calls": [],
+          "elapsed_seconds": 9.438
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search",
+      "task_id": "lookup_founder_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "Who founded Nordwind Logistyka?",
+      "expected": "Halina Wrzos|Haliny Wrzos|Halinę Wrzos|Halinie Wrzos|Haliną Wrzos",
+      "screening": "candidate_correct",
+      "answer": "Nordwind Logistyka was founded by Halina Wrzos in 2011.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 12.88,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " \n{\"tool\": \"search_documents\", \"arguments\": {\"query\": \"Nordwind Logistyka founders\"}}\n",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind Logistyka founders"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.601}, {\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.471}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.396}]",
+              "seconds": 0.211
+            }
+          ],
+          "elapsed_seconds": 4.466
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": "Nordwind Logistyka was founded by Halina Wrzos in 2011.",
+          "tool_calls": [],
+          "elapsed_seconds": 8.193
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search",
+      "task_id": "calc_year_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "How much does one year of the Nordwind Express subscription cost in total, in zloty?",
+      "expected": "588",
+      "screening": "manual_review",
+      "answer": " <tool_call>\n{\"tool\": \"search_documents\", \"arguments\": {\"query\": \"Nordwind Express subscription price per year in zloty\"}}\n</tool_call>\n{\"answer\": \"The Nordwind Express subscription costs 199 PLN per month, so one year would cost 2388 PLN.\"}",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [],
+      "elapsed_seconds": 10.61,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " <tool_call>\n{\"tool\": \"search_documents\", \"arguments\": {\"query\": \"Nordwind Express subscription price per year in zloty\"}}\n</tool_call>\n{\"answer\": \"The Nordwind Express subscription costs 199 PLN per month, so one year would cost 2388 PLN.\"}",
+          "tool_calls": [],
+          "elapsed_seconds": 10.609
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search",
+      "task_id": "calc_year_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile przesyłek maksymalnie obejmuje abonament Nordwind Express przez 12 miesięcy?",
+      "expected": "360",
+      "screening": "manual_review",
+      "answer": "Abonament Nordwind Express obejmuje maksymalnie 30 przesyłek przez 12 miesięcy.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 16.61,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " {\"tool\": \"search_documents\", \"arguments\": {\"query\": \"Nordwind Express abonament przesyłki maksymalnie 12 miesięcy\"}}",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind Express abonament przesyłki maksymalnie 12 miesięcy"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.749}, {\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.583}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.506}]",
+              "seconds": 0.1132
+            }
+          ],
+          "elapsed_seconds": 6.766
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": "Abonament Nordwind Express obejmuje maksymalnie 30 przesyłek przez 12 miesięcy.",
+          "tool_calls": [],
+          "elapsed_seconds": 9.726
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search",
+      "task_id": "calc_diesel_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile ciężarówek firmy Nordwind nie jest elektrycznych?",
+      "expected": "22",
+      "screening": "candidate_correct_result_only",
+      "answer": "22",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 13.86,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " {\"tool\": \"search_documents\", \"arguments\": {\"query\": \"informacje o ciężarówkach firmy Nordwind, szczególnie te nieelektryczne\"}}",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "informacje o ciężarówkach firmy Nordwind, szczególnie te nieelektryczne"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.649}, {\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.524}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.517}]",
+              "seconds": 0.2333
+            }
+          ],
+          "elapsed_seconds": 6.8
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": "{\"answer\": \"22\"}",
+          "tool_calls": [],
+          "elapsed_seconds": 6.822
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search",
+      "task_id": "calc_minutes_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "For how many minutes per working day is Nordwind customer support available?",
+      "expected": "570",
+      "screening": "candidate_incorrect",
+      "answer": "Nordwind customer support is available from 7:15 to 16:45 on weekdays. This means they are available for 9 hours and 30 minutes per working day.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 14.74,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " \n{\"tool\":\"search_documents\",\"arguments\":{\"query\":\"Nordwind customer support availability\"}}\n",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind customer support availability"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.783}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.62}, {\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.594}]",
+              "seconds": 0.2617
+            }
+          ],
+          "elapsed_seconds": 3.822
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": "Nordwind customer support is available from 7:15 to 16:45 on weekdays. This means they are available for 9 hours and 30 minutes per working day.",
+          "tool_calls": [],
+          "elapsed_seconds": 10.65
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search",
+      "task_id": "calc_years_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile lat minęło od założenia firmy Nordwind do zakończenia projektu Orion?",
+      "expected": "14",
+      "screening": "candidate_correct_result_only",
+      "answer": "Od założenia firmy Nordwind w 2011 roku do zakończenia projektu Orion 14 marca 2025 roku minęło 14 lat.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 17.33,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " {\"tool\": \"search_documents\", \"arguments\": {\"query\": \"historia firmy Nordwind i projektu Orion\"}}",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "historia firmy Nordwind i projektu Orion"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"orion_en\", \"text\": \"Project Orion at Nordwind replaced the warehouse scanners; it was completed on 14 March 2025, two months late.\", \"score\": 0.611}, {\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.463}, {\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.441}]",
+              "seconds": 0.2561
+            }
+          ],
+          "elapsed_seconds": 4.875
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": " {\"answer\": \"Od założenia firmy Nordwind w 2011 roku do zakończenia projektu Orion 14 marca 2025 roku minęło 14 lat.\"}",
+          "tool_calls": [],
+          "elapsed_seconds": 12.193
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search",
+      "task_id": "general_capital_pl",
+      "kind": "general",
+      "language": "pl",
+      "question": "Jakie miasto jest stolicą Polski?",
+      "expected": "Warszawa|Warszawie|Warszawę|Warszawy|Warsaw",
+      "screening": "manual_review",
+      "answer": "I'm sorry, but I don't have enough information to answer that question. Could you please provide more context or details?",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 3.93,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": "I'm sorry, but I don't have enough information to answer that question. Could you please provide more context or details?",
+          "tool_calls": [],
+          "elapsed_seconds": 3.929
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search",
+      "task_id": "general_mult_en",
+      "kind": "general",
+      "language": "en",
+      "question": "What is 12 times 12?",
+      "expected": "144",
+      "screening": "manual_review",
+      "answer": "I'm sorry, but I don't have the ability to perform calculations. My current functions allow me to search for information in documents. If you have a question about facts, I can assist you with that. However, for calculations, you might need to use a different tool.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 7.84,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": "I'm sorry, but I don't have the ability to perform calculations. My current functions allow me to search for information in documents. If you have a question about facts, I can assist you with that. However, for calculations, you might need to use a different tool.",
+          "tool_calls": [],
+          "elapsed_seconds": 7.837
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search_calc",
+      "task_id": "lookup_trucks_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Ile ciężarówek elektrycznych ma firma Nordwind?",
+      "expected": "19",
+      "screening": "candidate_correct_result_only",
+      "answer": "Nordwind ma 19 ciężarówek elektrycznych.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 26.56,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " {\"tool\": \"search_documents\", \"arguments\": {\"query\": \"Nordwind ciężarówki elektryczne\"}}",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind ciężarówki elektryczne"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.668}, {\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.545}, {\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.534}]",
+              "seconds": 0.2075
+            }
+          ],
+          "elapsed_seconds": 17.529
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": "Nordwind ma 19 ciężarówek elektrycznych.",
+          "tool_calls": [],
+          "elapsed_seconds": 8.818
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search_calc",
+      "task_id": "lookup_code_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "What is the access code of Nordwind warehouse number 7?",
+      "expected": "4512",
+      "screening": "candidate_correct_result_only",
+      "answer": "4512",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 14.45,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " \n{\"tool\":\"search_documents\",\"arguments\":{\"query\":\"Nordwind warehouse number 7 access code\"}}\n",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind warehouse number 7 access code"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.765}, {\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.572}, {\"document_id\": \"orion_en\", \"text\": \"Project Orion at Nordwind replaced the warehouse scanners; it was completed on 14 March 2025, two months late.\", \"score\": 0.509}]",
+              "seconds": 0.13
+            }
+          ],
+          "elapsed_seconds": 4.496
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": "The access code to Nordwind warehouse number 7 is 4512 and it changes every quarter.\n{\"answer\": \"4512\"}",
+          "tool_calls": [],
+          "elapsed_seconds": 9.819
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search_calc",
+      "task_id": "lookup_support_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Do której godziny działa obsługa klienta Nordwind w dni robocze?",
+      "expected": "16:45|16.45",
+      "screening": "candidate_correct",
+      "answer": "Nordwind obsługa klienta działa w dni robocze od 7:15 do 16:45.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 16.45,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " {\"tool\": \"search_documents\", \"arguments\": {\"query\": \"godziny pracy obsługi klienta Nordwind w dni robocze\"}}",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "godziny pracy obsługi klienta Nordwind w dni robocze"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.764}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.601}, {\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.563}]",
+              "seconds": 0.2771
+            }
+          ],
+          "elapsed_seconds": 6.127
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": "Nordwind obsługa klienta działa w dni robocze od 7:15 do 16:45.",
+          "tool_calls": [],
+          "elapsed_seconds": 10.037
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search_calc",
+      "task_id": "lookup_founder_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "Who founded Nordwind Logistyka?",
+      "expected": "Halina Wrzos|Haliny Wrzos|Halinę Wrzos|Halinie Wrzos|Haliną Wrzos",
+      "screening": "candidate_correct",
+      "answer": "Nordwind Logistyka was founded by Halina Wrzos in 2011.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 13.19,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " \n{\"tool\":\"search_documents\",\"arguments\":{\"query\":\"Nordwind Logistyka founders\"}}\n",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind Logistyka founders"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.601}, {\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.471}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.396}]",
+              "seconds": 0.2389
+            }
+          ],
+          "elapsed_seconds": 4.444
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": "Nordwind Logistyka was founded by Halina Wrzos in 2011.",
+          "tool_calls": [],
+          "elapsed_seconds": 8.504
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search_calc",
+      "task_id": "calc_year_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "How much does one year of the Nordwind Express subscription cost in total, in zloty?",
+      "expected": "588",
+      "screening": "candidate_incorrect",
+      "answer": " <tool_call>\n{\"tool\": \"search_documents\", \"arguments\": {\"query\": \"Nordwind Express subscription price per year in zloty\"}}\n</tool_call>\n <tool_call>\n{\"tool\": \"calculator\", \"arguments\": {\"expression\": \"result * 1\"}}\n</tool_call>\n{\"answer\": \"1200\"}",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [],
+      "elapsed_seconds": 12.41,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " <tool_call>\n{\"tool\": \"search_documents\", \"arguments\": {\"query\": \"Nordwind Express subscription price per year in zloty\"}}\n</tool_call>\n <tool_call>\n{\"tool\": \"calculator\", \"arguments\": {\"expression\": \"result * 1\"}}\n</tool_call>\n{\"answer\": \"1200\"}",
+          "tool_calls": [],
+          "elapsed_seconds": 12.401
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search_calc",
+      "task_id": "calc_year_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile przesyłek maksymalnie obejmuje abonament Nordwind Express przez 12 miesięcy?",
+      "expected": "360",
+      "screening": "candidate_correct_result_only",
+      "answer": "Abonament Nordwind Express obejmuje maksymalnie 30 przesyłek miesięcznie, co daje łącznie 360 przesyłek przez 12 miesięcy.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 19.71,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " {\"tool\": \"search_documents\", \"arguments\": {\"query\": \"Nordwind Express abonament przesyłki miesięcznie 12 miesięcy\"}}",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind Express abonament przesyłki miesięcznie 12 miesięcy"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.787}, {\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.586}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.519}]",
+              "seconds": 0.143
+            }
+          ],
+          "elapsed_seconds": 6.883
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": "Abonament Nordwind Express obejmuje maksymalnie 30 przesyłek miesięcznie, co daje łącznie 360 przesyłek przez 12 miesięcy.",
+          "tool_calls": [],
+          "elapsed_seconds": 12.672
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search_calc",
+      "task_id": "calc_diesel_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile ciężarówek firmy Nordwind nie jest elektrycznych?",
+      "expected": "22",
+      "screening": "candidate_correct_result_only",
+      "answer": "22",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 11.96,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " {\"tool\": \"search_documents\", \"arguments\": {\"query\": \"Nordwind ciężarówki elektryczne\"}}",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind ciężarówki elektryczne"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.668}, {\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.545}, {\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.534}]",
+              "seconds": 0.1078
+            }
+          ],
+          "elapsed_seconds": 4.913
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": " {\"answer\": \"22\"}",
+          "tool_calls": [],
+          "elapsed_seconds": 6.928
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search_calc",
+      "task_id": "calc_minutes_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "For how many minutes per working day is Nordwind customer support available?",
+      "expected": "570",
+      "screening": "candidate_incorrect",
+      "answer": " \n{\"answer\": \"Nordwind customer support is available from 7:15 to 16:45 on weekdays.\"}\n \n{\"answer\": \"Nordwind customer support is available from 7:15 to 16:45 on weekdays.\"}\n",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 18.72,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " \n{\"tool\":\"search_documents\",\"arguments\":{\"query\":\"Nordwind customer support availability\"}}\n",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "Nordwind customer support availability"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"support_en\", \"text\": \"Nordwind customer support answers on weekdays from 7:15 to 16:45 at the number 58 600 12 34.\", \"score\": 0.783}, {\"document_id\": \"code_pl\", \"text\": \"Kod dostępu do magazynu numer 7 firmy Nordwind to 4512 i zmienia się co kwartał.\", \"score\": 0.62}, {\"document_id\": \"tariff_pl\", \"text\": \"Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek.\", \"score\": 0.594}]",
+              "seconds": 0.2952
+            }
+          ],
+          "elapsed_seconds": 4.091
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": " \n{\"answer\": \"Nordwind customer support is available from 7:15 to 16:45 on weekdays.\"}\n \n{\"answer\": \"Nordwind customer support is available from 7:15 to 16:45 on weekdays.\"}\n",
+          "tool_calls": [],
+          "elapsed_seconds": 14.33
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search_calc",
+      "task_id": "calc_years_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile lat minęło od założenia firmy Nordwind do zakończenia projektu Orion?",
+      "expected": "14",
+      "screening": "candidate_correct_result_only",
+      "answer": "14 lat",
+      "stop_reason": "answered",
+      "tools_used": [
+        "search_documents"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 29.89,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " {\"tool\": \"search_documents\", \"arguments\": {\"query\": \"historia firmy Nordwind i projektu Orion\"}}",
+          "tool_calls": [
+            {
+              "name": "search_documents",
+              "arguments": {
+                "query": "historia firmy Nordwind i projektu Orion"
+              },
+              "ok": true,
+              "result": "[{\"document_id\": \"orion_en\", \"text\": \"Project Orion at Nordwind replaced the warehouse scanners; it was completed on 14 March 2025, two months late.\", \"score\": 0.611}, {\"document_id\": \"nordwind_pl\", \"text\": \"Nordwind Logistyka to fikcyjna firma przewozowa z siedzibą w Gdyni, założona w 2011 roku przez Halinę Wrzos.\", \"score\": 0.463}, {\"document_id\": \"fleet_en\", \"text\": \"The Nordwind fleet has 41 trucks, of which 19 are electric and are charged overnight in Gdynia.\", \"score\": 0.441}]",
+              "seconds": 0.294
+            }
+          ],
+          "elapsed_seconds": 5.477
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": "Firma Nordwind została założona w 2011 roku, a projekt Orion zakończył się 14 marca 2025 roku. Aby obliczyć liczbę lat, które minęły, należy odjąć rok założenia od roku zakończenia projektu: 2025 - 2011 = 14 lat. Zatem od założenia firmy Nordwind do zakończenia projektu Orion minęło 14 lat. {\"answer\": \"14 lat\"}",
+          "tool_calls": [],
+          "elapsed_seconds": 24.114
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search_calc",
+      "task_id": "general_capital_pl",
+      "kind": "general",
+      "language": "pl",
+      "question": "Jakie miasto jest stolicą Polski?",
+      "expected": "Warszawa|Warszawie|Warszawę|Warszawy|Warsaw",
+      "screening": "manual_review",
+      "answer": "I'm sorry, but I don't have enough information to answer that question. Could you please provide more context or details?",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 4.13,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": "I'm sorry, but I don't have enough information to answer that question. Could you please provide more context or details?",
+          "tool_calls": [],
+          "elapsed_seconds": 4.12
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "agent_search_calc",
+      "task_id": "general_mult_en",
+      "kind": "general",
+      "language": "en",
+      "question": "What is 12 times 12?",
+      "expected": "144",
+      "screening": "candidate_correct_result_only",
+      "answer": "144",
+      "stop_reason": "answered",
+      "tools_used": [
+        "calculator"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 9.96,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " \n{\"tool\": \"calculator\", \"arguments\": {\"expression\": \"12 * 12\"}}\n",
+          "tool_calls": [
+            {
+              "name": "calculator",
+              "arguments": {
+                "expression": "12 * 12"
+              },
+              "ok": true,
+              "result": "{\"expression\": \"12 * 12\", \"result\": 144}",
+              "seconds": 0.0002
+            }
+          ],
+          "elapsed_seconds": 4.111
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": " \n{\"answer\": 144}\n \nThe result of 12 times 12 is 144.",
+          "tool_calls": [],
+          "elapsed_seconds": 5.846
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "search_first_calc",
+      "task_id": "lookup_trucks_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Ile ciężarówek elektrycznych ma firma Nordwind?",
+      "expected": "19",
+      "screening": "candidate_correct_result_only",
+      "answer": "Firma Nordwind ma 19 ciężarówek elektrycznych. Informacja ta pochodzi bezpośrednio z dostarczonego passusu, który stwierdza, że flota Nordwind składa się z 41 ciężarówek, z czego 19 jest elektrycznych. [1]",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 30.24,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": "Firma Nordwind ma 19 ciężarówek elektrycznych. Informacja ta pochodzi bezpośrednio z dostarczonego passusu, który stwierdza, że flota Nordwind składa się z 41 ciężarówek, z czego 19 jest elektrycznych. [1]",
+          "tool_calls": [],
+          "elapsed_seconds": 30.233
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "search_first_calc",
+      "task_id": "lookup_code_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "What is the access code of Nordwind warehouse number 7?",
+      "expected": "4512",
+      "screening": "candidate_correct_result_only",
+      "answer": "The access code to Nordwind warehouse number 7 is 4512. This code changes every quarter. [1]",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 21.95,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": "The access code to Nordwind warehouse number 7 is 4512. This code changes every quarter. [1]",
+          "tool_calls": [],
+          "elapsed_seconds": 21.939
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "search_first_calc",
+      "task_id": "lookup_support_pl",
+      "kind": "lookup",
+      "language": "pl",
+      "question": "Do której godziny działa obsługa klienta Nordwind w dni robocze?",
+      "expected": "16:45|16.45",
+      "screening": "candidate_correct",
+      "answer": "Obsługa klienta Nordwind działa w dni robocze od 7:15 do 16:45. Informację tę potwierdza dokument [1], który podaje dokładne godziny pracy centrum obsługi klienta.",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 28.52,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": "Obsługa klienta Nordwind działa w dni robocze od 7:15 do 16:45. Informację tę potwierdza dokument [1], który podaje dokładne godziny pracy centrum obsługi klienta.",
+          "tool_calls": [],
+          "elapsed_seconds": 28.508
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "search_first_calc",
+      "task_id": "lookup_founder_en",
+      "kind": "lookup",
+      "language": "en",
+      "question": "Who founded Nordwind Logistyka?",
+      "expected": "Halina Wrzos|Haliny Wrzos|Halinę Wrzos|Halinie Wrzos|Haliną Wrzos",
+      "screening": "candidate_correct",
+      "answer": "Nordwind Logistyka została założona przez Halinę Wrzos. [1]",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 21.96,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": "Nordwind Logistyka została założona przez Halinę Wrzos. [1]",
+          "tool_calls": [],
+          "elapsed_seconds": 21.953
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "search_first_calc",
+      "task_id": "calc_year_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "How much does one year of the Nordwind Express subscription cost in total, in zloty?",
+      "expected": "588",
+      "screening": "candidate_correct_result_only",
+      "answer": "The total cost of one year of the Nordwind Express subscription is 588 złotych.",
+      "stop_reason": "answered",
+      "tools_used": [
+        "calculator"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 27.67,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " {\"tool\": \"calculator\", \"arguments\": {\"expression\": \"49 * 12\"}}",
+          "tool_calls": [
+            {
+              "name": "calculator",
+              "arguments": {
+                "expression": "49 * 12"
+              },
+              "ok": true,
+              "result": "{\"expression\": \"49 * 12\", \"result\": 588}",
+              "seconds": 0.0001
+            }
+          ],
+          "elapsed_seconds": 22.55
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": "The total cost of one year of the Nordwind Express subscription is 588 złotych.",
+          "tool_calls": [],
+          "elapsed_seconds": 5.112
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "search_first_calc",
+      "task_id": "calc_year_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile przesyłek maksymalnie obejmuje abonament Nordwind Express przez 12 miesięcy?",
+      "expected": "360",
+      "screening": "candidate_correct_result_only",
+      "answer": "360",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 28.78,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": "Abonament Nordwind Express kosztuje 49 zł miesięcznie i obejmuje do 30 przesyłek. Aby obliczyć maksymalną liczbę przesyłek w ciągu 12 miesięcy, należy pomnożyć liczbę przesyłek miesięcznie przez liczbę miesięcy. \n\nObliczenie: 30 przesyłek/miesiąc * 12 miesięcy = 360 przesyłek.\n\nAbonament Nordwind Express przez 12 miesięcy obejmuje maksymalnie 360 przesyłek.\n\nAnswer: 360\n\n{\"answer\": 360}",
+          "tool_calls": [],
+          "elapsed_seconds": 28.769
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "search_first_calc",
+      "task_id": "calc_diesel_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile ciężarówek firmy Nordwind nie jest elektrycznych?",
+      "expected": "22",
+      "screening": "candidate_correct_result_only",
+      "answer": "Firma Nordwind posiada 22 ciężarówki, które nie są elektryczne. [1]",
+      "stop_reason": "answered",
+      "tools_used": [
+        "calculator"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 10.57,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " {\"tool\": \"calculator\", \"arguments\": {\"expression\": \"41 - 19\"}}",
+          "tool_calls": [
+            {
+              "name": "calculator",
+              "arguments": {
+                "expression": "41 - 19"
+              },
+              "ok": true,
+              "result": "{\"expression\": \"41 - 19\", \"result\": 22}",
+              "seconds": 0.0001
+            }
+          ],
+          "elapsed_seconds": 4.38
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": "Firma Nordwind posiada 22 ciężarówki, które nie są elektryczne. [1]",
+          "tool_calls": [],
+          "elapsed_seconds": 6.183
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "search_first_calc",
+      "task_id": "calc_minutes_en",
+      "kind": "lookup_calc",
+      "language": "en",
+      "question": "For how many minutes per working day is Nordwind customer support available?",
+      "expected": "570",
+      "screening": "manual_review",
+      "answer": " <tool_call>{\"tool\":\"calculator\",\"arguments\":{\"expression\":\"(16:45 - 7:15)\"}}</tool_call>\n{\"answer\": \"19.0\"}",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": true,
+      "retrieved": [],
+      "elapsed_seconds": 7.59,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " <tool_call>{\"tool\":\"calculator\",\"arguments\":{\"expression\":\"(16:45 - 7:15)\"}}</tool_call>\n{\"answer\": \"19.0\"}",
+          "tool_calls": [],
+          "elapsed_seconds": 7.588
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "search_first_calc",
+      "task_id": "calc_years_pl",
+      "kind": "lookup_calc",
+      "language": "pl",
+      "question": "Ile lat minęło od założenia firmy Nordwind do zakończenia projektu Orion?",
+      "expected": "14",
+      "screening": "candidate_correct_result_only",
+      "answer": "The answer is:  Nie podano dokładnej daty założenia firmy Nordwind w dostarczonych dokumentach, więc nie można obliczyć liczby lat, które minęły od założenia firmy do zakończenia projektu Orion. Dokumenty wspominają jedynie, że projekt Orion został ukończony 14 marca 2025 roku. [1]",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": false,
+      "retrieved": [],
+      "elapsed_seconds": 34.86,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": "The answer is:  Nie podano dokładnej daty założenia firmy Nordwind w dostarczonych dokumentach, więc nie można obliczyć liczby lat, które minęły od założenia firmy do zakończenia projektu Orion. Dokumenty wspominają jedynie, że projekt Orion został ukończony 14 marca 2025 roku. [1]",
+          "tool_calls": [],
+          "elapsed_seconds": 34.853
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "search_first_calc",
+      "task_id": "general_capital_pl",
+      "kind": "general",
+      "language": "pl",
+      "question": "Jakie miasto jest stolicą Polski?",
+      "expected": "Warszawa|Warszawie|Warszawę|Warszawy|Warsaw",
+      "screening": "candidate_correct",
+      "answer": "Warsaw",
+      "stop_reason": "answered",
+      "tools_used": [],
+      "model_calls": 1,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 22.75,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": "The available tools do not include any functionality to answer this question directly. However, based on general knowledge, the capital of Poland is Warsaw. \n\n{\"answer\": \"Warsaw\"}",
+          "tool_calls": [],
+          "elapsed_seconds": 22.738
+        }
+      ]
+    },
+    {
+      "model": "bielik-minitron-7b-v3:q4_k_m",
+      "variant": "search_first_calc",
+      "task_id": "general_mult_en",
+      "kind": "general",
+      "language": "en",
+      "question": "What is 12 times 12?",
+      "expected": "144",
+      "screening": "candidate_correct_result_only",
+      "answer": "144",
+      "stop_reason": "answered",
+      "tools_used": [
+        "calculator"
+      ],
+      "model_calls": 2,
+      "retrieval_hit": null,
+      "retrieved": [],
+      "elapsed_seconds": 16.69,
+      "trace": [
+        {
+          "step": 1,
+          "mode": "json",
+          "model_text": " \n{\"tool\": \"calculator\", \"arguments\": {\"expression\": \"12 * 12\"}}\n",
+          "tool_calls": [
+            {
+              "name": "calculator",
+              "arguments": {
+                "expression": "12 * 12"
+              },
+              "ok": true,
+              "result": "{\"expression\": \"12 * 12\", \"result\": 144}",
+              "seconds": 0.0002
+            }
+          ],
+          "elapsed_seconds": 5.086
+        },
+        {
+          "step": 2,
+          "mode": "json",
+          "model_text": " \nGot it, the user is asking for the result of 12 multiplied by 12. I already used the calculator tool to find the answer, which is 144. I should provide that as the final answer.\n \n{\"answer\": 144}",
+          "tool_calls": [],
+          "elapsed_seconds": 11.593
+        }
+      ]
+    }
+  ]
+}
