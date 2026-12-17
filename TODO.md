@@ -12,6 +12,8 @@ H2O test failure and the Gemini 404 (retired model id, not the key).
 
 ## Next, in this order (agreed 2026-12-12)
 
+- Import time: make scikit-learn/scipy/pandas lazy in ai_algorithms (PEP 562 `__getattr__` in `__init__.py`); about 1 s of 1.35 s remains (night run 67).
+
 - **Venv refresh** (night run 59, 2026-12-17): `make test-all-venvs` green in all four venvs, no regressions;
   [x] done. ai311 runs without xdist (17 s); ai313 takes about 3.5 min.
 
