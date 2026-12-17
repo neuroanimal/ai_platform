@@ -1,3 +1,4 @@
+# pylint: disable=line-too-long
 """
 Polyglot (Python 3.9 venv ``~/repo/.venv.ai39``): language detection, tokens, sentences, and the
 model-based tools (NER, transliteration, morphology).
