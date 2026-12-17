@@ -901,6 +901,19 @@ Langfuse) run in Docker as `aip-<name>` and are removed after each run; the
 `docker run` commands are in the night-run result files. Ollama must be running
 for the LLM live tests.
 
+## Regenerating the demo page
+
+The code cards of the [live demo page](https://neuroanimal.github.io/ai_platform/) are rendered
+from the section "Example scenarios" of this README, so a README change is carried to the page by
+regenerating it (screenshots in `<out>/assets/` and the layout stay as they are):
+
+```bash
+python scripts/build_demo_page.py ~/repo/github/neuroanimal.github.io/ai_platform
+```
+
+Then commit `index.html` in the Pages repository. The interactive sub-page is built separately by
+`scripts/build_interactive_demo.py`. Checked 2026-12-17: the output is identical to the published page.
+
 ## Regenerating the verification matrix
 
 `python scripts/build_verified.py` rewrites `doc/VERIFIED.md` and

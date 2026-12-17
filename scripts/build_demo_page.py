@@ -109,6 +109,7 @@ def figure(out, file, alt, cap):
 def main(out):
     """Write out/index.html."""
     out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
     groups = parse()
     toc, body = [], []
     for g_title, g_intro, cards in groups:
